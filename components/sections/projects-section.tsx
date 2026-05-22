@@ -4,6 +4,8 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ProjectCard } from '@/components/ui/project-card';
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
@@ -63,6 +65,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         z: -i * distX * 1.5,    // kedalaman tetap
       });
 
+      const totalCards = cards.length;
       cards.forEach((card, index) => {
         const slot = makeSlot(index, cardDistance, verticalDistance);
         gsap.set(card, {
@@ -77,10 +80,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           force3D: true,
           opacity: 0,
           scale: 0.95,
+          pointerEvents: 'none',            // pointer events none di awal
         });
       });
 
-      const totalCards = cards.length;
       const pinDuration = totalCards * 1200;
 
       const masterTl = gsap.timeline({
@@ -99,8 +102,8 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         const startTime = index * stagger;
         masterTl.fromTo(
           card,
-          { opacity: 0, scale: 0.95 },
-          { opacity: 1, scale: 1, ease: 'power3.out' },
+          { opacity: 0, scale: 0.95, pointerEvents: 'none' },
+          { opacity: 1, scale: 1, pointerEvents: 'auto', ease: 'power3.out' },
           startTime
         );
       });
@@ -139,10 +142,19 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                     <h2 className="text-2xl font-semibold md:text-4xl bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent mb-4">
                         Featured Projects
                     </h2>
-                    <p className="text-muted-foreground leading-relaxed">
+                    <p className="text-muted-foreground leading-relaxed mb-6">
                         Explore my latest work and creative experiments. Each project showcases
                         different technologies and design approaches with interactive animations.
                     </p>
+                    <div className="flex justify-center lg:justify-start">
+                      <Link
+                        href="/projects"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary/10 hover:bg-primary/20 border border-primary/20 hover:border-primary/40 text-primary transition-all duration-300 font-medium group text-sm"
+                      >
+                        View All Projects
+                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </Link>
+                    </div>
                 </div>
 
                 {/* Kolom Media */}

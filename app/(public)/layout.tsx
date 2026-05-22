@@ -11,37 +11,37 @@ export default function PublicLayout({
       label: "Home",
       bgColor: "#170D27",
       textColor: "#FFFFFF",
-      links: [{ label: "Go to Home", href: "#intro", ariaLabel: "Navigate to Home section" }],
+      links: [{ label: "Go to Home", href: "/#intro", ariaLabel: "Navigate to Home section" }],
     },
     {
       label: "About",
       bgColor: "#271E37",
       textColor: "#FFFFFF",
-      links: [{ label: "About Me", href: "#about", ariaLabel: "Navigate to About section" }],
+      links: [{ label: "About Me", href: "/#about", ariaLabel: "Navigate to About section" }],
     },
     {
       label: "Skills",
       bgColor: "#1A1A2E",
       textColor: "#FFFFFF",
-      links: [{ label: "Tech Stack", href: "#skills", ariaLabel: "Navigate to Skills section" }],
+      links: [{ label: "Tech Stack", href: "/#skills", ariaLabel: "Navigate to Skills section" }],
     },
     {
       label: "Projects",
       bgColor: "#16213E",
       textColor: "#FFFFFF",
-      links: [{ label: "View Projects", href: "#projects", ariaLabel: "Navigate to Projects section" }],
+      links: [{ label: "View Projects", href: "/projects", ariaLabel: "Navigate to Projects page" }],
     },
     {
       label: "Certificates",
       bgColor: "#182034",
       textColor: "#FFFFFF",
-      links: [{ label: "Achievements", href: "#certificates", ariaLabel: "Navigate to Certificates section" }],
+      links: [{ label: "Achievements", href: "/#certificates", ariaLabel: "Navigate to Certificates section" }],
     },
     {
       label: "Contact",
       bgColor: "#0D0716",
       textColor: "#FFFFFF",
-      links: [{ label: "Contact Me", href: "#contact", ariaLabel: "Navigate to Contact section" }],
+      links: [{ label: "Contact Me", href: "/#contact", ariaLabel: "Navigate to Contact section" }],
     },
   ]
 
