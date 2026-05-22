@@ -23,14 +23,15 @@ export function IntroSection() {
   }, [])
 
   return (
-    <section ref={sectionRef} id="intro" className="hero-section relative w-full overflow-visible">
+    <section ref={sectionRef} id="intro" className="hero-section relative w-full overflow-visible z-[2]">
       {/* Light rays mengikuti tinggi hero */}
       {height && (
-        <div className="absolute top-0 left-0 w-full z-[-1]" style={{ height: `${height}px` }}>
+        <div className="absolute top-0 left-0 w-full z-[-1]" style={{ height: `${height + 400}px` }}>
           <LightRays
             raysOrigin="top-center"
             raysColor="#ffffff"
-            rayLength={2}
+            rayLength={2.0}
+            fadeDistance={0.8}
             lightSpread={1.5}
             followMouse={true}
             mouseInfluence={0.1}

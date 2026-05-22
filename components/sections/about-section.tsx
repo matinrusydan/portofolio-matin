@@ -24,7 +24,7 @@ export function AboutSection({ profile = {} }: { profile?: Profile }) {
   return (
     <section
       id="about"
-      className="portfolio-section portfolio-section--screen overflow-visible bg-background text-foreground"
+      className="portfolio-section portfolio-section--screen overflow-visible bg-background text-foreground relative z-[1]"
     >
       <div className="portfolio-container">
         <div className="flex flex-col-reverse md:flex-row items-center justify-center gap-16">
