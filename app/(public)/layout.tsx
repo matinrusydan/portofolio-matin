@@ -47,16 +47,18 @@ export default function PublicLayout({
 
   return (
     <>
-      <div className="fixed top-0 left-0 w-full z-[100] flex justify-center">
-        <CardNav
-          logo="/logo-matbrew.png"
-          logoAlt="Matbrew Logo"
-          items={navItems}
-          githubUrl="https://github.com/matinrusydan"
-          githubLogo="/github-logo.svg"
-          baseColor="transparent"
-          menuColor="#FFFFFF"
-        />
+      <div className="fixed top-0 left-0 w-full h-[100px] md:h-[120px] z-[100] pointer-events-none bg-gradient-to-b from-background via-background/40 to-transparent">
+        <div className="pointer-events-auto w-[90%] max-w-[1100px] absolute left-1/2 -translate-x-1/2 top-[40px] md:top-[60px]">
+          <CardNav
+            logo="/logo-matbrew.png"
+            logoAlt="Matbrew Logo"
+            items={navItems}
+            githubUrl="https://github.com/matinrusydan"
+            githubLogo="/github-logo.svg"
+            baseColor="transparent"
+            menuColor="#FFFFFF"
+          />
+        </div>
       </div>
       {children}
     </>

@@ -165,7 +165,7 @@ const CardNav: React.FC<CardNavProps> = ({
 
   return (
     <div
-      className={`card-nav-container fixed left-1/2 -translate-x-1/2 w-[90%] max-w-[1100px] z-[99] top-4 ${className}`}
+      className={`card-nav-container relative w-full z-[99] ${className}`}
     >
       <nav
         ref={navRef}

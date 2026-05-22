@@ -10,7 +10,7 @@ export function Hero() {
 
   return (
     <div
-      className="relative flex flex-col items-center justify-center text-center px-6 md:px-8 min-h-[100vh] overflow-visible bg-transparent pt-[120px] z-10"
+      className="relative flex flex-col items-center justify-center text-center px-6 md:px-8 min-h-[100vh] overflow-visible bg-transparent z-10"
       aria-label="Intro"
     >
       {/* Headings */}

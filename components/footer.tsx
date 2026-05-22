@@ -81,10 +81,10 @@ export default function Footer() {
             © {new Date().getFullYear()} Matin Rusydan. All rights reserved.
           </p>
           <div className="flex gap-4">
-            <Link href="/privacy" className="text-muted-foreground text-sm hover:text-primary transition-colors">
+            <Link href="#" className="text-muted-foreground text-sm hover:text-primary transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="text-muted-foreground text-sm hover:text-primary transition-colors">
+            <Link href="#" className="text-muted-foreground text-sm hover:text-primary transition-colors">
               Terms of Service
             </Link>
           </div>
