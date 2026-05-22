@@ -16,8 +16,8 @@ type CertificatesShowcaseProps = {
 
 export function CertificatesShowcase({ items, className, BackgroundComponent }: CertificatesShowcaseProps) {
   return (
-    <section className={cn("relative w-full py-20", "bg-background text-foreground", className)}>
-      <div className="container mx-auto px-20">
+    <section id="certificates" className={cn("portfolio-section relative w-full", "bg-background text-foreground", className)}>
+      <div className="portfolio-container">
         <div className="flex flex-col lg:flex-row items-center justify-center gap-16">
           {/* Kolom Teks */}
           <motion.div
@@ -177,3 +177,6 @@ function TiltCard({ children }: { children: React.ReactNode }) {
     </div>
   )
 }
+
+export const CertificatesSection = CertificatesShowcase;
+export default CertificatesSection;

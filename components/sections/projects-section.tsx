@@ -17,11 +17,11 @@ interface Project {
   projectLink?: string;
 }
 
-interface ProjectShowcaseScrollProps {
+interface ProjectsSectionProps {
   projects: Project[];
 }
 
-export const ProjectShowcaseScroll: React.FC<ProjectShowcaseScrollProps> = ({
+export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   projects,
 }) => {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -34,9 +34,8 @@ export const ProjectShowcaseScroll: React.FC<ProjectShowcaseScrollProps> = ({
     if (!sectionRef.current || animationStateRef.current.isInitialized) return;
 
     const cards = cardRefs.current.filter(Boolean) as HTMLDivElement[];
+    if (cards.length === 0) return;
     console.log('Initializing GSAP timeline for', cards.length, 'projects');
-
-    ScrollTrigger.getAll().forEach(trigger => trigger.kill());
 
     const cardDistance = 60;
     const verticalDistance = 70;
@@ -65,8 +64,6 @@ export const ProjectShowcaseScroll: React.FC<ProjectShowcaseScrollProps> = ({
         scale: 0.95,
       });
     });
-
-
 
     const totalCards = cards.length;
     const pinDuration = totalCards * 1200;
@@ -98,17 +95,19 @@ export const ProjectShowcaseScroll: React.FC<ProjectShowcaseScrollProps> = ({
 
     return () => {
       console.log('Cleaning up GSAP timeline');
-      ScrollTrigger.getAll().forEach(trigger => trigger.kill());
+      masterTl.scrollTrigger?.kill();
+      masterTl.kill();
       animationStateRef.current.isInitialized = false;
     };
   }, [projects]);
 
   return (
     <section
+        id="projects"
         ref={sectionRef}
-        className="relative bg-background overflow-hidden min-h-screen py-20"
+        className="portfolio-section portfolio-section--screen relative bg-background overflow-hidden min-h-screen"
     >
-        <div className="container mx-auto px-20">
+        <div className="portfolio-container">
             <div className="flex flex-col lg:flex-row items-center justify-center gap-16 h-full">
                 {/* Kolom Teks */}
                 <div className="flex-1 text-center lg:text-left max-w-2xl">
@@ -158,3 +157,6 @@ export const ProjectShowcaseScroll: React.FC<ProjectShowcaseScrollProps> = ({
     </section>
   );
 };
+
+// Backwards-compatibility alias
+export const ProjectShowcaseScroll = ProjectsSection;

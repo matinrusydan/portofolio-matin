@@ -11,14 +11,10 @@ export function getBaseUrl() {
 
 export const BASE_URL = getBaseUrl();
 
-if (process.env.NODE_ENV === "development" || process.env.NODE_ENV === "production") {
-  console.log("🌐 Active BASE_URL:", BASE_URL);
-}
-
 export const apiEndpoints = {
-  projects: `${BASE_URL}/api/projects`,
-  certificates: `${BASE_URL}/api/certificates`,
-  contact: `${BASE_URL}/api/contact`,
+  projects: '/api/projects',
+  certificates: '/api/certificates',
+  contact: '/api/contact',
 };
 
 export const getUploadUrl = (filename: string): string => {

@@ -4,6 +4,10 @@ import { Button } from "@/components/ui/button"
 import TextType from "@/components/TextType"
 
 export function Hero() {
+  const scrollToContact = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
     <div
       className="relative flex flex-col items-center justify-center text-center px-6 md:px-8 min-h-[100vh] overflow-visible bg-transparent pt-[120px] z-10"
@@ -32,8 +36,8 @@ export function Hero() {
 
       {/* CTA */}
       <div className="mt-8">
-        <Button size="lg" className="rounded-[50px] px-10 md:px-12 md:py-5">
-          Lets Talk
+        <Button size="lg" className="rounded-[50px] px-10 md:px-12 md:py-5" onClick={scrollToContact}>
+          Let's Talk
         </Button>
       </div>
     </div>

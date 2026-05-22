@@ -2,8 +2,12 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { contactMessageSchema } from '@/lib/validations'
 import { withCors } from '@/lib/cors'
+import { requireAdmin } from '@/lib/admin-auth'
 
 export const GET = withCors(async (request: NextRequest) => {
+  const unauthorized = await requireAdmin(request)
+  if (unauthorized) return unauthorized
+
   try {
     const { searchParams } = new URL(request.url)
     const page = parseInt(searchParams.get('page') || '1')

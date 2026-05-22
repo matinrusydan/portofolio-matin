@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { projectSchema } from '@/lib/validations'
 import { saveFile } from '@/lib/file-storage' // Aligned with Certificate API imports
 import { withCors } from '@/lib/cors'
+import { requireAdmin } from '@/lib/admin-auth'
 
 export const GET = withCors(async (request: NextRequest) => {
   try {
@@ -64,6 +65,8 @@ export const GET = withCors(async (request: NextRequest) => {
 })
 
 export const POST = withCors(async (request: NextRequest) => {
+  const unauthorized = await requireAdmin(request)
+  if (unauthorized) return unauthorized
 
   try {
     const formData = await request.formData()

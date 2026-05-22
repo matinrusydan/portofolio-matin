@@ -3,7 +3,6 @@
 import { useState, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Upload, X } from 'lucide-react'
-import Image from 'next/image'
 
 interface ImageUploadProps {
   onImageSelect: (file: File) => void
@@ -91,11 +90,9 @@ export function ImageUpload({ onImageSelect, currentImage, className }: ImageUpl
 
         {preview ? (
           <div className="relative">
-            <Image
+            <img
               src={preview}
               alt="Preview"
-              width={200}
-              height={150}
               className="w-full h-32 object-cover rounded"
             />
             <Button

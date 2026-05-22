@@ -67,12 +67,13 @@ export function ContactForm({
 
   return (
     <section
+      id="contact"
       className={cn(
-        "relative w-full bg-background text-foreground py-20",
+        "portfolio-section relative w-full bg-background text-foreground",
         className,
       )}
     >
-      <div className="container mx-auto px-20">
+      <div className="portfolio-container">
         <div className="flex flex-col lg:flex-row items-center justify-center gap-16">
           {/* Kolom Teks */}
           <motion.div
@@ -206,3 +207,6 @@ function EnergySubmit({ className, children, ...props }: React.ComponentProps<ty
     </div>
   )
 }
+
+export const ContactSection = ContactForm;
+export default ContactSection;

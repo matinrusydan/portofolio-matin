@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { withCors } from '@/lib/cors'
+import { ADMIN_SESSION_COOKIE, verifyAdminSessionToken } from '@/lib/admin-auth'
 
 export const GET = withCors(async (request: NextRequest) => {
   try {
     const cookieStore = await cookies()
-    const adminSession = cookieStore.get('admin_session')
+    const adminSession = cookieStore.get(ADMIN_SESSION_COOKIE)
 
-    if (!adminSession) {
+    if (!(await verifyAdminSessionToken(adminSession?.value))) {
       return NextResponse.json(
         { error: 'Not authenticated' },
         { status: 401 }

@@ -48,10 +48,14 @@ function generateSecurePassword(length = 16) {
   return password.split('').sort(() => Math.random() - 0.5).join('');
 }
 
+function generateSessionSecret() {
+  return crypto.randomBytes(32).toString('hex');
+}
+
 /**
  * Update file environment dengan kredensial admin
  */
-function updateEnvFile(filePath, username, password) {
+function updateEnvFile(filePath, username, password, sessionSecret) {
   let content = '';
 
   // Baca konten yang ada jika file sudah ada
@@ -61,7 +65,9 @@ function updateEnvFile(filePath, username, password) {
 
   // Hapus kredensial admin yang sudah ada jika ada
   const lines = content.split('\n').filter(line =>
-    !line.startsWith('ADMIN_USERNAME=') && !line.startsWith('ADMIN_PASSWORD=')
+    !line.startsWith('ADMIN_USERNAME=') &&
+    !line.startsWith('ADMIN_PASSWORD=') &&
+    !line.startsWith('ADMIN_SESSION_SECRET=')
   );
 
   // Tambahkan kredensial admin baru
@@ -69,6 +75,7 @@ function updateEnvFile(filePath, username, password) {
   lines.push('# Admin Authentication');
   lines.push(`ADMIN_USERNAME=${username}`);
   lines.push(`ADMIN_PASSWORD=${password}`);
+  lines.push(`ADMIN_SESSION_SECRET=${sessionSecret}`);
 
   // Tulis kembali ke file
   fs.writeFileSync(filePath, lines.join('\n'), 'utf8');
@@ -129,14 +136,17 @@ async function setupAdmin() {
   }
 
   try {
+    const sessionSecret = generateSessionSecret();
+
     // Update file environment
-    updateEnvFile(ENV_LOCAL, username, password);
-    updateEnvFile(ENV_PRODUCTION, username, password);
+    updateEnvFile(ENV_LOCAL, username, password, sessionSecret);
+    updateEnvFile(ENV_PRODUCTION, username, password, sessionSecret);
 
     console.log('\n🎉 Setup akun admin berhasil!');
     console.log('\n📋 Ringkasan:');
     console.log(`   Username: ${username}`);
     console.log(`   Password: ${password}`);
+    console.log(`   Session Secret: ${sessionSecret}`);
     console.log('\n🔒 Penting:');
     console.log('   - Jaga kerahasiaan kredensial ini');
     console.log('   - Ganti password secara berkala');
@@ -159,4 +169,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { setupAdmin, generateSecurePassword };
+module.exports = { setupAdmin, generateSecurePassword, generateSessionSecret };

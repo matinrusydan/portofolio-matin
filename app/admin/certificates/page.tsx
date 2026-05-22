@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { CertificateForm } from '@/components/admin/CertificateForm'
 import { Plus, Edit, Trash2, ExternalLink } from 'lucide-react'
-import Image from 'next/image'
 import { apiEndpoints } from '@/lib/api'
 
 interface Certificate {
@@ -128,11 +127,10 @@ export default function CertificatesPage() {
           <div key={certificate.id} className="border rounded-lg p-4 space-y-4">
             {certificate.imagePath && (
               <div className="relative w-full h-32 rounded-lg overflow-hidden">
-                <Image
+                <img
                   src={certificate.imagePath}
                   alt={certificate.title}
-                  fill
-                  className="object-cover"
+                  className="h-full w-full object-cover"
                 />
               </div>
             )}

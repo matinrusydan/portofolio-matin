@@ -1,16 +1,17 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import { ADMIN_SESSION_COOKIE, verifyAdminSessionToken } from './lib/admin-auth'
 
-export function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
-  const token = request.cookies.get('admin_session')?.value
+  const token = request.cookies.get(ADMIN_SESSION_COOKIE)?.value
 
   if (pathname.startsWith('/admin/login')) {
     return NextResponse.next()
   }
 
   if (pathname.startsWith('/admin')) {
-    if (!token) {
+    if (!(await verifyAdminSessionToken(token))) {
       return NextResponse.redirect(new URL('/admin/login', request.url))
     }
   }

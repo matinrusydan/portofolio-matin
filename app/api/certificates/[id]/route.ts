@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { saveFile, deleteFile } from '@/lib/file-storage'
 import { handleCORS } from '@/lib/cors'
+import { requireAdmin } from '@/lib/admin-auth'
 
 export async function GET(
   request: NextRequest,
@@ -34,9 +35,23 @@ export async function PUT(
   const corsHeaders = handleCORS(request)
   if (corsHeaders instanceof NextResponse) return corsHeaders
 
+  const unauthorized = await requireAdmin(request)
+  if (unauthorized) {
+    Object.entries(corsHeaders).forEach(([key, value]) => unauthorized.headers.set(key, value))
+    return unauthorized
+  }
+
   try {
     const { id } = await params
     const formData = await request.formData()
+    const currentCertificate = await prisma.certificate.findUnique({
+      where: { id },
+      select: { imagePath: true }
+    })
+
+    if (!currentCertificate) {
+      return NextResponse.json({ error: 'Certificate not found' }, { status: 404, headers: corsHeaders })
+    }
 
     const data = {
       title: formData.get('title') as string,
@@ -52,16 +67,6 @@ export async function PUT(
     let imagePath = null
     const imageFile = formData.get('image') as File
     if (imageFile) {
-      // Delete old image if exists
-      const currentCertificate = await prisma.certificate.findUnique({
-        where: { id },
-        select: { imagePath: true }
-      })
-
-      if (currentCertificate?.imagePath) {
-        await deleteFile(currentCertificate.imagePath)
-      }
-
       // Upload new image
       imagePath = await saveFile(imageFile, 'certificate')
     }
@@ -76,6 +81,10 @@ export async function PUT(
       }
     })
 
+    if (imagePath && currentCertificate.imagePath && currentCertificate.imagePath !== imagePath) {
+      await deleteFile(currentCertificate.imagePath)
+    }
+
     return NextResponse.json(certificate, { headers: corsHeaders })
   } catch (error) {
     console.error('PUT certificate error:', error)
@@ -89,6 +98,12 @@ export async function DELETE(
 ) {
   const corsHeaders = handleCORS(request)
   if (corsHeaders instanceof NextResponse) return corsHeaders
+
+  const unauthorized = await requireAdmin(request)
+  if (unauthorized) {
+    Object.entries(corsHeaders).forEach(([key, value]) => unauthorized.headers.set(key, value))
+    return unauthorized
+  }
 
   try {
     const { id } = await params

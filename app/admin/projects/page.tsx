@@ -5,8 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { ProjectForm } from '@/components/admin/ProjectForm'
 import { Plus, Edit, Trash2 } from 'lucide-react'
-import Image from 'next/image'
-import { toast } from 'sonner'
+import toast from 'react-hot-toast'
 import { apiEndpoints } from '@/lib/api'
 
 // Aligned with Certificate page pattern - no toast import, using console for feedback
@@ -135,11 +134,10 @@ export default function ProjectsPage() {
           <div key={project.id} className="border rounded-lg p-4 space-y-4">
             {project.imagePath && (
               <div className="relative w-full h-32 rounded-lg overflow-hidden">
-                <Image
+                <img
                   src={project.imagePath}
                   alt={project.title}
-                  fill
-                  className="object-cover"
+                  className="h-full w-full object-cover"
                 />
               </div>
             )}

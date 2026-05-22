@@ -1,7 +1,7 @@
-  @import "tailwindcss";
-  @import "tw-animate-css";
   @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
   @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap");
+  @import "tailwindcss";
+  @import "tw-animate-css";
 
   @custom-variant dark (&:is(.dark *));
 
@@ -124,6 +124,34 @@
     }
   }
 
+  .portfolio-section {
+    padding-block: clamp(4.5rem, 8vw, 7rem);
+  }
+
+  .portfolio-section--screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .portfolio-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 5rem);
+  }
+
+  .hero-section {
+    min-height: 100vh;
+    background:
+      linear-gradient(
+        180deg,
+        #050505 0%,
+        #101010 56%,
+        var(--background) 100%
+      );
+  }
+
   .font-poppins {
     font-family: "Poppins", sans-serif;
   }
@@ -225,25 +253,3 @@
     }
   }
 
-  .hero-fade-container::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 20%; /* Tinggi gradien, bisa diatur antara 10-20% */
-    background: linear-gradient(to top, black, transparent);
-    pointer-events: none; /* Penting agar tidak menghalangi interaksi mouse */
-    /* Section layering */
-    section {
-      position: relative;
-      z-index: 10;
-    }
-
-    .lightrays-canvas {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-    }
-  }

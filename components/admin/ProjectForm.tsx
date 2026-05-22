@@ -149,7 +149,7 @@ export function ProjectForm({ initialData, onSubmit, onCancel }: ProjectFormProp
                         onChange={(e) => setTechInput(e.target.value)}
                         onKeyPress={handleKeyPress}
                       />
-                      <Button type="button" onClick={addTech} size="sm">
+                      <Button type="button" onClick={addTech} size="sm" aria-label="Add technology">
                         <Plus className="h-4 w-4" />
                       </Button>
                     </div>
@@ -160,6 +160,7 @@ export function ProjectForm({ initialData, onSubmit, onCancel }: ProjectFormProp
                           <button
                             type="button"
                             onClick={() => removeTech(tech)}
+                            aria-label={`Remove ${tech}`}
                             className="ml-1 hover:bg-destructive hover:text-destructive-foreground rounded-full p-0.5"
                           >
                             <X className="h-3 w-3" />

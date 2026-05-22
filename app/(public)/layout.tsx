@@ -11,7 +11,7 @@ export default function PublicLayout({
       label: "Home",
       bgColor: "#170D27",
       textColor: "#FFFFFF",
-      links: [{ label: "Go to Home", href: "#home", ariaLabel: "Navigate to Home section" }],
+      links: [{ label: "Go to Home", href: "#intro", ariaLabel: "Navigate to Home section" }],
     },
     {
       label: "About",
@@ -20,16 +20,22 @@ export default function PublicLayout({
       links: [{ label: "About Me", href: "#about", ariaLabel: "Navigate to About section" }],
     },
     {
-      label: "Projects",
+      label: "Skills",
       bgColor: "#1A1A2E",
       textColor: "#FFFFFF",
-      links: [{ label: "View Projects", href: "/projects", ariaLabel: "Navigate to Projects page" }],
+      links: [{ label: "Tech Stack", href: "#skills", ariaLabel: "Navigate to Skills section" }],
     },
     {
-      label: "Card Demo",
+      label: "Projects",
       bgColor: "#16213E",
       textColor: "#FFFFFF",
-      links: [{ label: "Card Swap Demo", href: "/card-swap-demo", ariaLabel: "Navigate to Card Swap Demo page" }],
+      links: [{ label: "View Projects", href: "#projects", ariaLabel: "Navigate to Projects section" }],
+    },
+    {
+      label: "Certificates",
+      bgColor: "#182034",
+      textColor: "#FFFFFF",
+      links: [{ label: "Achievements", href: "#certificates", ariaLabel: "Navigate to Certificates section" }],
     },
     {
       label: "Contact",

@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import ProfileCard from './ProfileCard';
+import ProfileCard from '@/components/ProfileCard';
 
 // Definisikan tipe data untuk props
 interface Profile {
@@ -24,9 +24,9 @@ export function AboutSection({ profile = {} }: { profile?: Profile }) {
   return (
     <section
       id="about"
-      className="min-h-screen py-20 bg-background overflow-visible"
+      className="portfolio-section portfolio-section--screen overflow-visible bg-background text-foreground"
     >
-      <div className="container mx-auto px-20">
+      <div className="portfolio-container">
         <div className="flex flex-col-reverse md:flex-row items-center justify-center gap-16">
           {/* Kolom Teks */}
           <div className="flex-1 text-center md:text-left max-w-2xl">

@@ -1,17 +1,16 @@
 "use client"
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import CoreLogo from "./CoreLogo"
-import EnergyLink from "./EnergyLink"
+import CoreLogo from "@/components/CoreLogo"
+import EnergyLink from "@/components/EnergyLink"
 import { SiReact, SiFigma, SiPython, SiJavascript, SiNodedotjs, SiTypescript, SiNextdotjs, SiLaravel } from 'react-icons/si'
 
-const SkillsNetwork = () => {
+export const SkillsSection = () => {
   const svgRef = useRef<SVGSVGElement>(null)
-  const containerRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLElement>(null)
   const [dimensions, setDimensions] = useState({ width: 1000, height: 480 })
   const [debugMode, setDebugMode] = useState(false)
   const [drawProgress, setDrawProgress] = useState(0)
-
   
   const colorPalette = useMemo(() => [
     '#e81cff', // Magenta
@@ -136,8 +135,8 @@ const SkillsNetwork = () => {
   }, [])
 
   return (
-    <div ref={containerRef} className="w-full h-screen bg-background text-white relative">
-      <svg ref={svgRef} viewBox={`0 0 ${dimensions.width} ${dimensions.height}`} className="w-full h-full">
+    <section id="skills" ref={containerRef} className="portfolio-section portfolio-section--screen w-full min-h-screen bg-background text-white relative">
+      <svg ref={svgRef} viewBox={`0 0 ${dimensions.width} ${dimensions.height}`} className="w-full h-[min(900px,calc(100vh-6rem))] min-h-[560px]">
         {/* Links from left */}
         {leftIcons.map((_, i) => {
           const start = getIconPosition("left", i)
@@ -200,8 +199,8 @@ const SkillsNetwork = () => {
         {/* 5. Gunakan `logoCenterPos` untuk logo */}
         <CoreLogo position={logoCenterPos} />
       </svg>
-    </div>
+    </section>
   )
 }
 
-export default SkillsNetwork
+export default SkillsSection

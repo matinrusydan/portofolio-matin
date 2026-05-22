@@ -1,11 +1,11 @@
 export const dynamic = 'force-dynamic';
 
-import { IntroSection } from "@/components/IntroSection";
-import { AboutSection } from "@/components/about-section";
-import SkillsNetwork from "@/components/SkillsNetwork";
-import { CertificatesShowcase } from "@/components/certificates/certificates-showcase"
-import { ProjectShowcaseScroll } from "@/components/ui/project-showcase-scroll"
-import { ContactForm } from "@/components/contact/contact-form"
+import { IntroSection } from "@/components/sections/intro-section";
+import { AboutSection } from "@/components/sections/about-section";
+import { SkillsSection } from "@/components/sections/skills-section";
+import { ProjectsSection } from "@/components/sections/projects-section";
+import { CertificatesSection } from "@/components/sections/certificates-section";
+import { ContactSection } from "@/components/sections/contact-section";
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 
@@ -53,14 +53,14 @@ export default async function HomePage() {
     <main className="relative overflow-visible">
       <IntroSection />
       <AboutSection profile={profileData} />
-      <SkillsNetwork />
+      <SkillsSection />
       <Suspense fallback={<div>Loading projects...</div>}>
-        <ProjectShowcaseScroll projects={projects.slice(0, 3)} />
+        <ProjectsSection projects={projects.slice(0, 3)} />
       </Suspense>
       <Suspense fallback={<div>Loading certificates...</div>}>
-        <CertificatesShowcase items={certificates} />
+        <CertificatesSection items={certificates} />
       </Suspense>
-      <ContactForm />
+      <ContactSection />
     </main>
   );
 }

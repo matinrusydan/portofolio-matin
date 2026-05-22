@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { withCors } from '@/lib/cors'
+import { ADMIN_SESSION_COOKIE, ADMIN_SESSION_MAX_AGE, createAdminSessionToken } from '@/lib/admin-auth'
 
 export const POST = withCors(async (request: NextRequest) => {
   try {
@@ -32,16 +33,15 @@ export const POST = withCors(async (request: NextRequest) => {
       )
     }
 
-    // Create session token (simple approach - in production, use JWT or similar)
-    const sessionToken = `admin_session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+    const sessionToken = await createAdminSessionToken()
 
     // Set cookie
     const cookieStore = await cookies()
-    cookieStore.set('admin_session', sessionToken, {
+    cookieStore.set(ADMIN_SESSION_COOKIE, sessionToken, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'strict',
-      maxAge: 60 * 60 * 24, // 24 hours
+      maxAge: ADMIN_SESSION_MAX_AGE,
       path: '/',
     })
 

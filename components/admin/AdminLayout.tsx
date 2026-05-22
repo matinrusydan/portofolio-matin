@@ -65,6 +65,10 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
     }
   }
 
+  if (pathname === '/admin/login') {
+    return <>{children}</>
+  }
+
   if (isLoading) {
     return <div className="min-h-screen flex items-center justify-center">Loading...</div>
   }

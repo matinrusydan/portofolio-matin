@@ -3,7 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { ProjectForm } from '@/components/admin/ProjectForm'
 import { CertificateForm } from '@/components/admin/CertificateForm'
-import { ContactForm } from '@/components/contact/contact-form'
+import { ContactForm } from '@/components/sections/contact-section'
 
 // Mock console.log to capture form submit logs
 const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
@@ -17,7 +17,10 @@ vi.mock('sonner', () => ({
 }))
 
 vi.mock('react-hot-toast', () => ({
-  default: vi.fn(),
+  default: {
+    success: vi.fn(),
+    error: vi.fn(),
+  },
 }))
 
 // Mock file storage for image uploads
@@ -48,7 +51,7 @@ describe('Form Submission Audit', () => {
 
       // Add technology
       await user.type(screen.getByPlaceholderText(/add technology/i), 'React')
-      await user.click(screen.getByRole('button', { name: /plus/i }))
+      await user.click(screen.getByRole('button', { name: /add technology/i }))
 
       // Submit form
       await user.click(screen.getByRole('button', { name: /create project/i }))

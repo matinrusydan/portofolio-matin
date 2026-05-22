@@ -18,6 +18,9 @@ pnpm install
 Update `.env` with your Neon database connection string:
 ```env
 DATABASE_URL="postgresql://[your-neon-user]:[your-neon-password]@[your-neon-host]/[your-database]?sslmode=require"
+ADMIN_USERNAME="admin"
+ADMIN_PASSWORD="use-a-strong-password"
+ADMIN_SESSION_SECRET="generate-a-long-random-secret"
 ```
 
 **Note:** Supabase environment variables have been removed as part of the migration to Neon PostgreSQL.

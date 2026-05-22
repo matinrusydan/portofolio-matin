@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { saveFile, deleteFile } from '@/lib/file-storage'
+import { requireAdmin } from '@/lib/admin-auth'
 
 export async function GET(
   request: NextRequest,
@@ -27,9 +28,20 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const unauthorized = await requireAdmin(request)
+  if (unauthorized) return unauthorized
+
   try {
     const { id } = await params
     const formData = await request.formData()
+    const currentProject = await prisma.project.findUnique({
+      where: { id },
+      select: { imagePath: true }
+    })
+
+    if (!currentProject) {
+      return NextResponse.json({ error: 'Project not found' }, { status: 404 })
+    }
 
     const data = {
       title: formData.get('title') as string,
@@ -60,13 +72,9 @@ export async function PUT(
 
     // Delete old image only after successful update
     if (newImagePath) {
-      const oldProject = await prisma.project.findUnique({
-        where: { id },
-        select: { imagePath: true }
-      })
-      if (oldProject?.imagePath && oldProject.imagePath !== newImagePath) {
-        await deleteFile(oldProject.imagePath)
-        console.log('Old image deleted:', oldProject.imagePath)
+      if (currentProject.imagePath && currentProject.imagePath !== newImagePath) {
+        await deleteFile(currentProject.imagePath)
+        console.log('Old image deleted:', currentProject.imagePath)
       }
     }
 
@@ -81,6 +89,9 @@ export async function DELETE(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const unauthorized = await requireAdmin(request)
+  if (unauthorized) return unauthorized
+
   try {
     const { id } = await params
     // Delete image from storage
