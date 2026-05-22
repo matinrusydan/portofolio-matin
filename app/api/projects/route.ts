@@ -84,6 +84,19 @@ export const POST = withCors(async (request: NextRequest) => {
     // Validate data - aligned with Certificate API pattern
     projectSchema.parse(data)
 
+    // Validasi maksimal 3 project featured
+    if (data.isFeatured) {
+      const featuredCount = await prisma.project.count({
+        where: { isFeatured: true }
+      })
+      if (featuredCount >= 3) {
+        return NextResponse.json(
+          { error: 'Maksimal 3 project yang dapat dijadikan featured.' },
+          { status: 400 }
+        )
+      }
+    }
+
     // Handle image upload using local storage - aligned with Certificate API pattern
     let imagePath = null
     const imageFile = formData.get('image') as File

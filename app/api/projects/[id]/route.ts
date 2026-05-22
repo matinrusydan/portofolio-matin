@@ -52,6 +52,22 @@ export async function PUT(
       orderIndex: parseInt(formData.get('orderIndex') as string) || 0,
     }
 
+    // Validasi maksimal 3 project featured
+    if (data.isFeatured) {
+      const featuredCount = await prisma.project.count({
+        where: {
+          isFeatured: true,
+          id: { not: id }
+        }
+      })
+      if (featuredCount >= 3) {
+        return NextResponse.json(
+          { error: 'Maksimal 3 project yang dapat dijadikan featured.' },
+          { status: 400 }
+        )
+      }
+    }
+
     // Handle image upload using local storage
     let newImagePath = null
     const imageFile = formData.get('image') as File

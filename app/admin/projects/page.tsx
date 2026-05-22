@@ -60,6 +60,9 @@ export default function ProjectsPage() {
         setDialogOpen(false)
         setEditingProject(null)
         toast.success(editingProject ? 'Project berhasil diperbarui!' : 'Project berhasil dibuat!')
+      } else {
+        const errorData = await response.json().catch(() => ({}))
+        toast.error(errorData.error || 'Gagal menyimpan project.')
       }
     } catch (error) {
       console.error('Failed to save project:', error)
