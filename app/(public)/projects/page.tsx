@@ -28,19 +28,71 @@ async function getAllProjects() {
 export default async function ProjectsPage() {
   const projects = await getAllProjects();
 
+  // Calculate dynamic stats
+  const totalProjects = projects.length;
+  const featuredCount = projects.filter((p: any) => p.isFeatured).length;
+  
+  // Get unique tech count
+  const allTech = projects.flatMap((p: any) => p.techStack || []);
+  const uniqueTechCount = new Set(allTech).size;
+
   return (
     <main className="relative overflow-visible pt-28 md:pt-36 min-h-screen flex flex-col justify-between">
-      <div className="portfolio-section flex-1">
+      {/* Decorative Hero Background */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.15),rgba(255,255,255,0))] pointer-events-none z-0" />
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:14px_24px] pointer-events-none z-0" />
+
+      <div className="portfolio-section flex-1 relative z-10">
         <div className="portfolio-container">
-          {/* Intro Section */}
-          <div className="max-w-2xl mb-12">
-            <h1 className="text-3xl font-bold md:text-5xl bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent mb-4">
-              All Projects
+          
+          {/* Premium Hero Intro Section */}
+          <div className="relative z-10 text-center max-w-3xl mx-auto mb-16 md:mb-24 flex flex-col items-center">
+            {/* Badge */}
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 border border-primary/25 text-primary mb-6 animate-pulse">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+              Creative Archive
+            </span>
+
+            {/* Title */}
+            <h1 className="text-4xl sm:text-6xl font-extrabold font-manrope tracking-tight leading-tight text-center mb-6">
+              <span className="bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
+                Crafting Code,
+              </span>
+              <span className="block text-muted-foreground font-light text-3xl sm:text-5xl mt-2">
+                Designing Solutions
+              </span>
             </h1>
-            <p className="text-muted-foreground leading-relaxed">
-              Explore my complete list of works, side projects, and experiments.
-              {projects.length > 0 && ` Currently showing ${projects.length} project${projects.length > 1 ? 's' : ''}.`}
+
+            {/* Description */}
+            <p className="max-w-2xl text-base md:text-lg text-muted-foreground leading-relaxed mb-10 text-pretty">
+              Welcome to my project vault. A curation of software engineering builds, web applications, 
+              and experimental designs that bridge user experience with advanced technology.
             </p>
+
+            {/* Glassmorphism Stats Cards */}
+            <div className="grid grid-cols-3 gap-4 w-full max-w-2xl mt-4">
+              {/* Stat 1 */}
+              <div className="p-4 rounded-xl bg-background/50 border border-primary/10 backdrop-blur-md flex flex-col items-center justify-center hover:border-primary/20 transition-all duration-300 group hover:-translate-y-0.5">
+                <span className="text-2xl md:text-4xl font-bold text-foreground font-poppins">{totalProjects}</span>
+                <span className="text-[10px] md:text-xs text-muted-foreground font-medium mt-1 uppercase tracking-wider group-hover:text-primary transition-colors">Total Builds</span>
+              </div>
+              {/* Stat 2 */}
+              <div className="p-4 rounded-xl bg-background/50 border border-primary/10 backdrop-blur-md flex flex-col items-center justify-center hover:border-primary/20 transition-all duration-300 group hover:-translate-y-0.5">
+                <span className="text-2xl md:text-4xl font-bold text-foreground font-poppins">{featuredCount}</span>
+                <span className="text-[10px] md:text-xs text-muted-foreground font-medium mt-1 uppercase tracking-wider group-hover:text-primary transition-colors">Featured</span>
+              </div>
+              {/* Stat 3 */}
+              <div className="p-4 rounded-xl bg-background/50 border border-primary/10 backdrop-blur-md flex flex-col items-center justify-center hover:border-primary/20 transition-all duration-300 group hover:-translate-y-0.5">
+                <span className="text-2xl md:text-4xl font-bold text-foreground font-poppins">{uniqueTechCount}</span>
+                <span className="text-[10px] md:text-xs text-muted-foreground font-medium mt-1 uppercase tracking-wider group-hover:text-primary transition-colors">Technologies</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Section Heading for Grid */}
+          <div className="flex items-center justify-between mb-8 border-b border-primary/10 pb-4">
+            <h2 className="text-xl font-semibold text-foreground">Project Index</h2>
+            <span className="text-xs text-muted-foreground">Showing all {projects.length} results</span>
           </div>
 
           {/* Projects Grid */}
