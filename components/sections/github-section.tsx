@@ -82,7 +82,7 @@ export function GithubSection() {
 
   if (!mounted) {
     return (
-      <section id="github" className="portfolio-section relative w-full bg-background text-foreground py-20 border-t border-primary/10">
+      <section id="github" className="portfolio-section relative w-full bg-background text-foreground border-t border-primary/10">
         <div className="portfolio-container h-[300px]"></div>
       </section>
     );
@@ -91,7 +91,7 @@ export function GithubSection() {
   return (
     <section
       id="github"
-      className="portfolio-section relative w-full bg-background text-foreground py-24 border-t border-primary/10"
+      className="portfolio-section relative w-full bg-background text-foreground border-t border-primary/10"
     >
       <div className="portfolio-container">
         <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
