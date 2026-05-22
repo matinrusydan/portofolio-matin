@@ -5,6 +5,7 @@ import { AboutSection } from "@/components/sections/about-section";
 import { SkillsSection } from "@/components/sections/skills-section";
 import { ProjectsSection } from "@/components/sections/projects-section";
 import { CertificatesSection } from "@/components/sections/certificates-section";
+import { GithubSection } from "@/components/sections/github-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
@@ -60,6 +61,7 @@ export default async function HomePage() {
       <Suspense fallback={<div>Loading certificates...</div>}>
         <CertificatesSection items={certificates} />
       </Suspense>
+      <GithubSection />
       <ContactSection />
     </main>
   );
