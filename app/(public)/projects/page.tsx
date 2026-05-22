@@ -37,7 +37,7 @@ export default async function ProjectsPage() {
   const uniqueTechCount = new Set(allTech).size;
 
   return (
-    <main className="relative overflow-visible pt-[140px] md:pt-[180px] min-h-screen flex flex-col justify-between">
+    <main className="relative overflow-visible pt-[50px] min-h-screen flex flex-col justify-between">
       {/* Decorative Hero Background */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.15),rgba(255,255,255,0))] pointer-events-none z-0" />
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:14px_24px] pointer-events-none z-0" />
