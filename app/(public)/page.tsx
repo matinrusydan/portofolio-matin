@@ -7,6 +7,7 @@ import { ProjectsSection } from "@/components/sections/projects-section";
 import { CertificatesSection } from "@/components/sections/certificates-section";
 import { GithubSection } from "@/components/sections/github-section";
 import { ContactSection } from "@/components/sections/contact-section";
+import Footer from "@/components/footer";
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 
@@ -63,6 +64,7 @@ export default async function HomePage() {
       </Suspense>
       <GithubSection />
       <ContactSection />
+      <Footer />
     </main>
   );
 }
