@@ -61,3 +61,14 @@ enum ContactStatus {
   REPLIED
   ARCHIVED
 }
+
+/// Akun admin yang tersimpan di database (password di-hash dengan bcryptjs)
+model AdminAccount {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admin_accounts")
+}

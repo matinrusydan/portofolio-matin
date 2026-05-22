@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server'
 import { cookies } from 'next/headers'
 import { withCors } from '@/lib/cors'
 import { ADMIN_SESSION_COOKIE, ADMIN_SESSION_MAX_AGE, createAdminSessionToken } from '@/lib/admin-auth'
+import { prisma } from '@/lib/prisma'
+import { verifyPassword } from '@/lib/password'
 
 export const POST = withCors(async (request: NextRequest) => {
   try {
@@ -15,18 +17,14 @@ export const POST = withCors(async (request: NextRequest) => {
       )
     }
 
-    // Check credentials against environment variables
-    const adminUsername = process.env.ADMIN_USERNAME
-    const adminPassword = process.env.ADMIN_PASSWORD
+    // Cek credentials dari database (DB-backed auth)
+    const admin = await prisma.adminAccount.findUnique({
+      where: { username },
+    })
 
-    if (!adminUsername || !adminPassword) {
-      return NextResponse.json(
-        { error: 'Admin credentials not configured' },
-        { status: 500 }
-      )
-    }
-
-    if (username !== adminUsername || password !== adminPassword) {
+    // Jika admin tidak ditemukan atau password salah, berikan response yang sama
+    // untuk mencegah username enumeration attack
+    if (!admin || !(await verifyPassword(password, admin.passwordHash))) {
       return NextResponse.json(
         { error: 'Invalid credentials' },
         { status: 401 }
