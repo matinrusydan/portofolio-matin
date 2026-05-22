@@ -1,204 +1,79 @@
 "use client"
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import CoreLogo from "@/components/CoreLogo"
-import EnergyLink from "@/components/EnergyLink"
-import { SiReact, SiFigma, SiPython, SiJavascript, SiNodedotjs, SiTypescript, SiNextdotjs, SiLaravel } from 'react-icons/si'
+import React, { useEffect, useRef, useState } from "react"
+import { GoogleGeminiEffect } from "@/components/ui/google-gemini-effect"
 
 export const SkillsSection = () => {
-  const svgRef = useRef<SVGSVGElement>(null)
   const containerRef = useRef<HTMLElement>(null)
-  const [dimensions, setDimensions] = useState({ width: 1000, height: 480 })
-  const [debugMode, setDebugMode] = useState(false)
-  const [drawProgress, setDrawProgress] = useState(0)
-  
-  const colorPalette = useMemo(() => [
-    '#e81cff', // Magenta
-    '#40c9ff', // Cyan
-    '#ff00a2', // Pink Terang
-    '#40c9ff', // Cyan (diulang untuk variasi)
-  ], []);
-
-  const leftIcons = useMemo(() => [
-    { name: "React", component: SiReact },
-    { name: "Figma", component: SiFigma },
-    { name: "Python", component: SiPython },
-    { name: "JavaScript", component: SiJavascript },
-  ], []);
-
-  const rightIcons = useMemo(() => [
-    { name: "Node.js", component: SiNodedotjs },
-    { name: "TypeScript", component: SiTypescript },
-    { name: "Next.js", component: SiNextdotjs },
-    { name: "Laravel", component: SiLaravel },
-  ], []);
-
-  // --- PERUBAHAN DI SINI ---
-
-  // 1. Definisikan titik tengah untuk tujuan GARIS
-  const lineCenterPos = { 
-    x: dimensions.width / 2, 
-    y: dimensions.height / 2 
-  };
-
-  // 2. Definisikan posisi untuk LOGO dengan offset vertikal
-  const verticalOffset = 30; // Geser logo ke atas sejauh 30px
-  const logoCenterPos = useMemo(() => ({
-    x: dimensions.width / 2,
-    y: (dimensions.height / 2) - verticalOffset,
-  }), [dimensions.width, dimensions.height]);
-
-  const getIconPosition = useCallback((side: "left" | "right", index: number) => {
-    const rows = 4
-    const topPadding = 250
-    const bottomPadding = 250
-    const usable = dimensions.height - topPadding - bottomPadding
-    const spacing = usable / (rows - 1)
-    const y = topPadding + spacing * index
-    const horizontalMargin = 220
-    const x = side === "left" ? horizontalMargin : dimensions.width - horizontalMargin
-    return { x, y }
-  }, [dimensions.width, dimensions.height])
+  const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
-    const updateDimensions = () => {
-      if (!svgRef.current) return
-      const rect = svgRef.current.getBoundingClientRect()
-      setDimensions({ width: rect.width, height: rect.height })
-    }
-    updateDimensions()
-    window.addEventListener("resize", updateDimensions)
-    return () => window.removeEventListener("resize", updateDimensions)
-  }, [])
-
-  useEffect(() => {
-    if (!containerRef.current) return
-
-    // Smooth easing function for progress
-    const easeInOutQuad = (t: number): number => {
-      return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
-    }
-
-    let ticking = false
-    let lastProgress = 0
-
-    // Calculate progress based on how centered the element is in viewport
-    const calculateProgress = () => {
-      if (!containerRef.current || ticking) return
-
-      ticking = true
-
-      requestAnimationFrame(() => {
-        const rect = containerRef.current!.getBoundingClientRect()
-        const windowHeight = window.innerHeight
-        const elementCenter = rect.top + rect.height / 2
-        const viewportCenter = windowHeight / 2
-
-        // Distance from element center to viewport center
-        const distanceFromCenter = Math.abs(elementCenter - viewportCenter)
-
-        // Maximum distance where we still want some effect
-        const maxDistance = windowHeight / 2 + rect.height / 2
-
-        // Progress is highest when element is centered, lowest when far from center
-        const rawProgress = 1 - (distanceFromCenter / maxDistance)
-
-        // Clamp and ease
-        const clampedProgress = Math.max(0, Math.min(1, rawProgress))
-        const easedProgress = easeInOutQuad(clampedProgress)
-
-        // Only update if progress changed significantly to reduce updates
-        if (Math.abs(easedProgress - lastProgress) > 0.05) {
-          setDrawProgress(easedProgress)
-          lastProgress = easedProgress
-        }
-
-        ticking = false
-      })
-    }
-
-    // Use passive scroll listener for better performance
     const handleScroll = () => {
-      calculateProgress()
+      if (!containerRef.current) return
+      const rect = containerRef.current.getBoundingClientRect()
+      const windowHeight = window.innerHeight
+
+      // Total height the sticky element moves through
+      const totalScrollable = rect.height - windowHeight
+      if (totalScrollable <= 0) return
+
+      // Scrolled amount (when container top goes above viewport top)
+      const scrolled = -rect.top
+      const progress = Math.max(0, Math.min(1, scrolled / totalScrollable))
+
+      setScrollProgress(progress)
     }
 
-    // Initial calculation
-    calculateProgress()
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    window.addEventListener("resize", handleScroll, { passive: true })
 
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('resize', calculateProgress, { passive: true })
+    // Initial check
+    handleScroll()
 
     return () => {
-      window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('resize', calculateProgress)
+      window.removeEventListener("scroll", handleScroll)
+      window.removeEventListener("resize", handleScroll)
     }
   }, [])
 
+  const transformProgress = (
+    progress: number,
+    input: [number, number],
+    output: [number, number]
+  ) => {
+    const [inMin, inMax] = input;
+    const [outMin, outMax] = output;
+    if (progress <= inMin) return outMin;
+    if (progress >= inMax) return outMax;
+    const ratio = (progress - inMin) / (inMax - inMin);
+    return outMin + ratio * (outMax - outMin);
+  };
+
+  const pathLengthFirst = transformProgress(scrollProgress, [0, 0.8], [0.2, 1.2])
+  const pathLengthSecond = transformProgress(scrollProgress, [0, 0.8], [0.15, 1.2])
+  const pathLengthThird = transformProgress(scrollProgress, [0, 0.8], [0.1, 1.2])
+  const pathLengthFourth = transformProgress(scrollProgress, [0, 0.8], [0.05, 1.2])
+  const pathLengthFifth = transformProgress(scrollProgress, [0, 0.8], [0, 1.2])
+
   return (
-    <section id="skills" ref={containerRef} className="portfolio-section portfolio-section--screen w-full min-h-screen bg-background text-white relative">
-      <svg ref={svgRef} viewBox={`0 0 ${dimensions.width} ${dimensions.height}`} className="w-full h-[min(900px,calc(100vh-6rem))] min-h-[560px]">
-        {/* Links from left */}
-        {leftIcons.map((_, i) => {
-          const start = getIconPosition("left", i)
-          return (
-            <EnergyLink
-              key={`left-link-${i}`}
-              startPos={start}
-              // 3. Gunakan `lineCenterPos` untuk garis
-              coreCenter={lineCenterPos}
-              side="left"
-              index={i}
-              curvature={0.7}
-              iconColor={colorPalette[i % colorPalette.length]}
-              debugMode={debugMode}
-              drawProgress={drawProgress}
-            />
-          )
-        })}
-
-        {/* Links from right */}
-        {rightIcons.map((_, i) => {
-          const start = getIconPosition("right", i)
-          return (
-            <EnergyLink
-              key={`right-link-${i}`}
-              startPos={start}
-              // 4. Gunakan `lineCenterPos` untuk garis
-              coreCenter={lineCenterPos}
-              side="right"
-              index={i}
-              curvature={0.7}
-              iconColor={colorPalette[i % colorPalette.length]}
-              debugMode={debugMode}
-              drawProgress={drawProgress}
-            />
-          )
-        })}
-
-        {/* Tech Icons */}
-        {leftIcons.map((icon, i) => {
-          const pos = getIconPosition("left", i)
-          const IconComp = icon.component as React.ComponentType<{ size: number; color: string }>;
-          return (
-            <g key={`left-icon-${i}`} transform={`translate(${pos.x - 25}, ${pos.y - 25})`}>
-              <IconComp size={50} color="white" />
-            </g>
-          )
-        })}
-        {rightIcons.map((icon, i) => {
-          const pos = getIconPosition("right", i)
-          const IconComp = icon.component as React.ComponentType<{ size: number; color: string }>;
-          return (
-            <g key={`right-icon-${i}`} transform={`translate(${pos.x - 25}, ${pos.y - 25})`}>
-              <IconComp size={50} color="white" />
-            </g>
-          )
-        })}
-
-        {/* Core Logo */}
-        {/* 5. Gunakan `logoCenterPos` untuk logo */}
-        <CoreLogo position={logoCenterPos} />
-      </svg>
+    <section
+      id="skills"
+      ref={containerRef}
+      className="portfolio-section h-[500vh] bg-background w-full relative overflow-clip"
+    >
+      <div className="portfolio-container h-full relative">
+        <GoogleGeminiEffect
+          title="My Tech Stack & Skills"
+          description="A visual representation of the core technologies and modern developer tools that form the foundation of my engineering toolkit."
+          pathLengths={[
+            pathLengthFirst,
+            pathLengthSecond,
+            pathLengthThird,
+            pathLengthFourth,
+            pathLengthFifth,
+          ]}
+        />
+      </div>
     </section>
   )
 }
