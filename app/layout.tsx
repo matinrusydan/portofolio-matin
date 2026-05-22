@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   title: "Matin Rusydan",
   description: "Created with v0",
   generator: "v0.app",
+  icons: {
+    icon: "/logo-matbrew-bulat.png",
+    shortcut: "/logo-matbrew-bulat.png",
+    apple: "/logo-matbrew-bulat.png",
+  },
 }
 
 export default function RootLayout({
