@@ -4,39 +4,39 @@ import { Github, Linkedin, Mail} from "lucide-react"
 export default function Footer() {
   return (
     <footer className="bg-background border-t border-primary/10 relative z-[1]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div className="portfolio-container py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Navigation Links */}
           <div>
             <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">Navigation</h4>
             <ul className="space-y-2">
               <li>
-                <Link href="#about" className="text-foreground hover:text-primary transition-colors">
+                <Link href="/#about" className="text-foreground hover:text-primary transition-colors">
                   About
                 </Link>
               </li>
               <li>
-                <Link href="#skills" className="text-foreground hover:text-primary transition-colors">
+                <Link href="/#skills" className="text-foreground hover:text-primary transition-colors">
                   Skills
                 </Link>
               </li>
               <li>
-                <Link href="#projects" className="text-foreground hover:text-primary transition-colors">
+                <Link href="/projects" className="text-foreground hover:text-primary transition-colors">
                   Projects
                 </Link>
               </li>
               <li>
-                <Link href="#certificates" className="text-foreground hover:text-primary transition-colors">
+                <Link href="/#certificates" className="text-foreground hover:text-primary transition-colors">
                   Certificates
                 </Link>
               </li>
               <li>
-                <Link href="#github" className="text-foreground hover:text-primary transition-colors">
+                <Link href="/#github" className="text-foreground hover:text-primary transition-colors">
                   GitHub
                 </Link>
               </li>
               <li>
-                <Link href="#contact" className="text-foreground hover:text-primary transition-colors">
+                <Link href="/#contact" className="text-foreground hover:text-primary transition-colors">
                   Contact
                 </Link>
               </li>
@@ -57,10 +57,7 @@ export default function Footer() {
               </li>
             </ul>
             <div className="flex space-x-4 mt-6">
-              <Link href="https://github.com/matinrusydan" target="_blank" className="text-muted-foreground hover:text-primary transition-colors">
-                <Github className="w-5 h-5" />
-              </Link>
-              <Link href="#" className="text-muted-foreground hover:text-primary transition-colors">
+              <Link href="https://www.linkedin.com/in/matin-rusydan-b87671368/" className="text-muted-foreground hover:text-primary transition-colors">
                 <Linkedin className="w-5 h-5" />
               </Link>
             </div>
