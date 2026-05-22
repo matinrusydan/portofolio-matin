@@ -169,8 +169,8 @@ const CardNav: React.FC<CardNavProps> = ({
     >
       <nav
         ref={navRef}
-        className={`card-nav ${isExpanded ? 'open' : ''} block h-[60px] p-0 rounded-[30px] shadow-md relative overflow-hidden will-change-[height]`}
-        style={{ backgroundColor: baseColor }}
+        className={`card-nav ${isExpanded ? 'open' : ''} block h-[60px] p-0 rounded-[30px] border border-white/10 backdrop-blur-md shadow-lg relative overflow-hidden will-change-[height]`}
+        style={{ backgroundColor: baseColor === 'transparent' ? 'rgba(255, 255, 255, 0.03)' : baseColor }}
       >
         <div className="card-nav-top absolute inset-x-0 top-0 h-[60px] flex items-center justify-between p-2 pl-[1.1rem] z-[2]">
           <div
@@ -182,24 +182,24 @@ const CardNav: React.FC<CardNavProps> = ({
             style={{ color: menuColor || '#000' }}
           >
             <div
-              className={`hamburger-line w-[30px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${
+              className={`hamburger-line w-[22px] md:w-[30px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${
                 isHamburgerOpen ? 'translate-y-[4px] rotate-45' : ''
               } group-hover:opacity-75`}
             />
             <div
-              className={`hamburger-line w-[30px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${
+              className={`hamburger-line w-[22px] md:w-[30px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${
                 isHamburgerOpen ? '-translate-y-[4px] -rotate-45' : ''
               } group-hover:opacity-75`}
             />
           </div>
 
           <div className="logo-container flex items-center md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 order-1 md:order-none">
-            <Image src="/logo-matbrew.svg" alt={logoAlt} width={246} height={20} className="logo" priority />
+            <Image src="/logo-matbrew.svg" alt={logoAlt} width={246} height={20} className="logo w-[150px] md:w-[246px] h-auto" priority />
           </div>
 
           <div className="github-logo-container order-3 md:order-none">
             <Link href={githubUrl} target="_blank" aria-label="GitHub">
-              <Image src={githubLogo} alt="GitHub Logo" width={37} height={37} />
+              <Image src={githubLogo} alt="GitHub Logo" width={37} height={37} className="w-[28px] md:w-[37px] h-auto" />
             </Link>
           </div>
         </div>

@@ -90,7 +90,7 @@ export const GoogleGeminiEffect = ({
       {/* Matbrew Logo di Tengah (Tanpa Border Class) */}
       <div className="w-full h-[890px] -top-60 md:-top-40 flex items-center justify-center absolute">
         <div className="relative z-30 md:mt-4 mt-2 flex flex-col items-center gap-4">
-          <div className="w-48 h-48 flex items-center justify-center transition-all duration-500 hover:scale-105">
+          <div className="w-24 h-24 md:w-48 md:h-48 flex items-center justify-center transition-all duration-500 hover:scale-105">
             <img src="/logo-matbrew.png" alt="Matbrew Logo" className="w-full h-full object-contain" />
           </div>
         </div>
