@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ProjectCard } from '@/components/ui/project-card';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
@@ -147,13 +148,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                         different technologies and design approaches with interactive animations.
                     </p>
                     <div className="flex justify-center lg:justify-start">
-                      <Link
-                        href="/projects"
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary/10 hover:bg-primary/20 border border-primary/20 hover:border-primary/40 text-primary transition-all duration-300 font-medium group text-sm"
-                      >
-                        View All Projects
-                        <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                      </Link>
+                      <Button asChild size="lg" className="rounded-full px-8">
+                        <Link href="/projects" className="group">
+                          View All Projects
+                          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                        </Link>
+                      </Button>
                     </div>
                 </div>
 
