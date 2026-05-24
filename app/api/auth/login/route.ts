@@ -44,10 +44,14 @@ export const POST = withCors(async (request: NextRequest) => {
     })
 
     return NextResponse.json({ success: true })
-  } catch (error) {
+  } catch (error: any) {
     console.error('Login error:', error)
     return NextResponse.json(
-      { error: 'Internal server error' },
+      { 
+        error: 'Internal server error', 
+        message: error?.message || String(error),
+        stack: error?.stack
+      },
       { status: 500 }
     )
   }
