@@ -33,8 +33,14 @@ export default function AdminLogin() {
       if (response.ok) {
         router.push('/admin')
       } else {
-        const data = await response.json()
-        setError(data.error || 'Login failed')
+        let errorMessage = 'Login failed'
+        try {
+          const data = await response.json()
+          errorMessage = data.error || errorMessage
+        } catch {
+          errorMessage = `Server error (${response.status})`
+        }
+        setError(errorMessage)
       }
     } catch (err) {
       setError('An error occurred during login')
