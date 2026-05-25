@@ -12,6 +12,7 @@ interface LightRaysProps {
   pulsating?: boolean;
   fadeDistance?: number;
   saturation?: number;
+  intensity?: number;
   followMouse?: boolean;
   mouseInfluence?: number;
   noiseAmount?: number;
@@ -57,6 +58,7 @@ const LightRays: React.FC<LightRaysProps> = ({
   pulsating = false,
   fadeDistance = 1.0,
   saturation = 1.0,
+  intensity = 1.0,
   followMouse = true,
   mouseInfluence = 0.1,
   noiseAmount = 0.0,
@@ -124,6 +126,7 @@ uniform float rayLength;
 uniform float pulsating;
 uniform float fadeDistance;
 uniform float saturation;
+uniform float intensity;
 uniform vec2  mousePos;
 uniform float mouseInfluence;
 uniform float noiseAmount;
@@ -195,7 +198,8 @@ void mainImage(out vec4 fragColor, in vec2 fragCoord) {
     fragColor.rgb = mix(vec3(gray), fragColor.rgb, saturation);
   }
 
-  fragColor.rgb *= raysColor;
+  fragColor.rgb *= raysColor * intensity;
+  fragColor.a *= min(intensity, 1.5);
 }
 
 void main() {
@@ -218,6 +222,7 @@ void main() {
         pulsating: { value: pulsating ? 1.0 : 0.0 },
         fadeDistance: { value: fadeDistance },
         saturation: { value: saturation },
+        intensity: { value: intensity },
         mousePos: { value: [0.5, 0.5] },
         mouseInfluence: { value: mouseInfluence },
         noiseAmount: { value: noiseAmount },
@@ -325,6 +330,7 @@ void main() {
     pulsating,
     fadeDistance,
     saturation,
+    intensity,
     followMouse,
     mouseInfluence,
     noiseAmount,
@@ -344,6 +350,7 @@ void main() {
     u.pulsating.value = pulsating ? 1.0 : 0.0;
     u.fadeDistance.value = fadeDistance;
     u.saturation.value = saturation;
+    u.intensity.value = intensity;
     u.mouseInfluence.value = mouseInfluence;
     u.noiseAmount.value = noiseAmount;
     u.distortion.value = distortion;
@@ -362,6 +369,7 @@ void main() {
     pulsating,
     fadeDistance,
     saturation,
+    intensity,
     mouseInfluence,
     noiseAmount,
     distortion

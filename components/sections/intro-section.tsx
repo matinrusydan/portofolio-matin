@@ -39,8 +39,9 @@ export function IntroSection({ ownerName, headlineLine1, headlineLine2, descript
             raysOrigin="top-center"
             raysColor="#ffffff"
             rayLength={2.0}
-            fadeDistance={0.8}
-            lightSpread={1.5}
+            fadeDistance={1.05}
+            lightSpread={1.65}
+            intensity={1.7}
             followMouse={true}
             mouseInfluence={0.1}
           />
