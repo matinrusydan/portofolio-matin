@@ -10,6 +10,7 @@ import { ContactSection } from "@/components/sections/contact-section";
 import Footer from "@/components/footer";
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
+import { getSiteSettings } from "@/lib/site-settings";
 
 const profileData = {
   name: 'Matin Rusydan',
@@ -46,25 +47,45 @@ async function getCertificates() {
 }
 
 export default async function HomePage() {
-  const [projects, certificates] = await Promise.all([
+  const [projects, certificates, settings] = await Promise.all([
     getProjects(),
-    getCertificates()
+    getCertificates(),
+    getSiteSettings(),
   ]);
 
   return (
     <main className="relative overflow-visible">
-      <IntroSection />
-      <AboutSection profile={profileData} />
+      {settings.maintenanceMode && (
+        <div className="fixed bottom-5 right-5 z-[110] max-w-sm rounded-lg border border-primary/30 bg-card p-4 text-sm shadow-lg">
+          Situs sedang dalam mode pembaruan. Beberapa fitur mungkin sementara tidak tersedia.
+        </div>
+      )}
+      <IntroSection
+        ownerName={settings.ownerName}
+        headlineLine1={settings.heroHeadlineLine1}
+        headlineLine2={settings.heroHeadlineLine2}
+        description={settings.heroDescription}
+        contactEnabled={settings.contactFormEnabled}
+      />
+      <AboutSection profile={{ ...profileData, name: settings.ownerName }} />
       <SkillsSection />
       <Suspense fallback={<div>Loading projects...</div>}>
         <ProjectsSection projects={projects.slice(0, 3)} />
       </Suspense>
-      <Suspense fallback={<div>Loading certificates...</div>}>
-        <CertificatesSection items={certificates} />
-      </Suspense>
-      <GithubSection />
-      <ContactSection />
-      <Footer />
+      {settings.showCertificatesSection && (
+        <Suspense fallback={<div>Loading certificates...</div>}>
+          <CertificatesSection items={certificates} />
+        </Suspense>
+      )}
+      {settings.showGithubSection && <GithubSection />}
+      <ContactSection enabled={settings.contactFormEnabled} contactEmail={settings.contactEmail} />
+      <Footer
+        ownerName={settings.ownerName}
+        contactEmail={settings.contactEmail}
+        githubUrl={settings.githubUrl}
+        showCertificates={settings.showCertificatesSection}
+        showGithub={settings.showGithubSection}
+      />
     </main>
   );
 }

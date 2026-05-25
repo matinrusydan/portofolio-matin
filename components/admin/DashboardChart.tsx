@@ -28,7 +28,7 @@ export function DashboardChart({ data7Days, data30Days }: DashboardChartProps) {
   const data = timeRange === "7d" ? data7Days : data30Days
 
   return (
-    <Card className="col-span-4 border border-border">
+    <Card className="h-full border border-border">
       <CardHeader className="flex flex-col items-stretch space-y-0 border-b border-border p-0 sm:flex-row">
         <div className="flex flex-1 flex-col justify-center gap-1 px-6 py-5 sm:py-6">
           <CardTitle className="text-xl font-bold">Volume Pesan Masuk</CardTitle>

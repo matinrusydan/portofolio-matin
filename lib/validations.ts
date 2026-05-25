@@ -25,6 +25,31 @@ export const contactMessageSchema = z.object({
   message: z.string().min(10, 'Message must be at least 10 characters'),
 })
 
+const optionalText = z.string().trim().max(255).optional().or(z.literal('')).transform((value) => value || null)
+const optionalUrl = z.string().trim().url('Invalid URL').optional().or(z.literal('')).transform((value) => value || null)
+const headlineLine = z.string()
+  .trim()
+  .min(1, 'Setiap baris headline wajib diisi')
+  .max(28, 'Setiap baris headline maksimal 28 karakter')
+  .refine((value) => !/[\r\n]/.test(value), 'Satu field hanya boleh berisi satu baris')
+
+export const siteSettingsSchema = z.object({
+  ownerName: z.string().trim().min(2, 'Owner name is required').max(80),
+  heroHeadlineLine1: headlineLine,
+  heroHeadlineLine2: headlineLine,
+  heroDescription: z.string().trim().min(10, 'Hero description is required').max(240),
+  contactEmail: optionalText.refine(
+    (value) => value === null || z.string().email().safeParse(value).success,
+    'Invalid email address',
+  ),
+  githubUrl: optionalUrl,
+  contactFormEnabled: z.boolean(),
+  showCertificatesSection: z.boolean(),
+  showGithubSection: z.boolean(),
+  maintenanceMode: z.boolean(),
+})
+
 export type ProjectFormData = z.infer<typeof projectSchema>
 export type CertificateFormData = z.infer<typeof certificateSchema>
 export type ContactMessageData = z.infer<typeof contactMessageSchema>
+export type SiteSettingsData = z.infer<typeof siteSettingsSchema>

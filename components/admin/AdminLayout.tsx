@@ -11,7 +11,8 @@ import {
   Award,
   Mail,
   Menu,
-  LogOut
+  LogOut,
+  Settings
 } from 'lucide-react'
 
 const navigation = [
@@ -19,6 +20,7 @@ const navigation = [
   { name: 'Projects', href: '/admin/projects', icon: FolderOpen },
   { name: 'Certificates', href: '/admin/certificates', icon: Award },
   { name: 'Messages', href: '/admin/messages', icon: Mail },
+  { name: 'Settings', href: '/admin/settings', icon: Settings },
 ]
 
 export function AdminLayout({ children }: { children: React.ReactNode }) {

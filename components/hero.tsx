@@ -3,7 +3,21 @@
 import { Button } from "@/components/ui/button"
 import TextType from "@/components/TextType"
 
-export function Hero() {
+type HeroProps = {
+  ownerName?: string
+  headlineLine1?: string
+  headlineLine2?: string
+  description?: string
+  contactEnabled?: boolean
+}
+
+export function Hero({
+  ownerName = "Matin Rusydan",
+  headlineLine1 = "Technology",
+  headlineLine2 = "Enthusiast",
+  description = "Bridging User Experience and Advanced Technologies",
+  contactEnabled = true,
+}: HeroProps) {
   const scrollToContact = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
   }
@@ -16,30 +30,32 @@ export function Hero() {
       {/* Headings */}
       <TextType
         as="h1"
-        text={["Hi, I am Matin Rusydan"]}
+        text={[`Hi, I am ${ownerName}`]}
         className="font-manrope text-4xl sm:text-6xl md:text-7xl font-normal tracking-[-0.02em] text-primary leading-tight text-center mb-4 h-[1.2em] md:h-auto"
         typingSpeed={75}
         deletingSpeed={50}
         pauseDuration={2000}
-      />
+      />     
       <div className="relative mt-2 sm:mt-4 text-center inline-block leading-none">
-        <span className="modern-hero-text text-5xl sm:text-6xl md:text-7xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-          Technology
+        <span className="modern-hero-text block whitespace-nowrap text-5xl sm:text-6xl md:text-7xl bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+          {headlineLine1}
         </span>
-        <span className="block text-5xl sm:text-6xl md:text-7xl font-light text-muted-foreground tracking-tight">
-          Enthusiast
+        <span className="block whitespace-nowrap text-5xl sm:text-6xl md:text-7xl font-light text-muted-foreground tracking-tight">
+          {headlineLine2}
         </span>
       </div>
       <p className="mt-4 max-w-[60ch] text-pretty text-base md:text-lg text-muted-foreground">
-        Bridging User Experience and Advanced Technologies
+        {description}
       </p>
 
       {/* CTA */}
-      <div className="mt-8">
-        <Button size="lg" className="rounded-[50px] px-10 md:px-12 md:py-5" onClick={scrollToContact}>
-          Let's Talk
-        </Button>
-      </div>
+      {contactEnabled && (
+        <div className="mt-8">
+          <Button size="lg" className="rounded-[50px] px-10 md:px-12 md:py-5" onClick={scrollToContact}>
+            Let's Talk
+          </Button>
+        </div>
+      )}
     </div>
   )
 }

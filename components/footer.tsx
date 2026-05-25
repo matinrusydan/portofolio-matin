@@ -1,7 +1,24 @@
 import Link from "next/link"
 import { Github, Linkedin, Mail} from "lucide-react"
 
-export default function Footer() {
+type FooterProps = {
+  ownerName?: string
+  contactEmail?: string | null
+  githubUrl?: string | null
+  showCertificates?: boolean
+  showGithub?: boolean
+}
+
+export default function Footer({
+  ownerName = "Matin Rusydan",
+  contactEmail,
+  githubUrl,
+  showCertificates = true,
+  showGithub = true,
+}: FooterProps) {
+  const publicEmail = contactEmail || "matin.rusydan@gmail.com"
+  const publicGithub = githubUrl || "https://github.com/matinrusydan"
+
   return (
     <footer className="bg-background border-t border-primary/10 relative z-[1]">
       <div className="portfolio-container py-16">
@@ -25,16 +42,20 @@ export default function Footer() {
                   Projects
                 </Link>
               </li>
-              <li>
-                <Link href="/#certificates" className="text-foreground hover:text-primary transition-colors">
-                  Certificates
-                </Link>
-              </li>
-              <li>
-                <Link href="/#github" className="text-foreground hover:text-primary transition-colors">
-                  GitHub
-                </Link>
-              </li>
+              {showCertificates && (
+                <li>
+                  <Link href="/#certificates" className="text-foreground hover:text-primary transition-colors">
+                    Certificates
+                  </Link>
+                </li>
+              )}
+              {showGithub && (
+                <li>
+                  <Link href="/#github" className="text-foreground hover:text-primary transition-colors">
+                    GitHub
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link href="/#contact" className="text-foreground hover:text-primary transition-colors">
                   Contact
@@ -49,11 +70,11 @@ export default function Footer() {
             <ul className="space-y-2 mb-4">
               <li className="text-foreground flex items-center gap-2 hover:text-primary transition-colors">
                 <Mail className="w-4 h-4" />
-                <a href="mailto:matin.rusydan@gmail.com">matin.rusydan@gmail.com</a>
+                <a href={`mailto:${publicEmail}`}>{publicEmail}</a>
               </li>
               <li className="text-foreground flex items-center gap-2 hover:text-primary transition-colors">
                 <Github className="w-4 h-4" />
-                <a href="https://github.com/matinrusydan" target="_blank" rel="noreferrer">@matinrusydan</a>
+                <a href={publicGithub} target="_blank" rel="noreferrer">GitHub Profile</a>
               </li>
             </ul>
             <div className="flex space-x-4 mt-6">
@@ -65,7 +86,7 @@ export default function Footer() {
 
           {/* About Column */}
           <div className="text-left md:text-right">
-            <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">Matin Rusydan</h4>
+            <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4">{ownerName}</h4>
             <p className="text-muted-foreground text-sm leading-relaxed mb-4">
               Aspiring Software Engineer & Technology Enthusiast exploring web development, data science, and scalable architectures.
             </p>
@@ -78,7 +99,7 @@ export default function Footer() {
         {/* Bottom Footer */}
         <div className="border-t border-primary/10 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-muted-foreground text-sm">
-            © {new Date().getFullYear()} Matin Rusydan. All rights reserved.
+            © {new Date().getFullYear()} {ownerName}. All rights reserved.
           </p>
           <div className="flex gap-4">
             <Link href="/privacy" className="text-muted-foreground text-sm hover:text-primary transition-colors">

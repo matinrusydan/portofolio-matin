@@ -72,3 +72,22 @@ model AdminAccount {
 
   @@map("admin_accounts")
 }
+
+model SiteSettings {
+  id                      String   @id @default("portfolio")
+  ownerName               String   @default("Matin Rusydan")
+  heroHeadline            String   @default("Technology Enthusiast")
+  heroHeadlineLine1       String   @default("Technology")
+  heroHeadlineLine2       String   @default("Enthusiast")
+  heroDescription         String   @default("Bridging User Experience and Advanced Technologies")
+  contactEmail            String?
+  githubUrl               String?
+  contactFormEnabled      Boolean  @default(true)
+  showCertificatesSection Boolean  @default(true)
+  showGithubSection       Boolean  @default(true)
+  maintenanceMode         Boolean  @default(false)
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  @@map("site_settings")
+}

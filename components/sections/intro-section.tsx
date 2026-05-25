@@ -6,7 +6,15 @@ import { useRef, useEffect, useState } from "react"
 
 const LightRays = dynamic(() => import("@/components/LightRays"), { ssr: false })
 
-export function IntroSection() {
+type IntroSectionProps = {
+  ownerName?: string
+  headlineLine1?: string
+  headlineLine2?: string
+  description?: string
+  contactEnabled?: boolean
+}
+
+export function IntroSection({ ownerName, headlineLine1, headlineLine2, description, contactEnabled }: IntroSectionProps) {
   const sectionRef = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState<number | null>(null)
 
@@ -38,7 +46,13 @@ export function IntroSection() {
           />
         </div>
       )}
-      <Hero />
+      <Hero
+        ownerName={ownerName}
+        headlineLine1={headlineLine1}
+        headlineLine2={headlineLine2}
+        description={description}
+        contactEnabled={contactEnabled}
+      />
     </section>
   )
 }

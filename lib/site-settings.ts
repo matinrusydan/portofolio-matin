@@ -1,0 +1,43 @@
+import { prisma } from '@/lib/prisma'
+
+export const SITE_SETTINGS_ID = 'portfolio'
+
+export const DEFAULT_SITE_SETTINGS = {
+  ownerName: 'Matin Rusydan',
+  heroHeadline: 'Technology Enthusiast',
+  heroHeadlineLine1: 'Technology',
+  heroHeadlineLine2: 'Enthusiast',
+  heroDescription: 'Bridging User Experience and Advanced Technologies',
+  contactEmail: null as string | null,
+  githubUrl: 'https://github.com/matinrusydan' as string | null,
+  contactFormEnabled: true,
+  showCertificatesSection: true,
+  showGithubSection: true,
+  maintenanceMode: false,
+}
+
+function getDefaultSiteSettings() {
+  return {
+    id: SITE_SETTINGS_ID,
+    ...DEFAULT_SITE_SETTINGS,
+    createdAt: null,
+    updatedAt: null,
+  }
+}
+
+export async function getSiteSettings() {
+  if (!('siteSettings' in prisma) || !prisma.siteSettings) {
+    return getDefaultSiteSettings()
+  }
+
+  try {
+    const settings = await prisma.siteSettings.findUnique({
+      where: { id: SITE_SETTINGS_ID },
+    })
+
+    return settings ?? getDefaultSiteSettings()
+  } catch (error) {
+    console.warn('Site settings unavailable; using defaults:', error)
+    return getDefaultSiteSettings()
+  }
+}

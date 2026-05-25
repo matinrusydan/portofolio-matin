@@ -25,12 +25,16 @@ type ContactFormProps = {
   className?: string
   title?: string
   subtitle?: string
+  enabled?: boolean
+  contactEmail?: string | null
 }
 
 export function ContactForm({
   className,
   title = "Establish Connection",
   subtitle = "Plug into the network — I’ll respond soon.",
+  enabled = true,
+  contactEmail,
 }: ContactFormProps) {
   const form = useForm<Values>({
     resolver: zodResolver(Schema),
@@ -97,15 +101,29 @@ export function ContactForm({
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <Form {...form}>
-                <form
-                  onSubmit={form.handleSubmit(onSubmit)}
-                  className="space-y-6 rounded-lg border border-border bg-secondary/10 p-8 backdrop-blur-sm hover:border-primary/30 transition-colors duration-300"
-                >
+            {!enabled ? (
+              <div className="rounded-lg border border-border bg-secondary/10 p-8 text-sm text-muted-foreground">
+                Form kontak sedang dinonaktifkan sementara.
+                {contactEmail && (
+                  <p className="mt-3">
+                    Hubungi melalui{' '}
+                    <a className="text-primary hover:underline" href={`mailto:${contactEmail}`}>
+                      {contactEmail}
+                    </a>
+                    .
+                  </p>
+                )}
+              </div>
+            ) : (
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                <Form {...form}>
+                  <form
+                    onSubmit={form.handleSubmit(onSubmit)}
+                    className="space-y-6 rounded-lg border border-border bg-secondary/10 p-8 backdrop-blur-sm hover:border-primary/30 transition-colors duration-300"
+                  >
                   <FormField
                     control={form.control}
                     name="name"
@@ -172,9 +190,10 @@ export function ContactForm({
                       {loading ? "Transmitting..." : "Submit"}
                     </EnergySubmit>
                   </motion.div>
-                </form>
-              </Form>
-            </motion.div>
+                  </form>
+                </Form>
+              </motion.div>
+            )}
           </motion.div>
         </div>
       </div>
