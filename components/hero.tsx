@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button"
 import TextType from "@/components/TextType"
+import { Download } from "lucide-react"
 
 type HeroProps = {
   ownerName?: string
@@ -9,6 +10,7 @@ type HeroProps = {
   headlineLine2?: string
   description?: string
   contactEnabled?: boolean
+  resumeAvailable?: boolean
 }
 
 export function Hero({
@@ -17,6 +19,7 @@ export function Hero({
   headlineLine2 = "Enthusiast",
   description = "Bridging User Experience and Advanced Technologies",
   contactEnabled = true,
+  resumeAvailable = false,
 }: HeroProps) {
   const scrollToContact = () => {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
@@ -49,11 +52,21 @@ export function Hero({
       </p>
 
       {/* CTA */}
-      {contactEnabled && (
-        <div className="mt-8">
-          <Button size="lg" className="rounded-[50px] px-10 md:px-12 md:py-5" onClick={scrollToContact}>
-            Let's Talk
-          </Button>
+      {(contactEnabled || resumeAvailable) && (
+        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
+          {resumeAvailable && (
+            <Button asChild size="lg" variant="inverse" className="rounded-md px-10 md:px-12 md:py-5">
+              <a href="/api/resume">
+                <Download className="h-4 w-4" />
+                Download CV
+              </a>
+            </Button>
+          )}
+          {contactEnabled && (
+            <Button size="lg" className="rounded-md px-10 md:px-12 md:py-5" onClick={scrollToContact}>
+              Let's Talk
+            </Button>
+          )}
         </div>
       )}
     </div>

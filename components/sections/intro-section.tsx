@@ -12,9 +12,10 @@ type IntroSectionProps = {
   headlineLine2?: string
   description?: string
   contactEnabled?: boolean
+  resumeAvailable?: boolean
 }
 
-export function IntroSection({ ownerName, headlineLine1, headlineLine2, description, contactEnabled }: IntroSectionProps) {
+export function IntroSection({ ownerName, headlineLine1, headlineLine2, description, contactEnabled, resumeAvailable }: IntroSectionProps) {
   const sectionRef = useRef<HTMLDivElement>(null)
   const [height, setHeight] = useState<number | null>(null)
 
@@ -53,6 +54,7 @@ export function IntroSection({ ownerName, headlineLine1, headlineLine2, descript
         headlineLine2={headlineLine2}
         description={description}
         contactEnabled={contactEnabled}
+        resumeAvailable={resumeAvailable}
       />
     </section>
   )

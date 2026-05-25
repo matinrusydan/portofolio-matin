@@ -16,6 +16,8 @@ export const apiEndpoints = {
   certificates: '/api/certificates',
   contact: '/api/contact',
   settings: '/api/settings',
+  resume: '/api/resume',
+  resumeSettings: '/api/settings/resume',
 };
 
 export const getUploadUrl = (filename: string): string => {

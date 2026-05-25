@@ -82,6 +82,11 @@ model SiteSettings {
   heroDescription         String   @default("Bridging User Experience and Advanced Technologies")
   contactEmail            String?
   githubUrl               String?
+  resumePdfUrl            String?
+  resumePdfName           String?
+  resumePdfSize           Int?
+  resumePdfPageCount      Int?
+  resumePdfUpdatedAt      DateTime?
   contactFormEnabled      Boolean  @default(true)
   showCertificatesSection Boolean  @default(true)
   showGithubSection       Boolean  @default(true)

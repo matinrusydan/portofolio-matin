@@ -66,6 +66,7 @@ export default async function HomePage() {
         headlineLine2={settings.heroHeadlineLine2}
         description={settings.heroDescription}
         contactEnabled={settings.contactFormEnabled}
+        resumeAvailable={Boolean(settings.resumePdfUrl)}
       />
       <AboutSection profile={{ ...profileData, name: settings.ownerName }} />
       <SkillsSection />

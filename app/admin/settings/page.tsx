@@ -1,9 +1,9 @@
 'use client'
 
-import { FormEvent, useEffect, useState } from 'react'
+import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import toast from 'react-hot-toast'
-import { ExternalLink, Save, Settings2 } from 'lucide-react'
+import { Download, ExternalLink, FileText, Save, Settings2, Trash2, Upload } from 'lucide-react'
 import { apiEndpoints } from '@/lib/api'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -39,11 +39,31 @@ const DEFAULT_FORM: SettingsForm = {
   maintenanceMode: false,
 }
 
+type ResumePdf = {
+  resumePdfUrl: string | null
+  resumePdfName: string | null
+  resumePdfSize: number | null
+  resumePdfPageCount: number | null
+  resumePdfUpdatedAt: string | null
+}
+
+const EMPTY_RESUME: ResumePdf = {
+  resumePdfUrl: null,
+  resumePdfName: null,
+  resumePdfSize: null,
+  resumePdfPageCount: null,
+  resumePdfUpdatedAt: null,
+}
+
 export default function SettingsPage() {
   const [form, setForm] = useState<SettingsForm>(DEFAULT_FORM)
+  const [resume, setResume] = useState<ResumePdf>(EMPTY_RESUME)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [resumeUploading, setResumeUploading] = useState(false)
+  const [resumeDeleting, setResumeDeleting] = useState(false)
   const [lastUpdated, setLastUpdated] = useState<string | null>(null)
+  const resumeInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     async function loadSettings() {
@@ -56,6 +76,13 @@ export default function SettingsPage() {
           ...settings,
           contactEmail: settings.contactEmail || '',
           githubUrl: settings.githubUrl || '',
+        })
+        setResume({
+          resumePdfUrl: settings.resumePdfUrl || null,
+          resumePdfName: settings.resumePdfName || null,
+          resumePdfSize: settings.resumePdfSize || null,
+          resumePdfPageCount: settings.resumePdfPageCount || null,
+          resumePdfUpdatedAt: settings.resumePdfUpdatedAt || null,
         })
         setLastUpdated(settings.updatedAt || null)
       } catch (error) {
@@ -71,6 +98,49 @@ export default function SettingsPage() {
 
   function updateField<K extends keyof SettingsForm>(key: K, value: SettingsForm[K]) {
     setForm((current) => ({ ...current, [key]: value }))
+  }
+
+  async function handleResumeUpload(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    if (!file) return
+
+    setResumeUploading(true)
+    try {
+      const formData = new FormData()
+      formData.append('resume', file)
+      const response = await fetch(apiEndpoints.resumeSettings, {
+        method: 'POST',
+        body: formData,
+      })
+      const result = await response.json().catch(() => null)
+      if (!response.ok) throw new Error(result?.error || 'Resume PDF gagal diunggah.')
+
+      setResume(result)
+      toast.success('Resume CV berhasil diimpor.')
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Resume PDF gagal diunggah.')
+    } finally {
+      setResumeUploading(false)
+      if (resumeInputRef.current) resumeInputRef.current.value = ''
+    }
+  }
+
+  async function handleResumeDelete() {
+    if (!window.confirm('Hapus resume CV yang tampil untuk pengunjung?')) return
+
+    setResumeDeleting(true)
+    try {
+      const response = await fetch(apiEndpoints.resumeSettings, { method: 'DELETE' })
+      const result = await response.json().catch(() => null)
+      if (!response.ok) throw new Error(result?.error || 'Resume PDF gagal dihapus.')
+
+      setResume(EMPTY_RESUME)
+      toast.success('Resume CV telah dihapus.')
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Resume PDF gagal dihapus.')
+    } finally {
+      setResumeDeleting(false)
+    }
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -211,6 +281,83 @@ export default function SettingsPage() {
         <div className="space-y-6">
           <Card>
             <CardHeader>
+              <CardTitle>Resume CV</CardTitle>
+              <CardDescription>Import PDF untuk tombol download pada hero section.</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <input
+                ref={resumeInputRef}
+                type="file"
+                accept="application/pdf,.pdf"
+                className="hidden"
+                onChange={handleResumeUpload}
+              />
+              {resume.resumePdfUrl ? (
+                <div className="space-y-4">
+                  <div className="flex items-start gap-3 rounded-lg border p-3">
+                    <FileText className="mt-1 h-5 w-5 shrink-0 text-primary" />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium">{resume.resumePdfName}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {resume.resumePdfPageCount} halaman
+                        {resume.resumePdfSize ? ` / ${formatFileSize(resume.resumePdfSize)}` : ''}
+                      </p>
+                      {resume.resumePdfUpdatedAt && (
+                        <p className="mt-1 text-xs text-muted-foreground">
+                          Diperbarui {new Date(resume.resumePdfUpdatedAt).toLocaleString('id-ID')}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Button asChild type="button" variant="outline" size="sm">
+                      <a href={apiEndpoints.resume}>
+                        <Download className="mr-2 h-4 w-4" />
+                        Download
+                      </a>
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      disabled={resumeUploading}
+                      onClick={() => resumeInputRef.current?.click()}
+                    >
+                      <Upload className="mr-2 h-4 w-4" />
+                      Ganti PDF
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      size="sm"
+                      disabled={resumeDeleting}
+                      onClick={handleResumeDelete}
+                    >
+                      <Trash2 className="mr-2 h-4 w-4" />
+                      {resumeDeleting ? 'Menghapus...' : 'Hapus'}
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-3 rounded-lg border border-dashed p-5 text-center">
+                  <FileText className="mx-auto h-8 w-8 text-muted-foreground" />
+                  <p className="text-sm text-muted-foreground">PDF maksimal 5 MB.</p>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={resumeUploading}
+                    onClick={() => resumeInputRef.current?.click()}
+                  >
+                    <Upload className="mr-2 h-4 w-4" />
+                    {resumeUploading ? 'Mengunggah...' : 'Import Resume PDF'}
+                  </Button>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
               <CardTitle>Status Situs</CardTitle>
               <CardDescription>Kontrol fitur yang dapat dilihat atau digunakan pengunjung.</CardDescription>
             </CardHeader>
@@ -292,4 +439,8 @@ function SettingToggle({
       <Switch checked={checked} onCheckedChange={onCheckedChange} aria-label={title} />
     </div>
   )
+}
+
+function formatFileSize(bytes: number) {
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
 }
