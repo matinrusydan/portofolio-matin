@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma'
 import { contactMessageSchema } from '@/lib/validations'
 import { withCors } from '@/lib/cors'
 import { requireAdmin } from '@/lib/admin-auth'
+import { sendContactNotification } from '@/lib/email'
 
 export const GET = withCors(async (request: NextRequest) => {
   const unauthorized = await requireAdmin(request)
@@ -72,6 +73,18 @@ export const POST = withCors(async (request: NextRequest) => {
         userAgent: request.headers.get('user-agent') || undefined,
       }
     })
+
+    // Kirim notifikasi email via Resend secara asinkron (graceful failure)
+    try {
+      await sendContactNotification({
+        name: message.name,
+        email: message.email,
+        message: message.message,
+      })
+    } catch (emailError) {
+      // Log error pengiriman email, jangan biarkan menghentikan atau membatalkan respons sukses
+      console.error('❌ Gagal mengirim notifikasi email Resend:', emailError)
+    }
 
     return NextResponse.json(message)
   } catch (error) {
