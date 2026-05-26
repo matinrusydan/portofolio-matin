@@ -77,7 +77,7 @@ export const GoogleGeminiEffect = ({
   className?: string;
 }) => {
   return (
-    <div className={cn("sticky top-12 md:top-20", className)}>
+    <div className={cn("sticky top-0 h-screen w-full flex flex-col justify-start pt-12 md:pt-20", className)}>
       <h2 className="text-2xl font-semibold md:text-4xl bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent text-center font-bold tracking-tight">
         {title || `Build with Aceternity UI`}
       </h2>
@@ -88,7 +88,7 @@ export const GoogleGeminiEffect = ({
       </p>
       
       {/* Matbrew Logo di Tengah (Tanpa Border Class) */}
-      <div className="w-full h-[890px] -top-60 md:-top-40 flex items-center justify-center absolute">
+      <div className="w-full h-[890px] absolute -top-48 md:-top-20 flex items-center justify-center">
         <div className="relative z-30 md:mt-4 mt-2 flex flex-col items-center gap-4">
           <div className="w-24 h-24 md:w-48 md:h-48 flex items-center justify-center transition-all duration-500 hover:scale-105">
             <img src="/logo-matbrew.png" alt="Matbrew Logo" className="w-full h-full object-contain" />
@@ -101,7 +101,7 @@ export const GoogleGeminiEffect = ({
         height="890"
         viewBox="0 0 1440 890"
         xmlns="http://www.w3.org/2000/svg"
-        className=" absolute -top-60  md:-top-40 w-full"
+        className="absolute -top-48 md:-top-20 w-full"
       >
         <defs>
           <filter id="blurMe">
