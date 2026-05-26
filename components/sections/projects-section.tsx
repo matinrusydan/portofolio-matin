@@ -148,7 +148,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                         different technologies and design approaches with interactive animations.
                     </p>
                     <div className="flex justify-center lg:justify-start">
-                      <Button asChild size="lg" className="rounded-full px-8">
+                      <Button asChild size="lg" className="rounded-md px-8">
                         <Link href="/projects" className="group">
                           View All Projects
                           <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

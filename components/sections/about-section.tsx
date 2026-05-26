@@ -38,7 +38,7 @@ export function AboutSection({ profile = {} }: { profile?: Profile }) {
             </p>
             <Button
               size="lg"
-              className="mt-8 rounded-full px-10"
+              className="mt-8 rounded-md px-10"
               onClick={() => {
                 document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
               }}
