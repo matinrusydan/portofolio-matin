@@ -11,7 +11,10 @@ export const LampContainer = ({
   className?: string;
 }) => {
   return (
-    <div
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: false, amount: 0.2 }}
       className={cn(
         "relative flex flex-col items-center justify-center overflow-x-clip overflow-y-visible w-full rounded-md z-0 min-h-[50vh] md:min-h-[85vh] md:pt-36",
         className
@@ -20,9 +23,10 @@ export const LampContainer = ({
       <div className="relative flex w-full scale-y-125 items-center justify-center isolate z-0 h-[250px] md:flex-1">
         {/* Left conic gradient ray */}
         <motion.div
-          initial={{ opacity: 0.5, width: "12rem" }}
-          whileInView={{ opacity: 1, width: "42rem" }}
-          viewport={{ once: true }}
+          variants={{
+            hidden: { opacity: 0.5, width: "12rem" },
+            visible: { opacity: 1, width: "42rem" },
+          }}
           transition={{
             delay: 0.2,
             duration: 1.2,
@@ -36,9 +40,10 @@ export const LampContainer = ({
 
         {/* Right conic gradient ray */}
         <motion.div
-          initial={{ opacity: 0.5, width: "12rem" }}
-          whileInView={{ opacity: 1, width: "42rem" }}
-          viewport={{ once: true }}
+          variants={{
+            hidden: { opacity: 0.5, width: "12rem" },
+            visible: { opacity: 1, width: "42rem" },
+          }}
           transition={{
             delay: 0.2,
             duration: 1.2,
@@ -61,9 +66,10 @@ export const LampContainer = ({
 
         {/* Animated medium glow */}
         <motion.div
-          initial={{ width: "8rem" }}
-          whileInView={{ width: "22rem" }}
-          viewport={{ once: true }}
+          variants={{
+            hidden: { width: "8rem" },
+            visible: { width: "22rem" },
+          }}
           transition={{
             delay: 0.2,
             duration: 1.2,
@@ -74,9 +80,10 @@ export const LampContainer = ({
 
         {/* Animated bright line (the "lamp edge") */}
         <motion.div
-          initial={{ width: "12rem" }}
-          whileInView={{ width: "42rem" }}
-          viewport={{ once: true }}
+          variants={{
+            hidden: { width: "12rem" },
+            visible: { width: "42rem" },
+          }}
           transition={{
             delay: 0.2,
             duration: 1.2,
@@ -93,6 +100,6 @@ export const LampContainer = ({
       <div className="relative z-50 flex -translate-y-44 sm:-translate-y-28 md:-translate-y-36 flex-col items-center px-4 sm:px-6 w-full max-w-full text-center">
         {children}
       </div>
-    </div>
+    </motion.div>
   );
 };

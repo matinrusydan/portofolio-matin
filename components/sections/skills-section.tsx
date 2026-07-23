@@ -49,17 +49,17 @@ export const SkillsSection = () => {
     return outMin + ratio * (outMax - outMin);
   };
 
-  const pathLengthFirst = transformProgress(scrollProgress, [0, 0.8], [0.2, 1.0])
-  const pathLengthSecond = transformProgress(scrollProgress, [0, 0.8], [0.15, 1.0])
-  const pathLengthThird = transformProgress(scrollProgress, [0, 0.8], [0.1, 1.0])
-  const pathLengthFourth = transformProgress(scrollProgress, [0, 0.8], [0.05, 1.0])
-  const pathLengthFifth = transformProgress(scrollProgress, [0, 0.8], [0, 1.0])
+  const pathLengthFirst = transformProgress(scrollProgress, [0, 0.95], [0.2, 1.0])
+  const pathLengthSecond = transformProgress(scrollProgress, [0, 0.95], [0.15, 1.0])
+  const pathLengthThird = transformProgress(scrollProgress, [0, 0.95], [0.1, 1.0])
+  const pathLengthFourth = transformProgress(scrollProgress, [0, 0.95], [0.05, 1.0])
+  const pathLengthFifth = transformProgress(scrollProgress, [0, 0.95], [0, 1.0])
 
   return (
     <section
       id="skills"
       ref={containerRef}
-      className="portfolio-section h-[220vh] bg-background w-full max-w-full relative"
+      className="h-[75vh] md:h-[135vh] bg-background w-full max-w-full relative"
     >
       <div className="portfolio-container h-full relative">
         <GoogleGeminiEffect
