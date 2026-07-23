@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`relative bg-black overflow-visible font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className={`relative bg-background overflow-visible font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
         <Background />
         <Suspense fallback={null}>
           {children}

@@ -47,7 +47,10 @@ export default function PublicLayout({
 
   return (
     <>
-      <header className="fixed top-0 left-0 w-full h-[130px] md:h-[160px] z-[100] pointer-events-none bg-gradient-to-b from-background via-background/40 to-transparent">
+      <header
+        className="fixed top-0 left-0 w-full h-[130px] md:h-[160px] z-[100] pointer-events-none"
+        style={{ background: "linear-gradient(to bottom, oklch(0.08 0 0) 0%, oklch(0.08 0 0 / 0.6) 50%, transparent 100%)" }}
+      >
         <div className="pointer-events-auto w-[90%] max-w-[1100px] absolute left-1/2 -translate-x-1/2 top-[30px] md:top-[45px]">
           <CardNav
             logo="/logo-matbrew.png"
@@ -60,7 +63,7 @@ export default function PublicLayout({
           />
         </div>
       </header>
-      <div className="pt-[140px] md:pt-[175px] w-full max-w-full overflow-x-clip">
+      <div className="pt-[130px] md:pt-[175px] w-full max-w-full overflow-x-clip">
         {children}
       </div>
     </>

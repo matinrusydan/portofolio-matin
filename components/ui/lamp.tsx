@@ -13,15 +13,15 @@ export const LampContainer = ({
   return (
     <div
       className={cn(
-        "relative flex min-h-[85vh] flex-col items-center justify-center overflow-x-clip overflow-y-visible bg-background w-full rounded-md z-0 pt-12 md:pt-16",
+        "relative flex flex-col items-center justify-center overflow-x-clip overflow-y-visible w-full rounded-md z-0 min-h-[50vh] md:min-h-[85vh] md:pt-36",
         className
       )}
     >
-      <div className="relative flex w-full flex-1 scale-y-125 items-center justify-center isolate z-0">
+      <div className="relative flex w-full scale-y-125 items-center justify-center isolate z-0 h-[250px] md:flex-1">
         {/* Left conic gradient ray */}
         <motion.div
           initial={{ opacity: 0.5, width: "15rem" }}
-          whileInView={{ opacity: 1, width: "min(38rem, 42vw)" }}
+          whileInView={{ opacity: 1, width: "min(40rem, 88vw)" }}
           transition={{
             delay: 0.3,
             duration: 0.8,
@@ -36,7 +36,7 @@ export const LampContainer = ({
         {/* Right conic gradient ray */}
         <motion.div
           initial={{ opacity: 0.5, width: "15rem" }}
-          whileInView={{ opacity: 1, width: "min(38rem, 42vw)" }}
+          whileInView={{ opacity: 1, width: "min(40rem, 88vw)" }}
           transition={{
             delay: 0.3,
             duration: 0.8,
@@ -55,12 +55,12 @@ export const LampContainer = ({
         <div className="absolute top-1/2 z-50 h-48 w-full bg-transparent opacity-10 backdrop-blur-md"></div>
 
         {/* Large soft glow */}
-        <div className="absolute inset-auto z-50 h-36 w-[min(36rem,85vw)] -translate-y-1/2 rounded-full bg-white/50 blur-3xl"></div>
+        <div className="absolute inset-auto z-50 h-36 w-[min(34rem,85vw)] -translate-y-1/2 rounded-full bg-white/50 blur-3xl"></div>
 
         {/* Animated medium glow */}
         <motion.div
           initial={{ width: "8rem" }}
-          whileInView={{ width: "min(16rem, 35vw)" }}
+          whileInView={{ width: "min(16rem, 50vw)" }}
           transition={{
             delay: 0.3,
             duration: 0.8,
@@ -71,8 +71,8 @@ export const LampContainer = ({
 
         {/* Animated bright line (the "lamp edge") */}
         <motion.div
-          initial={{ width: "12rem" }}
-          whileInView={{ width: "min(38rem, 85vw)" }}
+          initial={{ width: "15rem" }}
+          whileInView={{ width: "min(40rem, 88vw)" }}
           transition={{
             delay: 0.3,
             duration: 0.8,
@@ -85,8 +85,8 @@ export const LampContainer = ({
         <div className="absolute inset-auto z-40 h-44 w-full -translate-y-[12.5rem] bg-background"></div>
       </div>
 
-      {/* Content area — positioned directly inside the lamp spotlight beam */}
-      <div className="relative z-50 flex -translate-y-36 sm:-translate-y-44 md:-translate-y-52 flex-col items-center px-4 sm:px-6 w-full max-w-full text-center">
+      {/* Content area */}
+      <div className="relative z-50 flex -translate-y-44 sm:-translate-y-28 md:-translate-y-36 flex-col items-center px-4 sm:px-6 w-full max-w-full text-center">
         {children}
       </div>
     </div>

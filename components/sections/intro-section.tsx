@@ -23,14 +23,14 @@ export function IntroSection({
   return (
     <section id="intro" className="hero-section relative w-full max-w-full overflow-x-clip overflow-y-visible z-[2]">
       <LampContainer>
-        <Hero
-          ownerName={ownerName}
-          headlineLine1={headlineLine1}
-          headlineLine2={headlineLine2}
-          description={description}
-          contactEnabled={contactEnabled}
-          resumeAvailable={resumeAvailable}
-        />
+          <Hero
+            ownerName={ownerName}
+            headlineLine1={headlineLine1}
+            headlineLine2={headlineLine2}
+            description={description}
+            contactEnabled={contactEnabled}
+            resumeAvailable={resumeAvailable}
+          />
       </LampContainer>
     </section>
   )
