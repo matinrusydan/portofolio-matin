@@ -20,14 +20,15 @@ export const LampContainer = ({
       <div className="relative flex w-full scale-y-125 items-center justify-center isolate z-0 h-[250px] md:flex-1">
         {/* Left conic gradient ray */}
         <motion.div
-          initial={{ opacity: 0.5, width: "15rem" }}
-          whileInView={{ opacity: 1, width: "min(40rem, 88vw)" }}
+          initial={{ opacity: 0.5, width: "12rem" }}
+          whileInView={{ opacity: 1, width: "42rem" }}
+          viewport={{ once: true }}
           transition={{
-            delay: 0.3,
-            duration: 0.8,
-            ease: "easeInOut",
+            delay: 0.2,
+            duration: 1.2,
+            ease: [0.16, 1, 0.3, 1],
           }}
-          className="absolute inset-auto right-1/2 h-56 overflow-visible bg-conic/[from_70deg_at_center_top] from-white/80 via-transparent to-transparent"
+          className="absolute inset-auto right-1/2 h-56 overflow-visible bg-conic/[from_70deg_at_center_top] from-white/80 via-transparent to-transparent max-w-[46vw] sm:max-w-none"
         >
           <div className="absolute w-[100%] left-0 bg-background h-40 bottom-0 z-20 [mask-image:linear-gradient(to_top,white,transparent)]" />
           <div className="absolute w-40 h-[100%] left-0 bg-background bottom-0 z-20 [mask-image:linear-gradient(to_right,white,transparent)]" />
@@ -35,14 +36,15 @@ export const LampContainer = ({
 
         {/* Right conic gradient ray */}
         <motion.div
-          initial={{ opacity: 0.5, width: "15rem" }}
-          whileInView={{ opacity: 1, width: "min(40rem, 88vw)" }}
+          initial={{ opacity: 0.5, width: "12rem" }}
+          whileInView={{ opacity: 1, width: "42rem" }}
+          viewport={{ once: true }}
           transition={{
-            delay: 0.3,
-            duration: 0.8,
-            ease: "easeInOut",
+            delay: 0.2,
+            duration: 1.2,
+            ease: [0.16, 1, 0.3, 1],
           }}
-          className="absolute inset-auto left-1/2 h-56 bg-conic/[from_290deg_at_center_top] from-transparent via-transparent to-white/80"
+          className="absolute inset-auto left-1/2 h-56 bg-conic/[from_290deg_at_center_top] from-transparent via-transparent to-white/80 max-w-[46vw] sm:max-w-none"
         >
           <div className="absolute w-40 h-[100%] right-0 bg-background bottom-0 z-20 [mask-image:linear-gradient(to_left,white,transparent)]" />
           <div className="absolute w-[100%] right-0 bg-background h-40 bottom-0 z-20 [mask-image:linear-gradient(to_top,white,transparent)]" />
@@ -55,30 +57,32 @@ export const LampContainer = ({
         <div className="absolute top-1/2 z-50 h-48 w-full bg-transparent opacity-10 backdrop-blur-md"></div>
 
         {/* Large soft glow */}
-        <div className="absolute inset-auto z-50 h-36 w-[min(34rem,85vw)] -translate-y-1/2 rounded-full bg-white/50 blur-3xl"></div>
+        <div className="absolute inset-auto z-50 h-36 w-[min(44rem,90vw)] -translate-y-1/2 rounded-full bg-white/50 blur-3xl"></div>
 
         {/* Animated medium glow */}
         <motion.div
           initial={{ width: "8rem" }}
-          whileInView={{ width: "min(16rem, 50vw)" }}
+          whileInView={{ width: "22rem" }}
+          viewport={{ once: true }}
           transition={{
-            delay: 0.3,
-            duration: 0.8,
-            ease: "easeInOut",
+            delay: 0.2,
+            duration: 1.2,
+            ease: [0.16, 1, 0.3, 1],
           }}
-          className="absolute inset-auto z-30 h-36 -translate-y-[6rem] rounded-full bg-white/60 blur-2xl"
+          className="absolute inset-auto z-30 h-36 -translate-y-[6rem] rounded-full bg-white/60 blur-2xl max-w-[50vw] sm:max-w-none"
         ></motion.div>
 
         {/* Animated bright line (the "lamp edge") */}
         <motion.div
-          initial={{ width: "15rem" }}
-          whileInView={{ width: "min(40rem, 88vw)" }}
+          initial={{ width: "12rem" }}
+          whileInView={{ width: "42rem" }}
+          viewport={{ once: true }}
           transition={{
-            delay: 0.3,
-            duration: 0.8,
-            ease: "easeInOut",
+            delay: 0.2,
+            duration: 1.2,
+            ease: [0.16, 1, 0.3, 1],
           }}
-          className="absolute inset-auto z-50 h-0.5 -translate-y-[7rem] bg-white shadow-[0_0_20px_5px_rgba(255,255,255,0.7)]"
+          className="absolute inset-auto z-50 h-0.5 -translate-y-[7rem] bg-white shadow-[0_0_20px_5px_rgba(255,255,255,0.7)] max-w-[92vw] sm:max-w-none"
         ></motion.div>
 
         {/* Top mask to hide upper parts of the cone */}

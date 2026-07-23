@@ -48,15 +48,15 @@ export default function GoogleGeminiEffectDemo() {
     return outMin + ratio * (outMax - outMin);
   };
 
-  const pathLengthFirst = transformProgress(scrollProgress, [0, 0.8], [0.2, 1.2]);
-  const pathLengthSecond = transformProgress(scrollProgress, [0, 0.8], [0.15, 1.2]);
-  const pathLengthThird = transformProgress(scrollProgress, [0, 0.8], [0.1, 1.2]);
-  const pathLengthFourth = transformProgress(scrollProgress, [0, 0.8], [0.05, 1.2]);
-  const pathLengthFifth = transformProgress(scrollProgress, [0, 0.8], [0, 1.2]);
+  const pathLengthFirst = transformProgress(scrollProgress, [0, 0.65], [0.2, 1.2]);
+  const pathLengthSecond = transformProgress(scrollProgress, [0, 0.65], [0.15, 1.2]);
+  const pathLengthThird = transformProgress(scrollProgress, [0, 0.65], [0.1, 1.2]);
+  const pathLengthFourth = transformProgress(scrollProgress, [0, 0.65], [0.05, 1.2]);
+  const pathLengthFifth = transformProgress(scrollProgress, [0, 0.65], [0, 1.2]);
 
   return (
     <div
-      className="h-[400vh] bg-black w-full dark:border dark:border-white/[0.1] rounded-md relative pt-40 overflow-clip"
+      className="h-[125vh] bg-black w-full dark:border dark:border-white/[0.1] rounded-md relative pt-40 overflow-clip"
       ref={ref}
     >
       <GoogleGeminiEffect
