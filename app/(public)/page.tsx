@@ -10,14 +10,7 @@ import { ContactSection } from "@/components/sections/contact-section";
 import Footer from "@/components/footer";
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
-import { getSiteSettings } from "@/lib/site-settings";
-
-const profileData = {
-  name: 'Matin Rusydan',
-  photo: 'foto-matin.png',
-  title: 'Aspiring Software Engineer | Technology Enthusiast',
-  about: 'A passionate developer exploring software engineering, web development, and data science to build impactful solutions.',
-};
+import { getSiteSettings, DEFAULT_PROFILE } from "@/lib/site-settings";
 
 async function getProjects() {
   try {
@@ -54,7 +47,7 @@ export default async function HomePage() {
   ]);
 
   return (
-    <main className="relative overflow-visible">
+    <main className="relative w-full max-w-full overflow-x-clip">
       {settings.maintenanceMode && (
         <div className="fixed bottom-5 right-5 z-[110] max-w-sm rounded-lg border border-primary/30 bg-card p-4 text-sm shadow-lg">
           Situs sedang dalam mode pembaruan. Beberapa fitur mungkin sementara tidak tersedia.
@@ -68,7 +61,7 @@ export default async function HomePage() {
         contactEnabled={settings.contactFormEnabled}
         resumeAvailable={Boolean(settings.resumePdfUrl)}
       />
-      <AboutSection profile={{ ...profileData, name: settings.ownerName }} />
+      <AboutSection profile={{ ...DEFAULT_PROFILE, name: settings.ownerName }} />
       <SkillsSection />
       <Suspense fallback={<div>Loading projects...</div>}>
         <ProjectsSection projects={projects.slice(0, 3)} />

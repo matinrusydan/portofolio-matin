@@ -91,10 +91,10 @@ export function GithubSection() {
   return (
     <section
       id="github"
-      className="portfolio-section relative w-full bg-background text-foreground border-t border-primary/10"
+      className="portfolio-section relative w-full max-w-full overflow-hidden bg-background text-foreground border-t border-primary/10"
     >
       <div className="portfolio-container">
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
+        <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
           
           {/* Kolom Teks / Stats */}
           <motion.div

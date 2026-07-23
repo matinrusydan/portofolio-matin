@@ -77,7 +77,7 @@ export const GoogleGeminiEffect = ({
   className?: string;
 }) => {
   return (
-    <div className={cn("sticky top-0 h-screen w-full flex flex-col justify-start pt-12 md:pt-20", className)}>
+    <div className={cn("sticky top-0 h-screen w-full max-w-full flex flex-col justify-start pt-12 md:pt-20 overflow-hidden", className)}>
       <h2 className="text-2xl font-semibold md:text-4xl bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent text-center font-bold tracking-tight">
         {title || `Build with Aceternity UI`}
       </h2>

@@ -2,6 +2,13 @@ import { prisma } from '@/lib/prisma'
 
 export const SITE_SETTINGS_ID = 'portfolio'
 
+export const DEFAULT_PROFILE = {
+  name: 'Matin Rusydan',
+  photo: '/foto-matin.png',
+  title: 'Aspiring Software Engineer | Technology Enthusiast',
+  about: 'A passionate developer exploring software engineering, web development, and data science to build impactful solutions.',
+}
+
 export const DEFAULT_SITE_SETTINGS = {
   ownerName: 'Matin Rusydan',
   heroHeadline: 'Technology Enthusiast',

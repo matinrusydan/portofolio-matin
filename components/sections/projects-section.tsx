@@ -134,10 +134,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
     <section
         id="projects"
         ref={sectionRef}
-        className="portfolio-section portfolio-section--screen relative bg-background overflow-visible lg:overflow-hidden min-h-screen py-16 lg:py-0"
+        className="portfolio-section portfolio-section--screen relative bg-background overflow-hidden w-full max-w-full min-h-screen py-16 lg:py-0"
     >
         <div className="portfolio-container h-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16 h-full min-h-[80vh] lg:min-h-screen">
+            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16 h-full min-h-[80vh] lg:min-h-screen">
                 {/* Kolom Teks */}
                 <div className="flex-1 text-center lg:text-left max-w-2xl">
                     <h2 className="text-2xl font-semibold md:text-4xl bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent mb-4">

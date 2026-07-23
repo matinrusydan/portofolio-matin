@@ -59,7 +59,7 @@ export const SkillsSection = () => {
     <section
       id="skills"
       ref={containerRef}
-      className="portfolio-section h-[180vh] bg-background w-full relative overflow-x-clip overflow-y-visible"
+      className="portfolio-section h-[180vh] bg-background w-full max-w-full relative overflow-hidden"
     >
       <div className="portfolio-container h-full relative">
         <GoogleGeminiEffect

@@ -47,8 +47,8 @@ export default function PublicLayout({
 
   return (
     <>
-      <div className="fixed top-0 left-0 w-full h-[100px] md:h-[120px] z-[100] pointer-events-none bg-gradient-to-b from-background via-background/40 to-transparent">
-        <div className="pointer-events-auto w-[90%] max-w-[1100px] absolute left-1/2 -translate-x-1/2 top-[40px] md:top-[60px]">
+      <header className="fixed top-0 left-0 w-full h-[130px] md:h-[160px] z-[100] pointer-events-none bg-gradient-to-b from-background via-background/40 to-transparent">
+        <div className="pointer-events-auto w-[90%] max-w-[1100px] absolute left-1/2 -translate-x-1/2 top-[30px] md:top-[45px]">
           <CardNav
             logo="/logo-matbrew.png"
             logoAlt="Matbrew Logo"
@@ -59,8 +59,10 @@ export default function PublicLayout({
             menuColor="#FFFFFF"
           />
         </div>
+      </header>
+      <div className="pt-[140px] md:pt-[175px] w-full max-w-full overflow-x-clip">
+        {children}
       </div>
-      {children}
     </>
   )
 }

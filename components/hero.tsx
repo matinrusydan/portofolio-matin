@@ -34,16 +34,16 @@ export function Hero({
       <TextType
         as="h1"
         text={[`Hi, I am ${ownerName}`]}
-        className="font-manrope text-4xl sm:text-5xl md:text-7xl font-normal tracking-[-0.02em] text-primary leading-tight text-center mb-4 h-[1.2em] md:h-auto"
+        className="font-manrope text-3xl sm:text-5xl md:text-7xl font-normal tracking-[-0.02em] text-primary leading-tight text-center mb-4 min-h-[1.2em] md:min-h-0"
         typingSpeed={75}
         deletingSpeed={50}
         pauseDuration={2000}
       />     
-      <div className="relative mt-2 sm:mt-4 text-center flex flex-col items-center justify-center select-none leading-none w-full">
-        <span className="block text-6xl sm:text-8xl md:text-[115px] font-extrabold text-black tracking-tighter leading-none z-0">
+      <div className="relative mt-2 sm:mt-4 text-center flex flex-col items-center justify-center select-none leading-none w-full max-w-full overflow-hidden">
+        <span className="block text-4xl xs:text-5xl sm:text-8xl md:text-[115px] font-extrabold text-black tracking-tighter leading-none z-0 break-words max-w-full">
           {headlineLine1}
         </span>
-        <span className="block -mt-6 sm:-mt-10 md:-mt-14 text-4xl sm:text-6xl md:text-[80px] font-bold text-white tracking-tight leading-none z-10 drop-shadow-[0_2px_10px_rgba(255,255,255,0.15)]">
+        <span className="block -mt-3 sm:-mt-10 md:-mt-14 text-3xl sm:text-6xl md:text-[80px] font-bold text-white tracking-tight leading-none z-10 drop-shadow-[0_2px_10px_rgba(255,255,255,0.15)] break-words max-w-full">
           {headlineLine2}
         </span>
       </div>

@@ -73,12 +73,12 @@ export function ContactForm({
     <section
       id="contact"
       className={cn(
-        "portfolio-section relative w-full bg-background text-foreground",
+        "portfolio-section relative w-full max-w-full overflow-hidden bg-background text-foreground",
         className,
       )}
     >
       <div className="portfolio-container">
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-16">
+        <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
           {/* Kolom Teks */}
           <motion.div
             className="flex-1 text-center lg:text-left max-w-2xl"
@@ -95,7 +95,7 @@ export function ContactForm({
 
           {/* Kolom Form */}
           <motion.div
-            className="flex-1 max-w-2xl"
+            className="flex-1 w-full max-w-2xl"
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}

@@ -21,7 +21,7 @@ export function IntroSection({
   resumeAvailable,
 }: IntroSectionProps) {
   return (
-    <section id="intro" className="hero-section relative w-full overflow-visible z-[2]">
+    <section id="intro" className="hero-section relative w-full max-w-full overflow-x-clip overflow-y-visible z-[2]">
       <LampContainer>
         <Hero
           ownerName={ownerName}

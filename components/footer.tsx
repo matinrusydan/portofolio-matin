@@ -20,7 +20,7 @@ export default function Footer({
   const publicGithub = githubUrl || "https://github.com/matinrusydan"
 
   return (
-    <footer className="bg-background border-t border-primary/10 relative z-[1]">
+    <footer className="bg-background border-t border-primary/10 relative z-[1] w-full max-w-full overflow-hidden">
       <div className="portfolio-container py-16">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Navigation Links */}
