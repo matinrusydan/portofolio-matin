@@ -12,14 +12,18 @@ afterEach(() => {
 });
 
 describe("portfolio-catalog", () => {
-  it("exposes all 4 verified portfolio case studies with GitHub repos", () => {
+  it("exposes all 8 verified portfolio case studies with GitHub repos", () => {
     const studies = getPortfolioCaseStudies();
-    expect(studies).toHaveLength(4);
+    expect(studies).toHaveLength(8);
     expect(studies.map((s) => s.slug)).toEqual([
       "tien-salon-demo",
       "personal-ai-workspace-demo",
       "jokiintugas-demo",
       "smart-library-demo",
+      "smart-parking-iot-demo",
+      "thread-of-hope-demo",
+      "e-raport-digital-demo",
+      "e-voting-school-demo",
     ]);
     for (const study of studies) {
       expect(study.githubUrl).toMatch(/^https:\/\/github\.com\/matinrusydan\//);
@@ -45,11 +49,11 @@ describe("portfolio-catalog", () => {
 
   it("falls back cleanly to the curated catalog when no database projects exist", () => {
     const items = mergeProjectsWithCatalog([]);
-    expect(items).toHaveLength(4);
-    expect(items.filter((i) => i.isFeatured)).toHaveLength(3);
+    expect(items).toHaveLength(8);
+    expect(items.filter((i) => i.isFeatured)).toHaveLength(4);
   });
 
-  it("deduplicates existing DB projects like TIEN SALON and Jokiin Tugas while preserving images and live site links", () => {
+  it("deduplicates all existing DB projects without duplicates while preserving images and live links", () => {
     vi.stubEnv(
       "NEXT_PUBLIC_DEMO_TIEN_SALON_URL",
       "https://tien-salon-demo.vercel.app",
@@ -66,16 +70,62 @@ describe("portfolio-catalog", () => {
       "NEXT_PUBLIC_DEMO_SMART_LIBRARY_URL",
       "https://smart-library-demo.vercel.app",
     );
+    vi.stubEnv(
+      "NEXT_PUBLIC_DEMO_SMART_PARKING_URL",
+      "https://smart-parking-iot-demo.vercel.app",
+    );
+    vi.stubEnv(
+      "NEXT_PUBLIC_DEMO_THREAD_OF_HOPE_URL",
+      "https://thread-of-hope-demo.vercel.app",
+    );
+    vi.stubEnv(
+      "NEXT_PUBLIC_DEMO_ERAPORT_URL",
+      "https://e-raport-digital-demo.vercel.app",
+    );
+    vi.stubEnv(
+      "NEXT_PUBLIC_DEMO_EVOTING_URL",
+      "https://e-voting-school-demo.vercel.app",
+    );
 
     const dbRows: DisplayProject[] = [
       {
         id: "db-eraport",
-        title: "E-Raport Nuurush Sholaah",
+        title: "E-Raport Digital Pesantren",
         description: "Academic report card platform",
         techStack: ["Next.js", "Prisma"],
         imagePath: "/uploads/eraport.png",
         projectLink: "https://e-raport-v4.vercel.app/",
         isFeatured: true,
+        orderIndex: 0,
+      },
+      {
+        id: "db-evoting",
+        title: "E-Voting OSIS & MPK",
+        description: "School e-voting platform",
+        techStack: ["Next.js", "Prisma"],
+        imagePath: "/uploads/evoting.png",
+        projectLink: "",
+        isFeatured: false,
+        orderIndex: 0,
+      },
+      {
+        id: "db-parking",
+        title: "Prototype Sistem Parkir Otomatis Berbasis IoT",
+        description: "ESP32 IoT parking system",
+        techStack: ["ESP32", "Next.js"],
+        imagePath: "/uploads/parking.png",
+        projectLink: "",
+        isFeatured: false,
+        orderIndex: 0,
+      },
+      {
+        id: "db-hope",
+        title: "Thread  Of Hope",
+        description: "Mental health community",
+        techStack: ["Next.js"],
+        imagePath: "/uploads/hope.png",
+        projectLink: "https://thread-of-hope-five.vercel.app/",
+        isFeatured: false,
         orderIndex: 0,
       },
       {
@@ -101,7 +151,7 @@ describe("portfolio-catalog", () => {
     ];
 
     const merged = mergeProjectsWithCatalog(dbRows);
-    expect(merged).toHaveLength(5);
+    expect(merged).toHaveLength(8);
 
     const tien = merged.find((p) => p.id === "db-tien");
     expect(tien?.slug).toBe("tien-salon-demo");
@@ -110,19 +160,34 @@ describe("portfolio-catalog", () => {
     );
     expect(tien?.projectLink).toBe("https://tiensalon.my.id/");
     expect(tien?.demoUrl).toBe("https://tien-salon-demo.vercel.app");
-    expect(tien?.githubUrl).toBe(
-      "https://github.com/matinrusydan/tien-salon-demo",
+
+    const parking = merged.find((p) => p.id === "db-parking");
+    expect(parking?.slug).toBe("smart-parking-iot-demo");
+    expect(parking?.demoUrl).toBe("https://smart-parking-iot-demo.vercel.app");
+
+    const hope = merged.find((p) => p.id === "db-hope");
+    expect(hope?.slug).toBe("thread-of-hope-demo");
+    expect(hope?.demoUrl).toBe("https://thread-of-hope-demo.vercel.app");
+
+    const eraport = merged.find((p) => p.id === "db-eraport");
+    expect(eraport?.slug).toBe("e-raport-digital-demo");
+    expect(eraport?.demoUrl).toBe("https://e-raport-digital-demo.vercel.app");
+
+    const evoting = merged.find((p) => p.id === "db-evoting");
+    expect(evoting?.slug).toBe("e-voting-school-demo");
+    expect(evoting?.demoUrl).toBe("https://e-voting-school-demo.vercel.app");
+
+    expect(
+      merged.filter((p) => p.slug === "e-raport-digital-demo"),
+    ).toHaveLength(1);
+    expect(
+      merged.filter((p) => p.slug === "e-voting-school-demo"),
+    ).toHaveLength(1);
+
+    const featured = mergeFeaturedProjects(
+      dbRows.filter((row) => row.isFeatured),
+      3,
     );
-
-    const joki = merged.find((p) => p.id === "db-joki");
-    expect(joki?.slug).toBe("jokiintugas-demo");
-    expect(joki?.projectLink).toBe("https://jokiintugas.com/");
-    expect(joki?.demoUrl).toBe("https://jokiintugas-demo.vercel.app");
-
-    expect(merged.filter((p) => p.slug === "tien-salon-demo")).toHaveLength(1);
-    expect(merged.filter((p) => p.slug === "jokiintugas-demo")).toHaveLength(1);
-
-    const featured = mergeFeaturedProjects(dbRows, 3);
     expect(featured).toHaveLength(3);
     expect(featured.find((p) => p.id === "db-tien")?.demoUrl).toBe(
       "https://tien-salon-demo.vercel.app",

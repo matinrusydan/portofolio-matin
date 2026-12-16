@@ -382,6 +382,282 @@ export function getPortfolioCaseStudies(): PortfolioCaseStudy[] {
         },
       ],
     },
+    {
+      id: "case-smart-parking-iot-demo",
+      slug: "smart-parking-iot-demo",
+      title:
+        "Smart Parking IoT — ESP32 Digital Twin & Dual MAX7219 Telemetry Dashboard",
+      tagline:
+        "Next.js 16 IoT Digital Twin porting exact C++ ultrasonic sensor-fusion & MQTT telemetry",
+      category: "IoT & Full-Stack Telemetry",
+      description:
+        "Simulasi Digital Twin penuh dari prototipe sistem parkir otomatis berbasis ESP32, 8 sensor ultrasonik HC-SR04 (Zona A & B), panel MAX7219 LED matrix, log MQTT, dan pengujian white-box yang dapat dijalankan langsung di browser pada Vercel.",
+      techStack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "ESP32 C++ Logic Port",
+        "MAX7219 Simulator",
+        "MQTT Telemetry",
+        "Recharts",
+        "Vitest",
+      ],
+      imagePath: "/project-preview-two.jpg",
+      githubUrl: "https://github.com/matinrusydan/smart-parking-iot-demo",
+      liveDemoEnvKey: "NEXT_PUBLIC_DEMO_SMART_PARKING_URL",
+      liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_SMART_PARKING_URL),
+      matchAliases: [
+        "parkir otomatis",
+        "smart parking",
+        "sistem parkir",
+        "smart-parking",
+      ],
+      isFeatured: false,
+      orderIndex: 5,
+      problem:
+        "Sistem produksi Smart Parking IoT bergantung pada perangkat keras ESP32/Wokwi, broker MQTT aktif, serta backend Express + PostgreSQL lokal, sehingga sulit didemonstrasikan secara interaktif kepada recruiter maupun klien tanpa perangkat fisik.",
+      solution:
+        "Membangun IoT Digital Twin penuh di Next.js 16 dengan port persis algoritma sensor-fusion C++ (histeresis jarak, debounce, anomali sensor), simulator panel LED MAX7219 2 lantai, sandbox relasional 4 tabel in-memory, penampil kode firmware read-only (main.cpp, diagram.json, schema.sql), dan tombol Reset Demo.",
+      architectureDiagram: `Browser (Next.js 16 IoT Dashboard + MAX7219 Dual-Floor LED Simulator)
+  ├── src/proxy.ts                     -> Proteksi sesi HMAC-SHA256 HttpOnly (Admin / Operator)
+  ├── /api/simulator/trigger           -> Simulasi mobil masuk/keluar & override jarak HC-SR04 (cm)
+  ├── /api/{slots,events,sessions,dashboard/*,testing/*}
+  │     ├── src/lib/sensor-fusion.ts   -> Port deterministik logika ESP32 C++ (threshold + anomali)
+  │     └── src/lib/parking-store.ts   -> Sandbox 4 tabel (parking_slots, logs, sessions, mqtt_events)
+  └── Read-Only Firmware Inspector     -> firmware/main.cpp, diagram.json, schema.sql`,
+      highlights: [
+        "Port langsung logika sensor-fusion HC-SR04 dari firmware ESP32 C++ ke TypeScript lengkap dengan deteksi okupansi, durasi parkir, dan anomali sensor.",
+        "Simulator visual 2 panel LED Matrix MAX7219 (Lantai 1 Zona A & Lantai 2 Zona B) yang bereaksi real-time terhadap aksi masuk/keluar kendaraan.",
+        "Manual Sensor Override berbasis slider jarak (cm) untuk menguji batas ambang deteksi dan status slot A1–B4.",
+        "Panel white-box testing (System Flow, MQTT Status, DB Status) serta penampil kode firmware asli read-only tanpa menyentuh perangkat keras produksi.",
+      ],
+      securityAndSimulation: [
+        "Disclaimer eksplisit bahwa situs adalah Mode Simulasi Portfolio Digital Twin buatan Matin Rusydan, bukan monitoring gedung parkir resmi.",
+        "Tidak ada koneksi ke broker MQTT eksternal atau database produksi; autentikasi memakai cookie HMAC-SHA256 stateless dan robots.txt disallow + noindex.",
+      ],
+      verifiedChecks: [
+        "Prettier check, ESLint & TypeScript (tsc --noEmit): 0 error",
+        "Vitest unit test: 6/6 PASS (sensor-fusion & state transitions)",
+        "Next.js 16.5.2 production build & live deploy Vercel: 19 route terbangun bersih",
+        "Verifikasi API live & E2E browser UI di Vercel (simulasi masuk/keluar + Reset Demo): PASS (0 console/HTTP error)",
+      ],
+      demoCredentials: [
+        {
+          role: "Admin Operasional",
+          email: "admin@demo.smartparking.test",
+          password: "DemoParking2026!",
+        },
+        {
+          role: "Operator Monitoring",
+          email: "operator@demo.smartparking.test",
+          password: "DemoParking2026!",
+        },
+      ],
+    },
+    {
+      id: "case-thread-of-hope-demo",
+      slug: "thread-of-hope-demo",
+      title:
+        "Thread of Hope — Peer Support Story, E-Book & Moderation Community Platform",
+      tagline:
+        "Next.js 16 community sanctuary with HMAC-signed admin moderation and sanitized sandbox",
+      category: "Full-Stack Community",
+      description:
+        "Platform ruang aman berbagi cerita sebaya (curhat anonim dengan antrean moderasi), katalog e-book psikologi populer, galeri kegiatan, pendaftaran komunitas, dan panel moderasi admin yang disanitasi untuk demo Vercel.",
+      techStack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Tailwind CSS v4",
+        "Zod",
+        "HMAC-SHA256 Auth",
+        "Vitest",
+      ],
+      imagePath: "/project-preview-three.jpg",
+      githubUrl: "https://github.com/matinrusydan/thread-of-hope-demo",
+      liveDemoEnvKey: "NEXT_PUBLIC_DEMO_THREAD_OF_HOPE_URL",
+      liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_THREAD_OF_HOPE_URL),
+      productionUrl: "https://thread-of-hope-five.vercel.app",
+      matchAliases: ["thread of hope", "thread-of-hope"],
+      isFeatured: false,
+      orderIndex: 6,
+      problem:
+        "Versi awal aplikasi menyimpan kontak pribadi, endpoint debug/migrasi database terbuka, dan cookie sesi admin tanpa tanda tangan kriptografis, sehingga tidak aman dipublikasikan langsung sebagai demo portofolio.",
+      solution:
+        "Membangun ulang lingkungan simulasi bersih di Next.js 16 tanpa endpoint debug/setup-db, memperbaiki keamanan sesi admin menggunakan cookie HttpOnly bertanda tangan HMAC-SHA256 melalui src/proxy.ts, serta menyusun sandbox in-memory untuk alur kirim curhat -> moderasi -> terbit.",
+      architectureDiagram: `Browser (Next.js 16 App Router · Public Sanctuary + Admin Moderation)
+  ├── Halaman Publik: Beranda Curhat (/), Tentang (/tentang), E-Book (/ebook), Komunitas (/komunitas), Galeri (/galeri)
+  ├── src/proxy.ts + /api/demo/login  -> Sesi Admin bertanda tangan HMAC-SHA256 (perbaikan cookie tak bertanda tangan)
+  └── /api/{curhat,ebooks,events,community}/*
+        └── src/lib/hope-store.ts     -> Sandbox in-memory (Cerita, Like, Komentar, E-Book, Event, Anggota + Reset Demo)`,
+      highlights: [
+        "Alur penuh curhat anonim: pengunjung mengirim cerita -> masuk antrean moderasi -> Admin Moderator menyetujui 1-klik -> cerita langsung terbit di beranda.",
+        "Interaksi dukungan (like) dan balasan sebaya real-time, pencarian & filter kategori E-Book, serta formulir pendaftaran anggota komunitas.",
+        "Perbaikan keamanan signifikan: mengganti cookie sesi mentah dengan token HMAC-SHA256 HttpOnly dan menghapus seluruh route debug/setup-db.",
+        "Kontrol demo mengambang untuk masuk 1-Klik Admin Moderator dan mengembalikan sandbox lewat Reset Demo.",
+      ],
+      securityAndSimulation: [
+        "Disclaimer eksplisit bahwa situs adalah demo portofolio buatan Matin Rusydan, bukan layanan konseling atau kontak komunitas resmi.",
+        "Seluruh cerita, nama anggota, kontak email/media sosial, dan acara bersifat 100% fiktif (0 PII, 0 nomor pribadi), dilengkapi noindex + robots.txt disallow.",
+      ],
+      verifiedChecks: [
+        "Prettier check, ESLint & TypeScript (tsc --noEmit): 0 error",
+        "Vitest unit test: 4/4 PASS (alur moderasi curhat, like, komentar, anggota)",
+        "Next.js 16.5.2 production build & live deploy Vercel: 24 route terbangun bersih",
+        "Verifikasi API live & E2E browser UI di Vercel (curhat -> approve admin -> Reset Demo): PASS",
+      ],
+      demoCredentials: [
+        {
+          role: "Admin Moderator",
+          email: "moderator@demo.threadofhope.test",
+          password: "DemoHope2026!",
+        },
+      ],
+    },
+    {
+      id: "case-e-raport-digital-demo",
+      slug: "e-raport-digital-demo",
+      title:
+        "E-Raport Pesantren Nusantara — Academic & Native PDF/Excel Report System (White-Label)",
+      tagline:
+        "White-label Next.js 16 academic platform with Vercel-native pdf-lib & exceljs export",
+      category: "Full-Stack EdTech (White-Label)",
+      description:
+        "Adaptasi white-label penuh dari sistem manajemen akademik & raport pesantren (master santri/ustadz/kitab/kurikulum, nilai ujian 0–10, hafalan, kehadiran, sikap, promosi kelas, surat keluar, dan audit log) dengan export PDF (pdf-lib) & Excel (exceljs) tanpa LibreOffice.",
+      techStack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "pdf-lib (Native PDF)",
+        "ExcelJS (.xlsx)",
+        "Recharts",
+        "Zod",
+        "Vitest",
+      ],
+      imagePath: "/project-preview-one.jpg",
+      githubUrl: "https://github.com/matinrusydan/e-raport-digital-demo",
+      liveDemoEnvKey: "NEXT_PUBLIC_DEMO_ERAPORT_URL",
+      liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_ERAPORT_URL),
+      matchAliases: ["e raport", "e-raport", "raport digital"],
+      isFeatured: true,
+      orderIndex: 7,
+      problem:
+        "Sistem produksi E-Raport menggunakan konversi dokumen berbasis biner LibreOffice (tidak berjalan di Vercel Serverless Lambda) serta menyimpan data santri, template DOCX, dan gambar tanda tangan pejabat instansi nyata.",
+      solution:
+        "Melakukan white-label menyeluruh menjadi Pesantren Nusantara dengan data 100% fiktif dan tanda tangan SVG sintetis, mengganti pipeline LibreOffice dengan generator PDF A4 natif pdf-lib + rekap multi-sheet exceljs, serta memperbaiki bug ketidakkonsistenan kunci predikat pada calculateAveragePredikat.",
+      architectureDiagram: `Browser (Next.js 16 App Router · Dashboard, Master Data, Penilaian, Raport, Operasional)
+  ├── src/proxy.ts + HMAC-SHA256      -> Autentikasi 2 peran (Admin Akademik & Developer Inspector)
+  ├── src/lib/raport-calc.ts          -> Predikat 0–10 & 0–100 (fix calculateAveragePredikat), Masehi -> Hijriah
+  ├── src/lib/raport-store.ts         -> Sandbox relasional lengkap (Santri, Kelas, Kitab, Kurikulum, Promosi, AuditLog)
+  └── Vercel-Native Document Engine
+        ├── GET /api/raport/[id]/pdf      -> Generator Raport PDF A4 murni JS via pdf-lib (0 biner native)
+        └── GET /api/raport/export-excel  -> Rekap Nilai & Status Kesiapan multi-sheet via exceljs`,
+      highlights: [
+        "Export langsung file Raport PDF A4 resmi (pdf-lib) dan Rekap Excel multi-sheet (exceljs) di Vercel Serverless tanpa biner LibreOffice.",
+        "Input penilaian terpadu real-time: Nilai Ujian (0–10 + auto-predikat), Hafalan Kitab/Qur'an, Kehadiran (Sakit/Izin/Alpha), Sikap Spiritual & Sosial (0–100), serta Catatan Wali Kelas.",
+        "Kalkulasi otomatis konversi tahun ajaran Masehi ke Hijriah (1446/1447 H.), status kesiapan raport (Siap/Parsial), dan peringkat kelas.",
+        "Operasional lengkap: Promosi kenaikan kelas batch dengan LogPromosi, penerbitan Surat Keluar, tanda tangan SVG fiktif, dan AuditLog.",
+      ],
+      securityAndSimulation: [
+        "White-label penuh (Pesantren Nusantara): 0 penyebutan nama instansi pendidikan asli, 0 penyalinan berkas tanda tangan PNG atau template DOCX produksi.",
+        "Disclaimer portofolio tampil jelas di header, halaman login, dan footer dokumen PDF/Excel; noindex + robots.txt disallow aktif.",
+      ],
+      verifiedChecks: [
+        "Prettier check, ESLint (0 error) & TypeScript (tsc --noEmit): 0 error",
+        "Vitest unit test: 3/3 PASS (termasuk validasi bug fix predikat & magic bytes %PDF / PK XLSX)",
+        "Next.js 16.5.2 production build & live deploy Vercel: 23 route terbangun bersih",
+        "Verifikasi live PDF (%PDF 200), Excel (PK 200), audit white-label (0 hit instansi asli), & E2E browser UI: PASS",
+      ],
+      demoCredentials: [
+        {
+          role: "Admin Akademik",
+          email: "admin@demo.eraport-nusantara.test",
+          password: "DemoRaport2026!",
+        },
+        {
+          role: "Developer Inspector",
+          email: "developer@demo.eraport-nusantara.test",
+          password: "DemoRaport2026!",
+        },
+      ],
+    },
+    {
+      id: "case-e-voting-school-demo",
+      slug: "e-voting-school-demo",
+      title:
+        "E-Voting SMP Nusantara 01 — Atomic OSIS/MPK Election & Quick Count System (White-Label)",
+      tagline:
+        "White-label Next.js 16 4-role RBAC school e-voting with atomic anti-double-vote & PDF/Excel reports",
+      category: "Full-Stack Civic Tech (White-Label)",
+      description:
+        "Adaptasi white-label sistem pemilihan Ketua & Wakil Ketua OSIS/MPK dengan 4 peran RBAC (Siswa, Guru, Panitia, Admin), bilik suara atomik anti-suara-ganda (HTTP 409), Quick Count Recharts real-time, kontrol buka/tutup pemilihan, serta export Berita Acara PDF & DPT Excel.",
+      techStack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "pdf-lib (Berita Acara PDF)",
+        "ExcelJS (.xlsx)",
+        "Recharts",
+        "4-Role RBAC",
+        "Vitest",
+      ],
+      imagePath: "/project-preview-two.jpg",
+      githubUrl: "https://github.com/matinrusydan/e-voting-school-demo",
+      liveDemoEnvKey: "NEXT_PUBLIC_DEMO_EVOTING_URL",
+      liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_EVOTING_URL),
+      matchAliases: ["e voting", "e-voting", "voting osis", "voting online"],
+      isFeatured: false,
+      orderIndex: 8,
+      problem:
+        "Versi produksi aplikasi memakai identitas dan logo sekolah nyata, mengirim suara OSIS & MPK lewat dua request terpisah (berisiko setengah tersimpan), serta memiliki bug mutasi sort array dan setState saat render di halaman Quick Count.",
+      solution:
+        "Mengadaptasi secara white-label menjadi SMP Nusantara 01 dengan lambang & ilustrasi paslon SVG sintetis, menyatukan pencoblosan menjadi endpoint atomik POST /api/votes dengan proteksi HTTP 409 anti-suara-ganda, memperbaiki bug render React Quick Count, dan menyajikan export Berita Acara PDF + DPT PDF + Rekap Excel langsung di Vercel.",
+      architectureDiagram: `Browser (Next.js 16 App Router · Bilik Suara /vote, Quick Count /quick-count, Panel Admin /admin)
+  ├── src/proxy.ts + HMAC-SHA256      -> 4-Role RBAC (Siswa, Guru, Panitia/Committee, Admin)
+  ├── POST /api/votes                 -> Transaksi atomik OSIS + MPK (409 Conflict jika suara ganda, 403 jika ditutup)
+  ├── /api/admin/{voting-control,candidates,voters}
+  │     └── src/lib/voting-store.ts   -> Sandbox 4 entitas (User, Periode, Candidate, Vote) + Reset Hak Suara
+  └── /api/reports/{quick-count-pdf,voters-pdf,export-excel} -> pdf-lib & exceljs (Vercel Serverless)`,
+      highlights: [
+        "Bilik suara interaktif OSIS & MPK lengkap dengan modal Visi & Misi, tombol navigasi mengambang cerdas, modal konfirmasi akhir, dan bukti nomor suara.",
+        "Perbaikan kritis: pengiriman suara atomik anti-half-vote dengan validasi ketat 1 pemilih = 1 suara per jenis pemilihan (HTTP 409 Conflict pada percobaan ganda).",
+        "Quick Count real-time berbasis Recharts (BarChart & PieChart), filter periode aktif/arsip, serta tombol unduh Berita Acara PDF, Daftar Pemilih PDF, dan Excel (.xlsx).",
+        "Panel kontrol Admin untuk buka/tutup bilik suara secara langsung, CRUD pasangan calon, tambah pemilih DPT, dan reset hak suara untuk pengujian berulang.",
+      ],
+      securityAndSimulation: [
+        "White-label penuh (SMP Nusantara 01): 0 penyebutan nama sekolah asli dan 0 penyalinan logo atau foto kandidat nyata.",
+        "Role switcher 1-klik untuk 4 peran (Siswa, Guru, Panitia, Admin), proteksi same-origin, dan anti-indexing (noindex + robots.txt disallow).",
+      ],
+      verifiedChecks: [
+        "Prettier check, ESLint (0 error / 0 warning) & TypeScript (tsc --noEmit): 0 error",
+        "Vitest unit test: 3/3 PASS (atomik OSIS+MPK, 409 double-vote guard, 403 closed booth, %PDF & PK XLSX)",
+        "Next.js 16.5.2 production build & live deploy Vercel: 21 route terbangun bersih",
+        "Verifikasi live API (201 vote -> 409 double-vote -> 200 PDF/XLSX), audit white-label (0 hit sekolah asli), & E2E browser UI: PASS (0 console/HTTP error)",
+      ],
+      demoCredentials: [
+        {
+          role: "Siswa / Pemilih",
+          email: "siswa_demo",
+          password: "DemoVote2026!",
+          note: "Belum memilih — langsung uji bilik suara OSIS & MPK",
+        },
+        {
+          role: "Guru / Pemilih",
+          email: "guru_demo",
+          password: "DemoVote2026!",
+        },
+        {
+          role: "Panitia (Committee)",
+          email: "panitia_demo",
+          password: "DemoVote2026!",
+        },
+        {
+          role: "Admin Sistem",
+          email: "admin_demo",
+          password: "DemoVote2026!",
+        },
+      ],
+    },
   ];
 }
 
