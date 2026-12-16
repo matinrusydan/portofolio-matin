@@ -1,23 +1,27 @@
-'use client';
+"use client";
 
-import React, { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ProjectCard } from '@/components/ui/project-card';
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import React, { useEffect, useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ProjectCard } from "@/components/ui/project-card";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 // Register ScrollTrigger plugin
 gsap.registerPlugin(ScrollTrigger);
 
 interface Project {
   id: string;
+  slug?: string;
   title: string;
   description: string;
   techStack: string[];
   imagePath?: string;
   projectLink?: string;
+  demoUrl?: string;
+  githubUrl?: string;
+  category?: string;
 }
 
 interface ProjectsSectionProps {
@@ -38,7 +42,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
     const cards = cardRefs.current.filter(Boolean) as HTMLDivElement[];
     if (cards.length === 0) return;
-    console.log('Initializing GSAP timeline for', cards.length, 'projects');
+    console.log("Initializing GSAP timeline for", cards.length, "projects");
 
     const mm = gsap.matchMedia();
 
@@ -61,9 +65,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
       // Calculate initial positions for the cards in a stack
       const makeSlot = (i: number, distX: number, distY: number) => ({
-        x: -i * distX,          // 🔁 ke kiri
-        y: i * distY,           // tetap ke bawah
-        z: -i * distX * 1.5,    // kedalaman tetap
+        x: -i * distX, // 🔁 ke kiri
+        y: i * distY, // tetap ke bawah
+        z: -i * distX * 1.5, // kedalaman tetap
       });
 
       const totalCards = cards.length;
@@ -76,12 +80,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           xPercent: 0,
           yPercent: -50,
           skewY: skewAmount,
-          transformOrigin: 'center center',
-          zIndex: index + 1,               // urut naik: card 1 < 2 < 3
+          transformOrigin: "center center",
+          zIndex: index + 1, // urut naik: card 1 < 2 < 3
           force3D: true,
           opacity: 0,
           scale: 0.95,
-          pointerEvents: 'none',            // pointer events none di awal
+          pointerEvents: "none", // pointer events none di awal
         });
       });
 
@@ -90,7 +94,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       const masterTl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top top',
+          start: "top top",
           end: `+=${pinDuration}`,
           scrub: 1,
           pin: true,
@@ -103,9 +107,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
         const startTime = index * stagger;
         masterTl.fromTo(
           card,
-          { opacity: 0, scale: 0.95, pointerEvents: 'none' },
-          { opacity: 1, scale: 1, pointerEvents: 'auto', ease: 'power3.out' },
-          startTime
+          { opacity: 0, scale: 0.95, pointerEvents: "none" },
+          { opacity: 1, scale: 1, pointerEvents: "auto", ease: "power3.out" },
+          startTime,
         );
       });
     });
@@ -115,16 +119,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       // Clear GSAP properties to let normal Tailwind layout rules take over
       cards.forEach((card) => {
         gsap.set(card, {
-          clearProps: "all"
+          clearProps: "all",
         });
       });
     });
 
     animationStateRef.current.isInitialized = true;
-    console.log('GSAP timeline initialized successfully');
+    console.log("GSAP timeline initialized successfully");
 
     return () => {
-      console.log('Reverting GSAP matchMedia');
+      console.log("Reverting GSAP matchMedia");
       mm.revert();
       animationStateRef.current.isInitialized = false;
     };
@@ -132,64 +136,71 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
 
   return (
     <section
-        id="projects"
-        ref={sectionRef}
-        className="portfolio-section relative bg-background overflow-hidden w-full max-w-full pt-0 pb-8 lg:py-16"
+      id="projects"
+      ref={sectionRef}
+      className="portfolio-section relative bg-background overflow-hidden w-full max-w-full pt-0 pb-8 lg:py-16"
     >
-        <div className="portfolio-container h-full">
-            <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16 h-full">
-                {/* Kolom Teks */}
-                <div className="flex-1 text-center lg:text-left max-w-2xl">
-                    <h2 className="text-2xl font-semibold md:text-4xl bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent mb-4">
-                        Featured Projects
-                    </h2>
-                    <p className="text-muted-foreground leading-relaxed mb-6">
-                        Explore my latest work and creative experiments. Each project showcases
-                        different technologies and design approaches with interactive animations.
-                    </p>
-                    <div className="flex justify-center lg:justify-start">
-                      <Button asChild size="lg" className="rounded-md px-8">
-                        <Link href="/projects" className="group">
-                          View All Projects
-                          <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                        </Link>
-                      </Button>
-                    </div>
-                </div>
-
-                {/* Kolom Media */}
-                <div className="w-full flex-1 flex justify-center lg:justify-end max-w-lg mt-8 lg:mt-0">
-                    <div className="relative w-full lg:h-[60vh] h-auto">
-                        <div className="relative w-full h-auto lg:h-full rounded-xl lg:perspective-[900px] flex flex-col gap-6 lg:block">
-                            {projects.map((project, index) => (
-                                <div
-                                    key={index}
-                                    ref={(el) => { cardRefs.current[index] = el; }}
-                                    className="lg:absolute lg:top-1/2 lg:right-0 lg:left-auto rounded-xl border border-primary/20 bg-background/90 backdrop-blur-md shadow-lg pointer-events-auto"
-                                    style={{
-                                        width: '100%',
-                                        maxWidth: '400px',
-                                        height: 'auto',
-                                        minHeight: '300px',
-                                        transformStyle: 'preserve-3d',
-                                    }}
-                                >
-                                  <div className="p-6">
-                                    <ProjectCard
-                                      title={project.title}
-                                      description={project.description}
-                                      tech={project.techStack}
-                                      image={project.imagePath}
-                                      link={project.projectLink}
-                                    />
-                                  </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
+      <div className="portfolio-container h-full">
+        <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16 h-full">
+          {/* Kolom Teks */}
+          <div className="flex-1 text-center lg:text-left max-w-2xl">
+            <h2 className="text-2xl font-semibold md:text-4xl bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent mb-4">
+              Featured Projects
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-6">
+              Explore my latest work and creative experiments. Each project
+              showcases different technologies and design approaches with
+              interactive animations.
+            </p>
+            <div className="flex justify-center lg:justify-start">
+              <Button asChild size="lg" className="rounded-md px-8">
+                <Link href="/projects" className="group">
+                  View All Projects
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </Link>
+              </Button>
             </div>
+          </div>
+
+          {/* Kolom Media */}
+          <div className="w-full flex-1 flex justify-center lg:justify-end max-w-lg mt-8 lg:mt-0">
+            <div className="relative w-full lg:h-[60vh] h-auto">
+              <div className="relative w-full h-auto lg:h-full rounded-xl lg:perspective-[900px] flex flex-col gap-6 lg:block">
+                {projects.map((project, index) => (
+                  <div
+                    key={index}
+                    ref={(el) => {
+                      cardRefs.current[index] = el;
+                    }}
+                    className="lg:absolute lg:top-1/2 lg:right-0 lg:left-auto rounded-xl border border-primary/20 bg-background/90 backdrop-blur-md shadow-lg pointer-events-auto"
+                    style={{
+                      width: "100%",
+                      maxWidth: "400px",
+                      height: "auto",
+                      minHeight: "300px",
+                      transformStyle: "preserve-3d",
+                    }}
+                  >
+                    <div className="p-6">
+                      <ProjectCard
+                        title={project.title}
+                        description={project.description}
+                        tech={project.techStack}
+                        image={project.imagePath}
+                        link={project.projectLink}
+                        demoUrl={project.demoUrl}
+                        githubUrl={project.githubUrl}
+                        caseStudySlug={project.slug}
+                        category={project.category}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
   );
 };

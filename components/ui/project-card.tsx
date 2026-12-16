@@ -1,6 +1,13 @@
-import React from 'react';
-import { Badge } from './badge';
-import { ExternalLink } from 'lucide-react';
+import React from "react";
+import Link from "next/link";
+import { Badge } from "./badge";
+import {
+  ArrowUpRight,
+  BookOpen,
+  ExternalLink,
+  Github,
+  Globe,
+} from "lucide-react";
 
 interface ProjectCardProps {
   title: string;
@@ -8,6 +15,10 @@ interface ProjectCardProps {
   tech: string[];
   image?: string;
   link?: string;
+  demoUrl?: string;
+  githubUrl?: string;
+  caseStudySlug?: string;
+  category?: string;
 }
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -16,11 +27,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   tech,
   image,
   link,
+  demoUrl,
+  githubUrl,
+  caseStudySlug,
+  category,
 }) => {
+  const distinctSiteLink =
+    link && (!demoUrl || link.replace(/\/$/, "") !== demoUrl.replace(/\/$/, ""))
+      ? link
+      : undefined;
+
   return (
     <div className="bg-background/95 backdrop-blur-md text-foreground rounded-xl shadow-lg p-6 flex flex-col gap-4 border border-primary/10 hover:border-primary/30 hover:shadow-primary/20 transition-all duration-500 h-full">
       {image && (
-        <div className="w-full h-32 rounded-lg overflow-hidden bg-gradient-to-br from-muted to-muted/50">
+        <div className="w-full h-36 rounded-lg overflow-hidden bg-gradient-to-br from-muted to-muted/50">
           <img
             src={image}
             alt={title}
@@ -29,14 +49,19 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         </div>
       )}
       <div className="flex-1 flex flex-col">
-        <h3 className="text-xl font-semibold mb-2 text-foreground bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text">
+        {category && (
+          <span className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-primary/80">
+            {category}
+          </span>
+        )}
+        <h3 className="text-lg font-semibold mb-2 text-foreground leading-snug">
           {title}
         </h3>
-        <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">
+        <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1 line-clamp-3">
           {description}
         </p>
-        <div className="flex flex-wrap gap-2 mb-4">
-          {tech.map((techItem, index) => (
+        <div className="flex flex-wrap gap-1.5 mb-4">
+          {tech.slice(0, 6).map((techItem, index) => (
             <Badge
               key={index}
               variant="secondary"
@@ -46,16 +71,52 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             </Badge>
           ))}
         </div>
-        {link && (
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors text-sm font-medium group"
-          >
-            View Project
-            <ExternalLink className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </a>
+        {(caseStudySlug || demoUrl || distinctSiteLink || githubUrl) && (
+          <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-primary/10">
+            {caseStudySlug && (
+              <Link
+                href={`/projects/${caseStudySlug}`}
+                className="inline-flex items-center gap-1.5 text-primary hover:text-primary/80 transition-colors text-xs font-semibold group"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                Case Study
+                <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </Link>
+            )}
+            {demoUrl && (
+              <a
+                href={demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-foreground hover:text-primary transition-colors text-xs font-medium"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                Live Demo
+              </a>
+            )}
+            {distinctSiteLink && (
+              <a
+                href={distinctSiteLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-primary transition-colors text-xs font-medium group"
+              >
+                <Globe className="w-3.5 h-3.5" />
+                {demoUrl ? "Live Site" : "View Project"}
+              </a>
+            )}
+            {githubUrl && (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors text-xs font-medium"
+              >
+                <Github className="w-3.5 h-3.5" />
+                GitHub
+              </a>
+            )}
+          </div>
         )}
       </div>
     </div>

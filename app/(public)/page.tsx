@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 import { IntroSection } from "@/components/sections/intro-section";
 import { AboutSection } from "@/components/sections/about-section";
@@ -11,18 +11,22 @@ import Footer from "@/components/footer";
 import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import { getSiteSettings, DEFAULT_PROFILE } from "@/lib/site-settings";
+import {
+  mergeFeaturedProjects,
+  type DisplayProject,
+} from "@/lib/portfolio-catalog";
 
-async function getProjects() {
+async function getProjects(): Promise<DisplayProject[]> {
   try {
     const projects = await prisma.project.findMany({
       where: { isFeatured: true },
       take: 3,
-      orderBy: { orderIndex: 'asc' }
+      orderBy: { orderIndex: "asc" },
     });
-    return JSON.parse(JSON.stringify(projects));
+    return mergeFeaturedProjects(JSON.parse(JSON.stringify(projects)), 3);
   } catch (error) {
-    console.error('❌ Projects fetch error:', error);
-    return [];
+    console.error("❌ Projects fetch error:", error);
+    return mergeFeaturedProjects([], 3);
   }
 }
 
@@ -30,11 +34,11 @@ async function getCertificates() {
   try {
     const certificates = await prisma.certificate.findMany({
       where: { isFeatured: true },
-      orderBy: { orderIndex: 'asc' }
+      orderBy: { orderIndex: "asc" },
     });
     return JSON.parse(JSON.stringify(certificates));
   } catch (error) {
-    console.error('❌ Certificates fetch error:', error);
+    console.error("❌ Certificates fetch error:", error);
     return [];
   }
 }
@@ -50,7 +54,8 @@ export default async function HomePage() {
     <main className="relative w-full max-w-full overflow-x-clip">
       {settings.maintenanceMode && (
         <div className="fixed bottom-5 right-5 z-[110] max-w-sm rounded-lg border border-primary/30 bg-card p-4 text-sm shadow-lg">
-          Situs sedang dalam mode pembaruan. Beberapa fitur mungkin sementara tidak tersedia.
+          Situs sedang dalam mode pembaruan. Beberapa fitur mungkin sementara
+          tidak tersedia.
         </div>
       )}
       <IntroSection
@@ -61,7 +66,9 @@ export default async function HomePage() {
         contactEnabled={settings.contactFormEnabled}
         resumeAvailable={Boolean(settings.resumePdfUrl)}
       />
-      <AboutSection profile={{ ...DEFAULT_PROFILE, name: settings.ownerName }} />
+      <AboutSection
+        profile={{ ...DEFAULT_PROFILE, name: settings.ownerName }}
+      />
       <SkillsSection />
       <Suspense fallback={<div>Loading projects...</div>}>
         <ProjectsSection projects={projects.slice(0, 3)} />
@@ -72,7 +79,10 @@ export default async function HomePage() {
         </Suspense>
       )}
       {settings.showGithubSection && <GithubSection />}
-      <ContactSection enabled={settings.contactFormEnabled} contactEmail={settings.contactEmail} />
+      <ContactSection
+        enabled={settings.contactFormEnabled}
+        contactEmail={settings.contactEmail}
+      />
       <Footer
         ownerName={settings.ownerName}
         contactEmail={settings.contactEmail}

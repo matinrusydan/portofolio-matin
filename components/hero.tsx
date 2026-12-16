@@ -1,17 +1,18 @@
-"use client"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import TextType from "@/components/TextType"
-import { Download } from "lucide-react"
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import TextType from "@/components/TextType";
+import { ArrowUpRight, Download } from "lucide-react";
 
 type HeroProps = {
-  ownerName?: string
-  headlineLine1?: string
-  headlineLine2?: string
-  description?: string
-  contactEnabled?: boolean
-  resumeAvailable?: boolean
-}
+  ownerName?: string;
+  headlineLine1?: string;
+  headlineLine2?: string;
+  description?: string;
+  contactEnabled?: boolean;
+  resumeAvailable?: boolean;
+};
 
 export function Hero({
   ownerName = "Matin Rusydan",
@@ -22,8 +23,8 @@ export function Hero({
   resumeAvailable = false,
 }: HeroProps) {
   const scrollToContact = () => {
-    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
-  }
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <div
@@ -38,7 +39,7 @@ export function Hero({
         typingSpeed={75}
         deletingSpeed={50}
         pauseDuration={2000}
-      />     
+      />
       <div className="relative mt-2 sm:mt-4 text-center flex flex-col items-center justify-center select-none leading-none w-full max-w-full overflow-hidden">
         <span className="block text-4xl xs:text-5xl sm:text-8xl md:text-[115px] font-extrabold text-black tracking-tighter leading-none z-0 break-words max-w-full">
           {headlineLine1}
@@ -52,23 +53,37 @@ export function Hero({
       </p>
 
       {/* CTA */}
-      {(contactEnabled || resumeAvailable) && (
-        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
-          {resumeAvailable && (
-            <Button asChild size="lg" variant="inverse" className="rounded-md px-10 md:px-12 md:py-5">
-              <a href="/api/resume">
-                <Download className="h-4 w-4" />
-                Download CV
-              </a>
-            </Button>
-          )}
-          {contactEnabled && (
-            <Button size="lg" className="rounded-md px-10 md:px-12 md:py-5" onClick={scrollToContact}>
-              Let's Talk
-            </Button>
-          )}
-        </div>
-      )}
+      <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
+        <Button asChild size="lg" className="rounded-md px-8 md:px-10 md:py-5">
+          <Link href="/projects" className="group">
+            Explore Case Studies
+            <ArrowUpRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </Button>
+        {resumeAvailable && (
+          <Button
+            asChild
+            size="lg"
+            variant="inverse"
+            className="rounded-md px-8 md:px-10 md:py-5"
+          >
+            <a href="/api/resume">
+              <Download className="h-4 w-4" />
+              Download CV
+            </a>
+          </Button>
+        )}
+        {contactEnabled && (
+          <Button
+            size="lg"
+            variant="outline"
+            className="rounded-md border-primary/30 px-8 md:px-10 md:py-5"
+            onClick={scrollToContact}
+          >
+            Let&apos;s Talk
+          </Button>
+        )}
+      </div>
     </div>
-  )
+  );
 }
