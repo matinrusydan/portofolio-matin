@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
@@ -19,7 +20,13 @@ import {
   getPortfolioCaseStudies,
 } from "@/lib/portfolio-catalog";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export function generateStaticParams(): Array<{ slug: string }> {
+  return getPortfolioCaseStudies().map((study) => ({
+    slug: study.slug,
+  }));
+}
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -52,7 +59,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   return (
     <main className="relative min-h-screen flex flex-col justify-between">
-      <div className="portfolio-section flex-1 relative z-10">
+      <div className="portfolio-section pt-0 flex-1 relative z-10">
         <div className="portfolio-container max-w-5xl mx-auto space-y-12">
           <div>
             <Link
@@ -172,11 +179,14 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 Live Preview
               </span>
             </div>
-            <div className="aspect-[16/10] w-full overflow-hidden bg-muted/30">
-              <img
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted/30">
+              <Image
                 src={study.imagePath}
                 alt={`Preview of ${study.title}`}
-                className="h-full w-full object-cover object-top"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                className="object-cover object-top"
               />
             </div>
           </section>

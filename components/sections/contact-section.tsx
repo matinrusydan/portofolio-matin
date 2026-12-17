@@ -1,33 +1,40 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { motion } from "framer-motion"
-import { useForm } from "react-hook-form"
-import { z } from "zod"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Button } from "@/components/ui/button"
-import toast from "react-hot-toast"
-import { cn } from "@/lib/utils"
-import { apiEndpoints } from "@/lib/api"
+import * as React from "react";
+import { motion } from "framer-motion";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import toast from "react-hot-toast";
+import { cn } from "@/lib/utils";
+import { apiEndpoints } from "@/lib/api";
 
 const Schema = z.object({
   name: z.string().min(2, "Name is too short"),
   email: z.string().email("Enter a valid email"),
   message: z.string().min(10, "Tell me a bit more"),
-})
+});
 
-type Values = z.infer<typeof Schema>
+type Values = z.infer<typeof Schema>;
 
 type ContactFormProps = {
-  className?: string
-  title?: string
-  subtitle?: string
-  enabled?: boolean
-  contactEmail?: string | null
-}
+  className?: string;
+  title?: string;
+  subtitle?: string;
+  enabled?: boolean;
+  contactEmail?: string | null;
+};
 
 export function ContactForm({
   className,
@@ -40,32 +47,32 @@ export function ContactForm({
     resolver: zodResolver(Schema),
     defaultValues: { name: "", email: "", message: "" },
     mode: "onTouched",
-  })
+  });
 
-  const [loading, setLoading] = React.useState(false)
+  const [loading, setLoading] = React.useState(false);
 
   async function onSubmit(values: Values) {
-    setLoading(true)
+    setLoading(true);
     try {
       const response = await fetch(apiEndpoints.contact, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(values),
-      })
+      });
 
       if (response.ok) {
-        toast.success("Pesan Anda telah dikirim dan masuk database.")
-        form.reset()
+        toast.success("Pesan Anda telah dikirim dan masuk database.");
+        form.reset();
       } else {
-        toast.error("Terjadi kesalahan. Silakan coba lagi.")
+        toast.error("Terjadi kesalahan. Silakan coba lagi.");
       }
     } catch (error) {
-      console.error('Error submitting form:', error)
-      toast.error("Terjadi kesalahan. Silakan coba lagi.")
+      console.error("Error submitting form:", error);
+      toast.error("Terjadi kesalahan. Silakan coba lagi.");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   }
 
@@ -90,7 +97,9 @@ export function ContactForm({
             <h2 className="text-pretty text-2xl font-semibold md:text-4xl bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent">
               {title}
             </h2>
-            <p className="mt-4 text-muted-foreground leading-relaxed">{subtitle}</p>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              {subtitle}
+            </p>
           </motion.div>
 
           {/* Kolom Form */}
@@ -106,8 +115,11 @@ export function ContactForm({
                 Form kontak sedang dinonaktifkan sementara.
                 {contactEmail && (
                   <p className="mt-3">
-                    Hubungi melalui{' '}
-                    <a className="text-primary hover:underline" href={`mailto:${contactEmail}`}>
+                    Hubungi melalui{" "}
+                    <a
+                      className="text-primary hover:underline"
+                      href={`mailto:${contactEmail}`}
+                    >
                       {contactEmail}
                     </a>
                     .
@@ -124,72 +136,78 @@ export function ContactForm({
                     onSubmit={form.handleSubmit(onSubmit)}
                     className="space-y-6 rounded-lg border border-border bg-secondary/10 p-8 backdrop-blur-sm hover:border-primary/30 transition-colors duration-300"
                   >
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-foreground">Name</FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="Your name"
-                            autoComplete="name"
-                            className="bg-background/50 border-border/50 focus:border-primary transition-colors"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                    <FormField
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-foreground">
+                            Name
+                          </FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="Your name"
+                              autoComplete="name"
+                              className="bg-background/50 border-border/50 focus:border-primary transition-colors"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
 
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-foreground">Email</FormLabel>
-                        <FormControl>
-                          <Input
-                            placeholder="you@example.com"
-                            type="email"
-                            autoComplete="email"
-                            className="bg-background/50 border-border/50 focus:border-primary transition-colors"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-foreground">
+                            Email
+                          </FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="you@example.com"
+                              type="email"
+                              autoComplete="email"
+                              className="bg-background/50 border-border/50 focus:border-primary transition-colors"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
 
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-foreground">Message</FormLabel>
-                        <FormControl>
-                          <Textarea
-                            placeholder="Tell me about the project or idea..."
-                            rows={6}
-                            className="bg-background/50 border-border/50 focus:border-primary transition-colors resize-none"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                    <FormField
+                      control={form.control}
+                      name="message"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-foreground">
+                            Message
+                          </FormLabel>
+                          <FormControl>
+                            <Textarea
+                              placeholder="Tell me about the project or idea..."
+                              rows={6}
+                              className="bg-background/50 border-border/50 focus:border-primary transition-colors resize-none"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
 
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <EnergySubmit disabled={loading}>
-                      {loading ? "Transmitting..." : "Submit"}
-                    </EnergySubmit>
-                  </motion.div>
+                    <motion.div
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      <EnergySubmit disabled={loading}>
+                        {loading ? "Transmitting..." : "Submit"}
+                      </EnergySubmit>
+                    </motion.div>
                   </form>
                 </Form>
               </motion.div>
@@ -198,17 +216,21 @@ export function ContactForm({
         </div>
       </div>
     </section>
-  )
+  );
 }
 
-function EnergySubmit({ className, children, ...props }: React.ComponentProps<typeof Button>) {
+function EnergySubmit({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof Button>) {
   return (
-    <div className="relative inline-block">
-      {/* Glow ring */}
+    <div className="group relative inline-block">
+      {/* Glow ring (only spins on hover/focus to save idle GPU work) */}
       <span
         className="pointer-events-none absolute -inset-[2px] rounded-[calc(var(--radius-md)+2px)]
         bg-[conic-gradient(from_0deg,oklch(var(--color-ring))_0%,transparent_20%,oklch(var(--color-accent))_50%,transparent_80%)]
-        animate-[spin_5s_linear_infinite]"
+        group-hover:animate-[spin_5s_linear_infinite] group-focus-within:animate-[spin_5s_linear_infinite] motion-reduce:animate-none"
         aria-hidden="true"
         style={{ filter: "blur(6px)", opacity: 0.6 }}
       />
@@ -224,7 +246,7 @@ function EnergySubmit({ className, children, ...props }: React.ComponentProps<ty
         {children}
       </Button>
     </div>
-  )
+  );
 }
 
 export const ContactSection = ContactForm;

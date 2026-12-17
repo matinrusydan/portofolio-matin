@@ -1,8 +1,11 @@
-import type * as React from "react"
+import type * as React from "react";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
-type InputProps = Omit<React.ComponentProps<"input">, "children" | "dangerouslySetInnerHTML">
+type InputProps = Omit<
+  React.ComponentProps<"input">,
+  "children" | "dangerouslySetInnerHTML"
+>;
 
 function Input({ className, type, ...props }: InputProps) {
   return (
@@ -17,7 +20,7 @@ function Input({ className, type, ...props }: InputProps) {
       )}
       {...props}
     />
-  )
+  );
 }
 
-export { Input }
+export { Input };

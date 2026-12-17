@@ -1,7 +1,10 @@
-import { AdminLayout } from '@/components/admin/AdminLayout'
-import { cookies } from 'next/headers'
-import { redirect } from 'next/navigation'
+import type React from "react";
+import { AdminLayout } from "@/components/admin/AdminLayout";
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return <AdminLayout>{children}</AdminLayout>
+export default function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}): React.JSX.Element {
+  return <AdminLayout>{children}</AdminLayout>;
 }

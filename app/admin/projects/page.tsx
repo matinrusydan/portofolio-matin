@@ -1,106 +1,133 @@
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
-import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { ProjectForm } from '@/components/admin/ProjectForm'
-import { Plus, Edit, Trash2 } from 'lucide-react'
-import toast from 'react-hot-toast'
-import { apiEndpoints } from '@/lib/api'
+import { useState, useEffect, useCallback } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { ProjectForm } from "@/components/admin/ProjectForm";
+import { Plus, Edit, Trash2 } from "lucide-react";
+import toast from "react-hot-toast";
+import { apiEndpoints } from "@/lib/api";
 
 // Aligned with Certificate page pattern - no toast import, using console for feedback
 
 interface Project {
-  id: string
-  title: string
-  description: string
-  imagePath?: string
-  projectLink?: string
-  techStack: string[]
-  isFeatured: boolean
-  orderIndex: number
-  createdAt: string
-  updatedAt: string
+  id: string;
+  title: string;
+  description: string;
+  imagePath?: string;
+  projectLink?: string;
+  techStack: string[];
+  isFeatured: boolean;
+  orderIndex: number;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export default function ProjectsPage() {
-  const [projects, setProjects] = useState<Project[]>([])
-  const [loading, setLoading] = useState(true)
-  const [dialogOpen, setDialogOpen] = useState(false)
-  const [editingProject, setEditingProject] = useState<Project | null>(null)
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [editingProject, setEditingProject] = useState<Project | null>(null);
+
+  const fetchProjects = useCallback(async () => {
+    try {
+      const response = await fetch(apiEndpoints.projects);
+      const data = await response.json();
+      setProjects(data.projects);
+    } catch (error) {
+      console.error("Failed to fetch projects:", error);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    fetchProjects()
-  }, [])
-
-  const fetchProjects = async () => {
-    try {
-      const response = await fetch(apiEndpoints.projects)
-      const data = await response.json()
-      setProjects(data.projects)
-    } catch (error) {
-      console.error('Failed to fetch projects:', error)
-    } finally {
-      setLoading(false)
+    let active = true;
+    async function loadInitial(): Promise<void> {
+      try {
+        const response = await fetch(apiEndpoints.projects);
+        const data = await response.json();
+        if (active) setProjects(data.projects);
+      } catch (error) {
+        console.error("Failed to fetch projects:", error);
+      } finally {
+        if (active) setLoading(false);
+      }
     }
-  }
+    void loadInitial();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleSubmit = async (formData: FormData) => {
     try {
-      const url = editingProject ? `${apiEndpoints.projects}/${editingProject.id}` : apiEndpoints.projects
-      const method = editingProject ? 'PUT' : 'POST'
+      const url = editingProject
+        ? `${apiEndpoints.projects}/${editingProject.id}`
+        : apiEndpoints.projects;
+      const method = editingProject ? "PUT" : "POST";
 
       const response = await fetch(url, {
         method,
         body: formData,
-      })
+      });
 
       if (response.ok) {
-        await fetchProjects()
-        setDialogOpen(false)
-        setEditingProject(null)
-        toast.success(editingProject ? 'Project berhasil diperbarui!' : 'Project berhasil dibuat!')
+        await fetchProjects();
+        setDialogOpen(false);
+        setEditingProject(null);
+        toast.success(
+          editingProject
+            ? "Project berhasil diperbarui!"
+            : "Project berhasil dibuat!",
+        );
       } else {
-        const errorData = await response.json().catch(() => ({}))
-        toast.error(errorData.error || 'Gagal menyimpan project.')
+        const errorData = await response.json().catch(() => ({}));
+        toast.error(errorData.error || "Gagal menyimpan project.");
       }
     } catch (error) {
-      console.error('Failed to save project:', error)
+      console.error("Failed to save project:", error);
     }
-  }
+  };
 
   const handleEdit = (project: Project) => {
-    setEditingProject(project)
-    setDialogOpen(true)
-  }
+    setEditingProject(project);
+    setDialogOpen(true);
+  };
 
   const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this project?')) return
+    if (!confirm("Are you sure you want to delete this project?")) return;
 
     try {
       const response = await fetch(`${apiEndpoints.projects}/${id}`, {
-        method: 'DELETE',
-      })
+        method: "DELETE",
+      });
 
       if (response.ok) {
-        await fetchProjects()
-        toast.success('Project berhasil dihapus!')
+        await fetchProjects();
+        toast.success("Project berhasil dihapus!");
       } else {
-        toast.error('Gagal menghapus project.')
+        toast.error("Gagal menghapus project.");
       }
     } catch (error) {
-      console.error('Failed to delete project:', error)
+      console.error("Failed to delete project:", error);
     }
-  }
+  };
 
   const handleCreate = () => {
-    console.log('Create button clicked', new Date().toISOString());
-    setEditingProject(null)
-    setDialogOpen(true)
-  }
+    console.log("Create button clicked", new Date().toISOString());
+    setEditingProject(null);
+    setDialogOpen(true);
+  };
 
   if (loading) {
-    return <div>Loading...</div>
+    return <div>Loading...</div>;
   }
 
   return (
@@ -108,7 +135,9 @@ export default function ProjectsPage() {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-3xl font-bold">Projects</h1>
-          <p className="text-muted-foreground">Manage your portfolio projects</p>
+          <p className="text-muted-foreground">
+            Manage your portfolio projects
+          </p>
         </div>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen} modal={false}>
           <DialogTrigger asChild>
@@ -120,7 +149,7 @@ export default function ProjectsPage() {
           <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>
-                {editingProject ? 'Edit Project' : 'Create New Project'}
+                {editingProject ? "Edit Project" : "Create New Project"}
               </DialogTitle>
             </DialogHeader>
             <ProjectForm
@@ -198,5 +227,5 @@ export default function ProjectsPage() {
         ))}
       </div>
     </div>
-  )
+  );
 }

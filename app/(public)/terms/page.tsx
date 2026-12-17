@@ -13,7 +13,7 @@ export default function TermsOfServicePage() {
       {/* Subtle monochrome decorative layer masked seamlessly from top */}
       <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_85%,transparent_100%)]" />
 
-      <div className="portfolio-section flex-1 relative z-10">
+      <div className="portfolio-section pt-0 flex-1 relative z-10">
         <div className="portfolio-container max-w-4xl">
           {/* Header */}
           <div className="mb-12 border-b border-primary/10 pb-6">
@@ -86,12 +86,12 @@ export default function TermsOfServicePage() {
               </h2>
               <p>
                 This website and its project presentations are provided on an
-                "as-is" and "as-available" basis without any warranties of any
-                kind. I make no representations or warranties that the
-                information on this website is complete, accurate, or free from
-                error. I shall not be liable for any direct, indirect,
-                incidental, or consequential damages resulting from the use or
-                inability to use this site.
+                &ldquo;as-is&rdquo; and &ldquo;as-available&rdquo; basis without
+                any warranties of any kind. I make no representations or
+                warranties that the information on this website is complete,
+                accurate, or free from error. I shall not be liable for any
+                direct, indirect, incidental, or consequential damages resulting
+                from the use or inability to use this site.
               </p>
             </section>
 

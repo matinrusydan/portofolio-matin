@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -121,43 +119,45 @@
   }
 }
 
-.portfolio-section {
-  padding-block: clamp(4.5rem, 8vw, 7rem);
-}
+@layer components {
+  .portfolio-section {
+    padding-block: clamp(4.5rem, 8vw, 7rem);
+  }
 
-.portfolio-section--screen {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-}
-
-.portfolio-container {
-  width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 5rem);
-}
-
-.hero-section {
-  background: linear-gradient(
-    180deg,
-    var(--background) 0%,
-    var(--background) 56%,
-    var(--background) 100%
-  );
-}
-
-@media (min-width: 768px) {
-  .hero-section {
+  .portfolio-section--screen {
     min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .portfolio-container {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 5rem);
+  }
+
+  .hero-section {
+    background: linear-gradient(
+      180deg,
+      var(--background) 0%,
+      var(--background) 56%,
+      var(--background) 100%
+    );
+  }
+
+  @media (min-width: 768px) {
+    .hero-section {
+      min-height: 100vh;
+    }
   }
 }
 
 .font-poppins {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-poppins), sans-serif;
 }
 .font-manrope {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-manrope), sans-serif;
 }
 
 /* Buttons: ensure enough contrast on dark bg */
@@ -178,85 +178,11 @@ p {
   line-height: 1.2;
 }
 
-/* Modern clean styling for Technology text */
-.modern-hero-text {
-  display: inline-block;
-  background: linear-gradient(to bottom, #ffffff 0%, #cccccc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  letter-spacing: 0.04em;
-  font-weight: 800;
-  text-shadow:
-    0 1px 2px rgba(255, 255, 255, 0.5),
-    0 2px 6px rgba(0, 0, 0, 0.3),
-    0 0 12px rgba(255, 255, 255, 0.2);
-  transition: all 0.3s ease;
-}
-
-.modern-hero-text:hover {
-  text-shadow:
-    0 1px 3px rgba(255, 255, 255, 0.6),
-    0 2px 8px rgba(255, 255, 255, 0.4),
-    0 0 16px rgba(255, 255, 255, 0.25);
-  transform: translateY(-2px);
-}
-
 /* Typography helpers per brief */
 h1,
 h2,
 h3 {
   letter-spacing: -0.015em;
-}
-/* End spotlight styles */
-
-.technology-text,
-.enthusiast-text {
-  font-family: "Poppins", sans-serif;
-  font-weight: 600;
-  font-size: 128px;
-  letter-spacing: -0.02em;
-  line-height: 1;
-  white-space: nowrap;
-  overflow: visible;
-  position: relative;
-}
-
-.technology-text {
-  background: linear-gradient(to bottom, #212121 0%, #666666 67%, #666666 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  color: transparent;
-  z-index: 1;
-
-  /* --- stabilitas rendering --- */
-  contain: paint;
-  will-change: transform;
-  backface-visibility: hidden;
-  isolation: isolate;
-}
-
-.enthusiast-text {
-  position: static;
-  z-index: 2;
-  top: auto;
-  left: auto;
-  transform: none;
-  margin: 0;
-}
-
-@media (max-width: 768px) {
-  .technology-text,
-  .enthusiast-text {
-    font-size: 52px;
-    line-height: 40px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .technology-text {
-    transform: translateY(18px);
-  }
 }
 
 /* Admin Login Page custom global CSS classes */

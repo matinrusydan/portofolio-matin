@@ -38,11 +38,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   });
 
   useEffect(() => {
-    if (!sectionRef.current || animationStateRef.current.isInitialized) return;
+    const animationState = animationStateRef.current;
+    if (!sectionRef.current || animationState.isInitialized) return;
 
     const cards = cardRefs.current.filter(Boolean) as HTMLDivElement[];
     if (cards.length === 0) return;
-    console.log("Initializing GSAP timeline for", cards.length, "projects");
 
     const mm = gsap.matchMedia();
 
@@ -124,13 +124,11 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
       });
     });
 
-    animationStateRef.current.isInitialized = true;
-    console.log("GSAP timeline initialized successfully");
+    animationState.isInitialized = true;
 
     return () => {
-      console.log("Reverting GSAP matchMedia");
       mm.revert();
-      animationStateRef.current.isInitialized = false;
+      animationState.isInitialized = false;
     };
   }, [projects]);
 

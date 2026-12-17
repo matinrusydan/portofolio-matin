@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
-import ProfileCard from '@/components/ProfileCard';
-import { DEFAULT_PROFILE } from '@/lib/site-settings';
+import { Button } from "@/components/ui/button";
+import ProfileCard from "@/components/ProfileCard";
+import { DEFAULT_PROFILE } from "@/lib/site-settings";
 
 // Definisikan tipe data untuk props
 interface Profile {
@@ -35,7 +35,9 @@ export function AboutSection({ profile = {} }: { profile?: Profile }) {
               size="lg"
               className="mt-8 rounded-md px-10"
               onClick={() => {
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                document
+                  .getElementById("contact")
+                  ?.scrollIntoView({ behavior: "smooth" });
               }}
             >
               Contact Me
@@ -52,7 +54,9 @@ export function AboutSection({ profile = {} }: { profile?: Profile }) {
               contactText="Contact Me"
               avatarUrl={activeProfile.photo}
               onContactClick={() => {
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                document
+                  .getElementById("contact")
+                  ?.scrollIntoView({ behavior: "smooth" });
               }}
             />
           </div>

@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom'
+import "@testing-library/jest-dom";
 
 class ResizeObserverMock {
   observe() {}
@@ -7,9 +7,9 @@ class ResizeObserverMock {
 }
 
 class IntersectionObserverMock {
-  readonly root = null
-  readonly rootMargin = ''
-  readonly thresholds = []
+  readonly root = null;
+  readonly rootMargin = "";
+  readonly thresholds = [];
 
   constructor(private readonly callback: IntersectionObserverCallback) {}
 
@@ -17,15 +17,16 @@ class IntersectionObserverMock {
     this.callback(
       [{ isIntersecting: true, target } as IntersectionObserverEntry],
       this as unknown as IntersectionObserver,
-    )
+    );
   }
 
   unobserve() {}
   disconnect() {}
   takeRecords() {
-    return []
+    return [];
   }
 }
 
-globalThis.ResizeObserver = ResizeObserverMock as typeof ResizeObserver
-globalThis.IntersectionObserver = IntersectionObserverMock as typeof IntersectionObserver
+globalThis.ResizeObserver = ResizeObserverMock as typeof ResizeObserver;
+globalThis.IntersectionObserver =
+  IntersectionObserverMock as typeof IntersectionObserver;

@@ -1,11 +1,11 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { LucideIcon } from 'lucide-react'
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { LucideIcon } from "lucide-react";
 
 interface StatsCardProps {
-  title: string
-  value: number | string
-  icon: LucideIcon
-  trend?: string
+  title: string;
+  value: number | string;
+  icon: LucideIcon;
+  trend?: string;
 }
 
 export function StatsCard({ title, value, icon: Icon, trend }: StatsCardProps) {
@@ -17,10 +17,8 @@ export function StatsCard({ title, value, icon: Icon, trend }: StatsCardProps) {
       </CardHeader>
       <CardContent>
         <div className="text-2xl font-bold">{value}</div>
-        {trend && (
-          <p className="text-xs text-muted-foreground">{trend}</p>
-        )}
+        {trend && <p className="text-xs text-muted-foreground">{trend}</p>}
       </CardContent>
     </Card>
-  )
+  );
 }

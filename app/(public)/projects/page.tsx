@@ -7,7 +7,7 @@ import {
 } from "@/lib/portfolio-catalog";
 import type { Metadata } from "next";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Projects & Case Studies | Matin Rusydan",
@@ -20,9 +20,19 @@ async function getAllProjects(): Promise<DisplayProject[]> {
     const projects = await prisma.project.findMany({
       orderBy: [{ orderIndex: "asc" }, { createdAt: "desc" }],
     });
-    return mergeProjectsWithCatalog(JSON.parse(JSON.stringify(projects)));
+    const normalized: DisplayProject[] = projects.map((project) => ({
+      id: project.id,
+      title: project.title,
+      description: project.description,
+      techStack: project.techStack,
+      imagePath: project.imagePath ?? undefined,
+      projectLink: project.projectLink ?? undefined,
+      isFeatured: project.isFeatured,
+      orderIndex: project.orderIndex,
+    }));
+    return mergeProjectsWithCatalog(normalized);
   } catch (error) {
-    console.error("❌ Projects fetch error:", error);
+    console.error("Projects fetch error:", error);
     return mergeProjectsWithCatalog([]);
   }
 }
@@ -44,7 +54,7 @@ export default async function ProjectsPage() {
       <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_18%,rgba(255,255,255,0.035),transparent_70%)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_85%,transparent_100%)]" />
       <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_85%,transparent_100%)]" />
 
-      <div className="portfolio-section flex-1 relative z-10">
+      <div className="portfolio-section pt-0 flex-1 relative z-10">
         <div className="portfolio-container">
           {/* Premium Hero Intro Section */}
           <div className="relative z-10 text-center max-w-3xl mx-auto mb-16 md:mb-24 flex flex-col items-center">

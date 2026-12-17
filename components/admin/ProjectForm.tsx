@@ -1,92 +1,105 @@
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
-import { Switch } from '@/components/ui/switch'
-import { Badge } from '@/components/ui/badge'
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { ImageUpload } from './ImageUpload'
-import { projectSchema, ProjectFormData } from '@/lib/validations'
-import { X, Plus } from 'lucide-react'
-import { getUploadUrl } from '@/lib/api'
+import { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch";
+import { Badge } from "@/components/ui/badge";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { ImageUpload } from "./ImageUpload";
+import { projectSchema, ProjectFormData } from "@/lib/validations";
+import { X, Plus } from "lucide-react";
+import { getUploadUrl } from "@/lib/api";
 
 interface ProjectFormProps {
-  initialData?: Partial<ProjectFormData & { id: string; imagePath?: string }>
-  onSubmit: (data: FormData) => Promise<void>
-  onCancel?: () => void
+  initialData?: Partial<ProjectFormData & { id: string; imagePath?: string }>;
+  onSubmit: (data: FormData) => Promise<void>;
+  onCancel?: () => void;
 }
 
-export function ProjectForm({ initialData, onSubmit, onCancel }: ProjectFormProps) {
-  const [selectedImage, setSelectedImage] = useState<File | null>(null)
-  const [techInput, setTechInput] = useState('')
-  const [techStack, setTechStack] = useState<string[]>(initialData?.techStack || [])
+export function ProjectForm({
+  initialData,
+  onSubmit,
+  onCancel,
+}: ProjectFormProps) {
+  const [selectedImage, setSelectedImage] = useState<File | null>(null);
+  const [techInput, setTechInput] = useState("");
+  const [techStack, setTechStack] = useState<string[]>(
+    initialData?.techStack || [],
+  );
 
   const form = useForm<ProjectFormData>({
     resolver: zodResolver(projectSchema),
     defaultValues: {
-      title: initialData?.title || '',
-      description: initialData?.description || '',
+      title: initialData?.title || "",
+      description: initialData?.description || "",
       techStack: initialData?.techStack || [],
-      projectLink: initialData?.projectLink || '',
+      projectLink: initialData?.projectLink || "",
       isFeatured: initialData?.isFeatured || false,
       orderIndex: initialData?.orderIndex || 0,
-    }
-  })
+    },
+  });
 
   // Keep RHF value in sync with local state for array field
   useEffect(() => {
-    form.setValue('techStack', techStack, { shouldValidate: true })
-  }, [techStack, form])
+    form.setValue("techStack", techStack, { shouldValidate: true });
+  }, [techStack, form]);
 
   const handleFormSubmit = async (data: ProjectFormData) => {
-    console.log('Form submit triggered with data:', data)
-    console.log('TechStack from state:', techStack)
-
-    const formData = new FormData()
+    const formData = new FormData();
 
     if (initialData?.id) {
-      formData.append('id', initialData.id)
+      formData.append("id", initialData.id);
     }
 
-    formData.append('title', data.title)
-    formData.append('description', data.description)
-    formData.append('techStack', JSON.stringify(data.techStack))
-    formData.append('projectLink', data.projectLink || '')
-    formData.append('isFeatured', data.isFeatured.toString())
-    formData.append('orderIndex', data.orderIndex.toString())
+    formData.append("title", data.title);
+    formData.append("description", data.description);
+    formData.append("techStack", JSON.stringify(data.techStack));
+    formData.append("projectLink", data.projectLink || "");
+    formData.append("isFeatured", data.isFeatured.toString());
+    formData.append("orderIndex", data.orderIndex.toString());
 
     if (selectedImage) {
-      formData.append('image', selectedImage)
+      formData.append("image", selectedImage);
     }
 
-    await onSubmit(formData)
-  }
+    await onSubmit(formData);
+  };
 
   const addTech = () => {
     if (techInput.trim() && !techStack.includes(techInput.trim())) {
-      setTechStack([...techStack, techInput.trim()])
-      setTechInput('')
+      setTechStack([...techStack, techInput.trim()]);
+      setTechInput("");
     }
-  }
+  };
 
   const removeTech = (tech: string) => {
-    setTechStack(techStack.filter(t => t !== tech))
-  }
+    setTechStack(techStack.filter((t) => t !== tech));
+  };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      e.preventDefault()
-      addTech()
+    if (e.key === "Enter") {
+      e.preventDefault();
+      addTech();
     }
-  }
+  };
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-6">
+      <form
+        onSubmit={form.handleSubmit(handleFormSubmit)}
+        className="space-y-6"
+      >
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-6">
             <FormField
@@ -138,7 +151,7 @@ export function ProjectForm({ initialData, onSubmit, onCancel }: ProjectFormProp
             <FormField
               control={form.control}
               name="techStack"
-              render={({ field }) => (
+              render={() => (
                 <FormItem>
                   <FormLabel>Technologies</FormLabel>
                   <div className="space-y-2">
@@ -149,13 +162,22 @@ export function ProjectForm({ initialData, onSubmit, onCancel }: ProjectFormProp
                         onChange={(e) => setTechInput(e.target.value)}
                         onKeyPress={handleKeyPress}
                       />
-                      <Button type="button" onClick={addTech} size="sm" aria-label="Add technology">
+                      <Button
+                        type="button"
+                        onClick={addTech}
+                        size="sm"
+                        aria-label="Add technology"
+                      >
                         <Plus className="h-4 w-4" />
                       </Button>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {techStack.map((tech) => (
-                        <Badge key={tech} variant="secondary" className="flex items-center gap-1">
+                        <Badge
+                          key={tech}
+                          variant="secondary"
+                          className="flex items-center gap-1"
+                        >
                           {tech}
                           <button
                             type="button"
@@ -198,9 +220,10 @@ export function ProjectForm({ initialData, onSubmit, onCancel }: ProjectFormProp
               <FormLabel>Project Image</FormLabel>
               <ImageUpload
                 onImageSelect={setSelectedImage}
-                currentImage={initialData?.imagePath ?
-                  getUploadUrl(initialData.imagePath)
-                  : undefined
+                currentImage={
+                  initialData?.imagePath
+                    ? getUploadUrl(initialData.imagePath)
+                    : undefined
                 }
               />
             </div>
@@ -214,10 +237,10 @@ export function ProjectForm({ initialData, onSubmit, onCancel }: ProjectFormProp
             </Button>
           )}
           <Button type="submit">
-            {initialData?.id ? 'Update Project' : 'Create Project'}
+            {initialData?.id ? "Update Project" : "Create Project"}
           </Button>
         </div>
       </form>
     </Form>
-  )
+  );
 }

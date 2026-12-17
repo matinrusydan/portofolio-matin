@@ -1,4 +1,4 @@
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 import { IntroSection } from "@/components/sections/intro-section";
 import { AboutSection } from "@/components/sections/about-section";
@@ -8,13 +8,17 @@ import { CertificatesSection } from "@/components/sections/certificates-section"
 import { GithubSection } from "@/components/sections/github-section";
 import { ContactSection } from "@/components/sections/contact-section";
 import Footer from "@/components/footer";
-import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import { getSiteSettings, DEFAULT_PROFILE } from "@/lib/site-settings";
+import {
+  fetchGithubContributions,
+  type GithubContributionsData,
+} from "@/lib/github";
 import {
   mergeFeaturedProjects,
   type DisplayProject,
 } from "@/lib/portfolio-catalog";
+import type { Certificate } from "@/types/global";
 
 async function getProjects(): Promise<DisplayProject[]> {
   try {
@@ -23,31 +27,65 @@ async function getProjects(): Promise<DisplayProject[]> {
       take: 3,
       orderBy: { orderIndex: "asc" },
     });
-    return mergeFeaturedProjects(JSON.parse(JSON.stringify(projects)), 3);
+    const normalized: DisplayProject[] = projects.map((project) => ({
+      id: project.id,
+      title: project.title,
+      description: project.description,
+      techStack: project.techStack,
+      imagePath: project.imagePath ?? undefined,
+      projectLink: project.projectLink ?? undefined,
+      isFeatured: project.isFeatured,
+      orderIndex: project.orderIndex,
+    }));
+    return mergeFeaturedProjects(normalized, 3);
   } catch (error) {
-    console.error("❌ Projects fetch error:", error);
+    console.error("Projects fetch error:", error);
     return mergeFeaturedProjects([], 3);
   }
 }
 
-async function getCertificates() {
+async function getCertificates(): Promise<Certificate[]> {
   try {
     const certificates = await prisma.certificate.findMany({
       where: { isFeatured: true },
       orderBy: { orderIndex: "asc" },
     });
-    return JSON.parse(JSON.stringify(certificates));
+    return certificates.map((cert) => ({
+      id: cert.id,
+      title: cert.title,
+      issuer: cert.issuer,
+      imagePath: cert.imagePath ?? undefined,
+      credentialUrl: cert.credentialUrl ?? undefined,
+      issuedAt: cert.issuedAt?.toISOString() ?? undefined,
+      category: cert.category ?? undefined,
+      isFeatured: cert.isFeatured,
+      orderIndex: cert.orderIndex,
+      createdAt: cert.createdAt.toISOString(),
+      updatedAt: cert.updatedAt.toISOString(),
+    }));
   } catch (error) {
-    console.error("❌ Certificates fetch error:", error);
+    console.error("Certificates fetch error:", error);
     return [];
   }
 }
 
+async function getInitialGithubData(): Promise<GithubContributionsData | null> {
+  const username = process.env.GITHUB_USERNAME;
+  if (!username) return null;
+  try {
+    return await fetchGithubContributions(username);
+  } catch (error) {
+    console.error("GitHub contributions fetch error:", error);
+    return null;
+  }
+}
+
 export default async function HomePage() {
-  const [projects, certificates, settings] = await Promise.all([
+  const [projects, certificates, settings, githubData] = await Promise.all([
     getProjects(),
     getCertificates(),
     getSiteSettings(),
+    getInitialGithubData(),
   ]);
 
   return (
@@ -70,15 +108,11 @@ export default async function HomePage() {
         profile={{ ...DEFAULT_PROFILE, name: settings.ownerName }}
       />
       <SkillsSection />
-      <Suspense fallback={<div>Loading projects...</div>}>
-        <ProjectsSection projects={projects.slice(0, 3)} />
-      </Suspense>
+      <ProjectsSection projects={projects.slice(0, 3)} />
       {settings.showCertificatesSection && (
-        <Suspense fallback={<div>Loading certificates...</div>}>
-          <CertificatesSection items={certificates} />
-        </Suspense>
+        <CertificatesSection items={certificates} />
       )}
-      {settings.showGithubSection && <GithubSection />}
+      {settings.showGithubSection && <GithubSection initialData={githubData} />}
       <ContactSection
         enabled={settings.contactFormEnabled}
         contactEmail={settings.contactEmail}

@@ -1,65 +1,72 @@
-'use client'
+"use client";
 
-import * as React from 'react'
-import { useRouter } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
-import { useForm } from 'react-hook-form'
-import { z } from 'zod'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
-import { Button } from '@/components/ui/button'
-import { Loader2, ArrowLeft, Lock, User, Eye, EyeOff, Shield } from 'lucide-react'
-import Link from 'next/link'
+import * as React from "react";
+import { useRouter } from "next/navigation";
+import { motion, AnimatePresence } from "framer-motion";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Loader2, ArrowLeft, Lock, User, Eye, EyeOff } from "lucide-react";
+import Link from "next/link";
 
 const LoginSchema = z.object({
-  username: z.string().min(1, 'Username is required'),
-  password: z.string().min(6, 'Password must be at least 6 characters'),
-})
+  username: z.string().min(1, "Username is required"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+});
 
-type LoginValues = z.infer<typeof LoginSchema>
+type LoginValues = z.infer<typeof LoginSchema>;
 
 export default function AdminLogin() {
-  const [showPassword, setShowPassword] = React.useState(false)
-  const [error, setError] = React.useState('')
-  const [isLoading, setIsLoading] = React.useState(false)
-  const router = useRouter()
+  const [showPassword, setShowPassword] = React.useState(false);
+  const [error, setError] = React.useState("");
+  const [isLoading, setIsLoading] = React.useState(false);
+  const router = useRouter();
 
   const form = useForm<LoginValues>({
     resolver: zodResolver(LoginSchema),
-    defaultValues: { username: '', password: '' },
-    mode: 'onTouched',
-  })
+    defaultValues: { username: "", password: "" },
+    mode: "onTouched",
+  });
 
   async function onSubmit(values: LoginValues) {
-    setIsLoading(true)
-    setError('')
+    setIsLoading(true);
+    setError("");
 
     try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(values),
-      })
+      });
 
       if (response.ok) {
-        router.push('/admin')
+        router.push("/admin");
       } else {
-        let errorMessage = 'Login failed'
+        let errorMessage = "Login failed";
         try {
-          const data = await response.json()
-          errorMessage = data.error || errorMessage
+          const data = await response.json();
+          errorMessage = data.error || errorMessage;
         } catch {
-          errorMessage = `Server error (${response.status})`
+          errorMessage = `Server error (${response.status})`;
         }
-        setError(errorMessage)
+        setError(errorMessage);
       }
-    } catch (err) {
-      setError('An error occurred during login')
+    } catch {
+      setError("An error occurred during login");
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
   }
 
@@ -82,15 +89,16 @@ export default function AdminLogin() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="login-card"
         >
           {/* Header */}
           <div className="flex flex-col items-center gap-3 text-center mb-8">
-
             <div>
               <h1 className="login-title">Admin Panel</h1>
-              <p className="login-description">Enter credentials to manage portfolio settings</p>
+              <p className="login-description">
+                Enter credentials to manage portfolio settings
+              </p>
             </div>
           </div>
 
@@ -135,7 +143,7 @@ export default function AdminLogin() {
                           <Lock className="h-4 w-4" />
                         </span>
                         <Input
-                          type={showPassword ? 'text' : 'password'}
+                          type={showPassword ? "text" : "password"}
                           placeholder="Enter password"
                           className="login-input"
                           disabled={isLoading}
@@ -147,7 +155,11 @@ export default function AdminLogin() {
                           className="login-password-toggle"
                           disabled={isLoading}
                         >
-                          {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                          {showPassword ? (
+                            <EyeOff className="h-4 w-4" />
+                          ) : (
+                            <Eye className="h-4 w-4" />
+                          )}
                         </button>
                       </div>
                     </FormControl>
@@ -161,7 +173,7 @@ export default function AdminLogin() {
                 {error && (
                   <motion.div
                     initial={{ opacity: 0, height: 0, y: -10 }}
-                    animate={{ opacity: 1, height: 'auto', y: 0 }}
+                    animate={{ opacity: 1, height: "auto", y: 0 }}
                     exit={{ opacity: 0, height: 0, y: -10 }}
                     transition={{ duration: 0.2 }}
                     className="overflow-hidden"
@@ -174,14 +186,18 @@ export default function AdminLogin() {
               </AnimatePresence>
 
               {/* Submit Button */}
-              <Button type="submit" className="login-submit-button" disabled={isLoading}>
+              <Button
+                type="submit"
+                className="login-submit-button"
+                disabled={isLoading}
+              >
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     Authenticating...
                   </>
                 ) : (
-                  'Sign In'
+                  "Sign In"
                 )}
               </Button>
             </form>
@@ -189,5 +205,5 @@ export default function AdminLogin() {
         </motion.div>
       </div>
     </div>
-  )
+  );
 }

@@ -1,7 +1,12 @@
 export interface ContributionDay {
   date: string;
   count: number;
-  level: 'NONE' | 'FIRST_QUARTILE' | 'SECOND_QUARTILE' | 'THIRD_QUARTILE' | 'FOURTH_QUARTILE';
+  level:
+    | "NONE"
+    | "FIRST_QUARTILE"
+    | "SECOND_QUARTILE"
+    | "THIRD_QUARTILE"
+    | "FOURTH_QUARTILE";
 }
 
 export interface ContributionWeek {
@@ -20,7 +25,38 @@ export interface GithubContributionsData {
   months: ContributionMonth[];
 }
 
-const GITHUB_GRAPHQL_API = 'https://api.github.com/graphql';
+interface RawContributionDay {
+  date: string;
+  contributionCount: number;
+  contributionLevel: ContributionDay["level"];
+}
+
+interface RawContributionWeek {
+  contributionDays: RawContributionDay[];
+}
+
+interface RawContributionMonth {
+  name: string;
+  year: number;
+  totalWeeks: number;
+}
+
+interface RawGithubGraphQLResponse {
+  errors?: Array<{ message?: string }>;
+  data?: {
+    user?: {
+      contributionsCollection?: {
+        contributionCalendar?: {
+          totalContributions: number;
+          weeks: RawContributionWeek[];
+          months: RawContributionMonth[];
+        };
+      };
+    };
+  };
+}
+
+const GITHUB_GRAPHQL_API = "https://api.github.com/graphql";
 
 const GET_CONTRIBUTIONS_QUERY = `
   query($username: String!) {
@@ -49,19 +85,23 @@ const GET_CONTRIBUTIONS_QUERY = `
   }
 `;
 
-export async function fetchGithubContributions(username: string): Promise<GithubContributionsData> {
+export async function fetchGithubContributions(
+  username: string,
+): Promise<GithubContributionsData> {
   const token = process.env.GITHUB_PAT;
 
   if (!token) {
-    console.warn('⚠️ GITHUB_PAT is not defined. Returning fallback empty contribution data.');
+    console.warn(
+      "⚠️ GITHUB_PAT is not defined. Returning fallback empty contribution data.",
+    );
     return getFallbackData();
   }
 
   try {
     const res = await fetch(GITHUB_GRAPHQL_API, {
-      method: 'POST',
+      method: "POST",
       headers: {
-        'Content-Type': 'application/json',
+        "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify({
@@ -78,28 +118,31 @@ export async function fetchGithubContributions(username: string): Promise<Github
       throw new Error(`GitHub GraphQL API responded with status ${res.status}`);
     }
 
-    const json = await res.json();
+    const json = (await res.json()) as RawGithubGraphQLResponse;
 
     if (json.errors && json.errors.length > 0) {
-      throw new Error(json.errors[0].message || 'GraphQL API error');
+      throw new Error(json.errors[0].message || "GraphQL API error");
     }
 
-    const calendar = json.data?.user?.contributionsCollection?.contributionCalendar;
+    const calendar =
+      json.data?.user?.contributionsCollection?.contributionCalendar;
 
     if (!calendar) {
-      throw new Error('Failed to parse contribution calendar from GitHub response');
+      throw new Error(
+        "Failed to parse contribution calendar from GitHub response",
+      );
     }
 
     // Map GraphQL response to our application model
-    const weeks: ContributionWeek[] = calendar.weeks.map((week: any) => ({
-      contributionDays: week.contributionDays.map((day: any) => ({
+    const weeks: ContributionWeek[] = calendar.weeks.map((week) => ({
+      contributionDays: week.contributionDays.map((day) => ({
         date: day.date,
         count: day.contributionCount,
         level: day.contributionLevel,
       })),
     }));
 
-    const months: ContributionMonth[] = calendar.months.map((month: any) => ({
+    const months: ContributionMonth[] = calendar.months.map((month) => ({
       name: month.name,
       year: month.year,
       totalWeeks: month.totalWeeks,
@@ -111,7 +154,7 @@ export async function fetchGithubContributions(username: string): Promise<Github
       months,
     };
   } catch (error) {
-    console.error('❌ Error fetching GitHub contributions:', error);
+    console.error("❌ Error fetching GitHub contributions:", error);
     return getFallbackData();
   }
 }
@@ -131,9 +174,9 @@ function getFallbackData(): GithubContributionsData {
     const contributionDays: ContributionDay[] = [];
     for (let d = 0; d < 7; d++) {
       contributionDays.push({
-        date: current.toISOString().split('T')[0],
+        date: current.toISOString().split("T")[0],
         count: 0,
-        level: 'NONE',
+        level: "NONE",
       });
       current.setDate(current.getDate() + 1);
     }
@@ -144,18 +187,18 @@ function getFallbackData(): GithubContributionsData {
     totalContributions: 0,
     weeks,
     months: [
-      { name: 'Jan', year: today.getFullYear(), totalWeeks: 4 },
-      { name: 'Feb', year: today.getFullYear(), totalWeeks: 4 },
-      { name: 'Mar', year: today.getFullYear(), totalWeeks: 4 },
-      { name: 'Apr', year: today.getFullYear(), totalWeeks: 4 },
-      { name: 'May', year: today.getFullYear(), totalWeeks: 4 },
-      { name: 'Jun', year: today.getFullYear(), totalWeeks: 4 },
-      { name: 'Jul', year: today.getFullYear(), totalWeeks: 5 },
-      { name: 'Aug', year: today.getFullYear(), totalWeeks: 4 },
-      { name: 'Sep', year: today.getFullYear(), totalWeeks: 4 },
-      { name: 'Oct', year: today.getFullYear(), totalWeeks: 4 },
-      { name: 'Nov', year: today.getFullYear(), totalWeeks: 4 },
-      { name: 'Dec', year: today.getFullYear(), totalWeeks: 5 },
+      { name: "Jan", year: today.getFullYear(), totalWeeks: 4 },
+      { name: "Feb", year: today.getFullYear(), totalWeeks: 4 },
+      { name: "Mar", year: today.getFullYear(), totalWeeks: 4 },
+      { name: "Apr", year: today.getFullYear(), totalWeeks: 4 },
+      { name: "May", year: today.getFullYear(), totalWeeks: 4 },
+      { name: "Jun", year: today.getFullYear(), totalWeeks: 4 },
+      { name: "Jul", year: today.getFullYear(), totalWeeks: 5 },
+      { name: "Aug", year: today.getFullYear(), totalWeeks: 4 },
+      { name: "Sep", year: today.getFullYear(), totalWeeks: 4 },
+      { name: "Oct", year: today.getFullYear(), totalWeeks: 4 },
+      { name: "Nov", year: today.getFullYear(), totalWeeks: 4 },
+      { name: "Dec", year: today.getFullYear(), totalWeeks: 5 },
     ],
   };
 }

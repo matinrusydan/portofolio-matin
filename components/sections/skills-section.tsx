@@ -1,59 +1,71 @@
-"use client"
+"use client";
 
-import React, { useEffect, useRef, useState } from "react"
-import { GoogleGeminiEffect } from "@/components/ui/google-gemini-effect"
+import React, { useEffect, useRef } from "react";
+import {
+  GoogleGeminiEffect,
+  type GoogleGeminiEffectHandle,
+} from "@/components/ui/google-gemini-effect";
 
-export const SkillsSection = () => {
-  const containerRef = useRef<HTMLElement>(null)
-  const [scrollProgress, setScrollProgress] = useState(0)
+export const SkillsSection = (): React.JSX.Element => {
+  const containerRef = useRef<HTMLElement>(null);
+  const effectRef = useRef<GoogleGeminiEffectHandle>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!containerRef.current) return
-      const rect = containerRef.current.getBoundingClientRect()
-      const windowHeight = window.innerHeight
+    const container = containerRef.current;
+    if (!container) return;
 
-      // Total height the sticky element moves through
-      const totalScrollable = rect.height - windowHeight
-      if (totalScrollable <= 0) return
+    let rafId: number | null = null;
+    let isIntersecting = false;
 
-      // Scrolled amount (when container top goes above viewport top)
-      const scrolled = -rect.top
-      const progress = Math.max(0, Math.min(1, scrolled / totalScrollable))
+    const updateProgress = (): void => {
+      rafId = null;
+      const el = containerRef.current;
+      const effect = effectRef.current;
+      if (!el || !effect) return;
 
-      setScrollProgress(progress)
-    }
+      const rect = el.getBoundingClientRect();
+      const totalScrollable = rect.height - window.innerHeight;
+      if (totalScrollable <= 0) {
+        effect.setProgress(1);
+        return;
+      }
 
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    window.addEventListener("resize", handleScroll, { passive: true })
+      const progress = Math.max(0, Math.min(1, -rect.top / totalScrollable));
+      effect.setProgress(progress);
+    };
 
-    // Initial check
-    handleScroll()
+    const scheduleUpdate = (): void => {
+      if (!isIntersecting || rafId !== null) return;
+      rafId = requestAnimationFrame(updateProgress);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isIntersecting = Boolean(entry?.isIntersecting);
+        if (isIntersecting && rafId === null) {
+          rafId = requestAnimationFrame(updateProgress);
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+
+    observer.observe(container);
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+    // Initial sync
+    rafId = requestAnimationFrame(updateProgress);
 
     return () => {
-      window.removeEventListener("scroll", handleScroll)
-      window.removeEventListener("resize", handleScroll)
-    }
-  }, [])
-
-  const transformProgress = (
-    progress: number,
-    input: [number, number],
-    output: [number, number]
-  ) => {
-    const [inMin, inMax] = input;
-    const [outMin, outMax] = output;
-    if (progress <= inMin) return outMin;
-    if (progress >= inMax) return outMax;
-    const ratio = (progress - inMin) / (inMax - inMin);
-    return outMin + ratio * (outMax - outMin);
-  };
-
-  const pathLengthFirst = transformProgress(scrollProgress, [0, 0.95], [0.2, 1.0])
-  const pathLengthSecond = transformProgress(scrollProgress, [0, 0.95], [0.15, 1.0])
-  const pathLengthThird = transformProgress(scrollProgress, [0, 0.95], [0.1, 1.0])
-  const pathLengthFourth = transformProgress(scrollProgress, [0, 0.95], [0.05, 1.0])
-  const pathLengthFifth = transformProgress(scrollProgress, [0, 0.95], [0, 1.0])
+      observer.disconnect();
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+      }
+    };
+  }, []);
 
   return (
     <section
@@ -63,19 +75,13 @@ export const SkillsSection = () => {
     >
       <div className="portfolio-container h-full relative">
         <GoogleGeminiEffect
+          ref={effectRef}
           title="My Tech Stack & Skills"
           description="A visual representation of the core technologies and modern developer tools that form the foundation of my engineering toolkit."
-          pathLengths={[
-            pathLengthFirst,
-            pathLengthSecond,
-            pathLengthThird,
-            pathLengthFourth,
-            pathLengthFifth,
-          ]}
         />
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default SkillsSection
+export default SkillsSection;

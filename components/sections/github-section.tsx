@@ -3,100 +3,103 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-  TooltipProvider,
-} from "@/components/ui/tooltip";
+import type { ContributionDay, GithubContributionsData } from "@/lib/github";
 
-interface ContributionDay {
-  date: string;
-  count: number;
-  level:
-    | "NONE"
-    | "FIRST_QUARTILE"
-    | "SECOND_QUARTILE"
-    | "THIRD_QUARTILE"
-    | "FOURTH_QUARTILE";
+interface GithubSectionProps {
+  initialData?: GithubContributionsData | null;
 }
 
-interface ContributionWeek {
-  contributionDays: ContributionDay[];
+interface HoveredTooltipState {
+  text: string;
+  x: number;
+  y: number;
 }
 
-interface ContributionMonth {
-  name: string;
-  year: number;
-  totalWeeks: number;
+function getColorClass(level: ContributionDay["level"]): string {
+  switch (level) {
+    case "NONE":
+      return "bg-white/5 border border-white/5 hover:bg-white/10";
+    case "FIRST_QUARTILE":
+      return "bg-cyan-500/25 border border-cyan-500/10 shadow-[0_0_6px_rgba(6,182,212,0.15)] hover:bg-cyan-500/40";
+    case "SECOND_QUARTILE":
+      return "bg-fuchsia-500/45 border border-fuchsia-500/10 shadow-[0_0_8px_rgba(217,70,239,0.25)] hover:bg-fuchsia-500/60";
+    case "THIRD_QUARTILE":
+      return "bg-rose-500/70 border border-rose-500/10 shadow-[0_0_10px_rgba(244,63,94,0.4)] hover:bg-rose-500/90";
+    case "FOURTH_QUARTILE":
+      return "bg-white border border-white shadow-[0_0_12px_rgba(255,255,255,0.75)] hover:scale-110";
+    default:
+      return "bg-white/5 border border-white/5";
+  }
 }
 
-interface GithubContributionsResponse {
-  totalContributions: number;
-  weeks: ContributionWeek[];
-  months: ContributionMonth[];
+function formatDate(dateString: string): string {
+  const date = new Date(dateString);
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
 }
 
-export function GithubSection() {
-  const [data, setData] = React.useState<GithubContributionsResponse | null>(
+export function GithubSection({
+  initialData = null,
+}: GithubSectionProps): React.JSX.Element {
+  const [data, setData] = React.useState<GithubContributionsData | null>(
+    initialData,
+  );
+  const [loading, setLoading] = React.useState(!initialData);
+  const [hovered, setHovered] = React.useState<HoveredTooltipState | null>(
     null,
   );
-  const [loading, setLoading] = React.useState(true);
-  const [mounted, setMounted] = React.useState(false);
+  const cardRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
-    setMounted(true);
-    async function loadContributions() {
+    if (initialData) return;
+
+    let cancelled = false;
+    async function loadContributions(): Promise<void> {
       try {
         const res = await fetch("/api/github-contributions");
         if (!res.ok) throw new Error("Failed to fetch");
-        const json = await res.json();
-        setData(json);
+        const json = (await res.json()) as GithubContributionsData;
+        if (!cancelled) setData(json);
       } catch (err) {
         console.error("Error fetching github contributions:", err);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
-    loadContributions();
+    void loadContributions();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialData]);
+
+  const handleCellEnter = React.useCallback(
+    (
+      event:
+        | React.MouseEvent<HTMLButtonElement>
+        | React.FocusEvent<HTMLButtonElement>,
+      day: ContributionDay,
+    ): void => {
+      const cardEl = cardRef.current;
+      if (!cardEl) return;
+      const cellRect = event.currentTarget.getBoundingClientRect();
+      const cardRect = cardEl.getBoundingClientRect();
+      const countText = day.count === 0 ? "No" : `${day.count}`;
+      setHovered({
+        text: `${countText} contributions on ${formatDate(day.date)}`,
+        x: cellRect.left - cardRect.left + cellRect.width / 2,
+        y: cellRect.top - cardRect.top,
+      });
+    },
+    [],
+  );
+
+  const handleCellLeave = React.useCallback((): void => {
+    setHovered(null);
   }, []);
-
-  const getColorClass = (level: string) => {
-    switch (level) {
-      case "NONE":
-        return "bg-white/5 border border-white/5 hover:bg-white/10";
-      case "FIRST_QUARTILE":
-        return "bg-cyan-500/25 border border-cyan-500/10 shadow-[0_0_6px_rgba(6,182,212,0.15)] hover:bg-cyan-500/40";
-      case "SECOND_QUARTILE":
-        return "bg-fuchsia-500/45 border border-fuchsia-500/10 shadow-[0_0_8px_rgba(217,70,239,0.25)] hover:bg-fuchsia-500/60";
-      case "THIRD_QUARTILE":
-        return "bg-rose-500/70 border border-rose-500/10 shadow-[0_0_10px_rgba(244,63,94,0.4)] hover:bg-rose-500/90";
-      case "FOURTH_QUARTILE":
-        return "bg-white border border-white shadow-[0_0_12px_rgba(255,255,255,0.75)] hover:scale-110";
-      default:
-        return "bg-white/5 border border-white/5";
-    }
-  };
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    });
-  };
-
-  if (!mounted) {
-    return (
-      <section
-        id="github"
-        className="portfolio-section relative w-full bg-background text-foreground border-t border-primary/10"
-      >
-        <div className="portfolio-container h-[300px]"></div>
-      </section>
-    );
-  }
 
   return (
     <section
@@ -147,88 +150,87 @@ export function GithubSection() {
             transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true }}
           >
-            <div className="rounded-xl border border-primary/10 bg-background/50 p-6 backdrop-blur-sm shadow-md">
-              <TooltipProvider>
-                <div className="flex flex-col gap-2 w-full overflow-x-auto scrollbar-thin pb-4">
-                  {/* Month Labels */}
-                  <div className="flex text-[10px] text-muted-foreground font-semibold h-4 pl-[34px] min-w-[700px]">
-                    {loading ? (
-                      <div className="w-full h-full bg-white/5 rounded animate-pulse" />
-                    ) : (
-                      data?.months.map((month, index) => (
-                        <div
-                          key={index}
-                          style={{ width: `${month.totalWeeks * 13}px` }}
-                          className="flex-shrink-0 text-left"
-                        >
-                          {month.name}
-                        </div>
-                      ))
-                    )}
+            <div
+              ref={cardRef}
+              onMouseLeave={handleCellLeave}
+              className="relative rounded-xl border border-primary/10 bg-background/50 p-6 backdrop-blur-sm shadow-md"
+            >
+              {/* Single shared floating tooltip instead of 371 Radix Tooltip instances */}
+              {hovered && (
+                <div
+                  role="tooltip"
+                  className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-full whitespace-nowrap rounded-md border border-primary/20 bg-card px-2.5 py-1.5 font-manrope text-xs font-semibold text-white shadow-lg"
+                  style={{ left: hovered.x, top: hovered.y - 8 }}
+                >
+                  {hovered.text}
+                </div>
+              )}
+
+              <div className="flex flex-col gap-2 w-full overflow-x-auto scrollbar-thin pb-4">
+                {/* Month Labels */}
+                <div className="flex text-[10px] text-muted-foreground font-semibold h-4 pl-[34px] min-w-[700px]">
+                  {loading ? (
+                    <div className="w-full h-full bg-white/5 rounded animate-pulse" />
+                  ) : (
+                    data?.months.map((month, index) => (
+                      <div
+                        key={`${month.name}-${month.year}-${index}`}
+                        style={{ width: `${month.totalWeeks * 13}px` }}
+                        className="flex-shrink-0 text-left"
+                      >
+                        {month.name}
+                      </div>
+                    ))
+                  )}
+                </div>
+
+                {/* Grid Container (Weekday labels + Calendar columns) */}
+                <div className="flex gap-2 min-w-[700px]">
+                  {/* Weekday labels */}
+                  <div className="flex flex-col justify-between text-[10px] text-muted-foreground font-medium pr-1 h-[88px] pt-[2px] w-[26px] text-right flex-shrink-0 select-none">
+                    <span className="h-[10px] leading-none"></span>
+                    <span className="h-[10px] leading-none">Mon</span>
+                    <span className="h-[10px] leading-none"></span>
+                    <span className="h-[10px] leading-none">Wed</span>
+                    <span className="h-[10px] leading-none"></span>
+                    <span className="h-[10px] leading-none">Fri</span>
+                    <span className="h-[10px] leading-none"></span>
                   </div>
 
-                  {/* Grid Container (Weekday labels + Calendar columns) */}
-                  <div className="flex gap-2 min-w-[700px]">
-                    {/* Weekday labels */}
-                    <div className="flex flex-col justify-between text-[10px] text-muted-foreground font-medium pr-1 h-[88px] pt-[2px] w-[26px] text-right flex-shrink-0 select-none">
-                      <span className="h-[10px] leading-none"></span>
-                      <span className="h-[10px] leading-none">Mon</span>
-                      <span className="h-[10px] leading-none"></span>
-                      <span className="h-[10px] leading-none">Wed</span>
-                      <span className="h-[10px] leading-none"></span>
-                      <span className="h-[10px] leading-none">Fri</span>
-                      <span className="h-[10px] leading-none"></span>
-                    </div>
-
-                    {/* Heatmap Columns */}
-                    <div className="flex gap-[3px]">
-                      {loading
-                        ? Array.from({ length: 53 }).map((_, wIndex) => (
-                            <div
-                              key={wIndex}
-                              className="flex flex-col gap-[3px]"
-                            >
-                              {Array.from({ length: 7 }).map((_, dIndex) => (
-                                <div
-                                  key={dIndex}
-                                  className="w-[10px] h-[10px] rounded-[2px] bg-white/5 animate-pulse"
-                                />
-                              ))}
-                            </div>
-                          ))
-                        : data?.weeks.map((week, wIndex) => (
-                            <div
-                              key={wIndex}
-                              className="flex flex-col gap-[3px]"
-                            >
-                              {week.contributionDays.map((day, dIndex) => (
-                                <Tooltip key={dIndex}>
-                                  <TooltipTrigger asChild>
-                                    <div
-                                      className={cn(
-                                        "w-[10px] h-[10px] rounded-[2px] transition-all duration-200 cursor-pointer select-none",
-                                        getColorClass(day.level),
-                                      )}
-                                    />
-                                  </TooltipTrigger>
-                                  <TooltipContent
-                                    side="top"
-                                    align="center"
-                                    className="bg-card border border-primary/20 text-white font-manrope font-semibold text-xs"
-                                  >
-                                    <span>
-                                      {day.count === 0 ? "No" : day.count}{" "}
-                                      contributions on {formatDate(day.date)}
-                                    </span>
-                                  </TooltipContent>
-                                </Tooltip>
-                              ))}
-                            </div>
-                          ))}
-                    </div>
+                  {/* Heatmap Columns */}
+                  <div className="flex gap-[3px]">
+                    {loading
+                      ? Array.from({ length: 53 }).map((_, wIndex) => (
+                          <div key={wIndex} className="flex flex-col gap-[3px]">
+                            {Array.from({ length: 7 }).map((_, dIndex) => (
+                              <div
+                                key={dIndex}
+                                className="w-[10px] h-[10px] rounded-[2px] bg-white/5 animate-pulse"
+                              />
+                            ))}
+                          </div>
+                        ))
+                      : data?.weeks.map((week, wIndex) => (
+                          <div key={wIndex} className="flex flex-col gap-[3px]">
+                            {week.contributionDays.map((day) => (
+                              <button
+                                key={day.date}
+                                type="button"
+                                aria-label={`${day.count === 0 ? "No" : day.count} contributions on ${day.date}`}
+                                onMouseEnter={(e) => handleCellEnter(e, day)}
+                                onFocus={(e) => handleCellEnter(e, day)}
+                                onBlur={handleCellLeave}
+                                className={cn(
+                                  "w-[10px] h-[10px] rounded-[2px] p-0 transition-transform duration-150 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary",
+                                  getColorClass(day.level),
+                                )}
+                              />
+                            ))}
+                          </div>
+                        ))}
                   </div>
                 </div>
-              </TooltipProvider>
+              </div>
 
               {/* Heatmap Legend */}
               <div className="flex items-center justify-between mt-4 text-[10px] text-muted-foreground font-medium pt-2 border-t border-primary/5">

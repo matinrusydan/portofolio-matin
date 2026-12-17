@@ -17,7 +17,7 @@ export const LampContainer = ({
       viewport={{ once: false, amount: 0.2 }}
       className={cn(
         "relative flex flex-col items-center justify-center overflow-x-clip overflow-y-visible w-full rounded-md z-0 min-h-[50vh] md:min-h-[85vh] md:pt-36",
-        className
+        className,
       )}
     >
       <div className="relative flex w-full scale-y-125 items-center justify-center isolate z-0 h-[250px] md:flex-1">

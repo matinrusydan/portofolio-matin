@@ -29,14 +29,15 @@ ADMIN_PASSWORD=your_strong_password
 ### 1. Environment-Based Access Control
 
 The middleware checks `process.env.NODE_ENV`:
+
 - **Development**: Allows access to `/admin` routes
 - **Production**: Redirects `/admin` requests to `/`
 
 ```typescript
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname.startsWith('/admin') && process.env.NODE_ENV !== 'development') {
-    return NextResponse.redirect(new URL('/', request.url));
+  if (pathname.startsWith("/admin") && process.env.NODE_ENV !== "development") {
+    return NextResponse.redirect(new URL("/", request.url));
   }
   return NextResponse.next();
 }
@@ -59,12 +60,14 @@ export function middleware(request: NextRequest) {
 ## Security Considerations
 
 ### Strengths
+
 - Environment-based restriction prevents production access
 - Server-side session validation
 - httpOnly cookies prevent XSS access
 - Secure flag in production
 
 ### Limitations
+
 - Simple credential storage (environment variables)
 - No password hashing (acceptable for development-only access)
 - Basic session token generation
@@ -72,6 +75,7 @@ export function middleware(request: NextRequest) {
 ## Testing
 
 ### Local Development
+
 1. Start dev server: `npm run dev`
 2. Access `http://localhost:3000/admin/login`
 3. Login with credentials from `.env`
@@ -79,6 +83,7 @@ export function middleware(request: NextRequest) {
 5. Test logout functionality
 
 ### Production Simulation
+
 1. Set `NODE_ENV=production`
 2. Access `/admin` → Should redirect to `/`
 3. Access `/admin/login` → Should still be accessible (for UI consistency)
@@ -86,6 +91,7 @@ export function middleware(request: NextRequest) {
 ## Deployment Checklist
 
 ### Vercel Configuration
+
 1. Set environment variables in Vercel dashboard:
    - `ADMIN_USERNAME`
    - `ADMIN_PASSWORD`
@@ -100,6 +106,7 @@ export function middleware(request: NextRequest) {
    - Public routes remain accessible
 
 ### Environment Variables
+
 ```bash
 # Required for admin auth
 ADMIN_USERNAME=your_username

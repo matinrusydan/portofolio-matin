@@ -1,20 +1,35 @@
-.text-type {
-  display: inline-flex; /* Menggunakan flex agar cursor sejajar */
-  align-items: center; /* Menjaga vertikal alignment */
-  white-space: pre-wrap;
-  min-height: 1.2em; /* Mencegah layout shift saat teks kosong */
+@keyframes text-type-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
 }
 
-.text-type__content {
-  /* Konten teks akan di-render di sini */
+.text-type {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre-wrap;
+  min-height: 1.2em;
 }
 
 .text-type__cursor {
-  margin-left: 0.1em; /* Jarak cursor dari teks */
+  margin-left: 0.1em;
   display: inline-block;
   opacity: 1;
+  animation: text-type-blink var(--cursor-blink-duration, 1s) ease-in-out
+    infinite;
 }
 
 .text-type__cursor--hidden {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-type__cursor {
+    animation: none;
+  }
 }

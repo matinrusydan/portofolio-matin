@@ -1,16 +1,16 @@
-"use client"
+"use client";
 
-import { LampContainer } from "@/components/ui/lamp"
-import { Hero } from "@/components/hero"
+import { LampContainer } from "@/components/ui/lamp";
+import { Hero } from "@/components/hero";
 
 type IntroSectionProps = {
-  ownerName?: string
-  headlineLine1?: string
-  headlineLine2?: string
-  description?: string
-  contactEnabled?: boolean
-  resumeAvailable?: boolean
-}
+  ownerName?: string;
+  headlineLine1?: string;
+  headlineLine2?: string;
+  description?: string;
+  contactEnabled?: boolean;
+  resumeAvailable?: boolean;
+};
 
 export function IntroSection({
   ownerName,
@@ -21,17 +21,20 @@ export function IntroSection({
   resumeAvailable,
 }: IntroSectionProps) {
   return (
-    <section id="intro" className="hero-section relative w-full max-w-full overflow-x-clip overflow-y-visible z-[2]">
+    <section
+      id="intro"
+      className="hero-section relative w-full max-w-full overflow-x-clip overflow-y-visible z-[2]"
+    >
       <LampContainer>
-          <Hero
-            ownerName={ownerName}
-            headlineLine1={headlineLine1}
-            headlineLine2={headlineLine2}
-            description={description}
-            contactEnabled={contactEnabled}
-            resumeAvailable={resumeAvailable}
-          />
+        <Hero
+          ownerName={ownerName}
+          headlineLine1={headlineLine1}
+          headlineLine2={headlineLine2}
+          description={description}
+          contactEnabled={contactEnabled}
+          resumeAvailable={resumeAvailable}
+        />
       </LampContainer>
     </section>
-  )
+  );
 }

@@ -1,22 +1,46 @@
-"use client"
-/* eslint-disable @next/next/no-img-element */
-import * as React from "react"
-import { motion } from "framer-motion"
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
-import type { Certificate } from "@/types/global"
+"use client";
+
+import * as React from "react";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type { Certificate } from "@/types/global";
 
 type CertificatesShowcaseProps = {
-  items: Certificate[]
-  className?: string
-  BackgroundComponent?: React.ComponentType // Optional: ParticlesBackground in Dialog
-}
+  items: Certificate[];
+  className?: string;
+  BackgroundComponent?: React.ComponentType; // Optional: ParticlesBackground in Dialog
+};
 
-export function CertificatesShowcase({ items, className, BackgroundComponent }: CertificatesShowcaseProps) {
+export function CertificatesShowcase({
+  items,
+  className,
+  BackgroundComponent,
+}: CertificatesShowcaseProps) {
   return (
-    <section id="certificates" className={cn("portfolio-section relative w-full max-w-full overflow-hidden", "bg-background text-foreground", className)}>
+    <section
+      id="certificates"
+      className={cn(
+        "portfolio-section relative w-full max-w-full overflow-hidden",
+        "bg-background text-foreground",
+        className,
+      )}
+    >
       <div className="portfolio-container">
         <div className="flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-16">
           {/* Kolom Teks */}
@@ -31,7 +55,8 @@ export function CertificatesShowcase({ items, className, BackgroundComponent }: 
               Certificates
             </h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">
-              Proof of learning and continuous growth through recognized certifications and achievements.
+              Proof of learning and continuous growth through recognized
+              certifications and achievements.
             </p>
           </motion.div>
 
@@ -52,7 +77,10 @@ export function CertificatesShowcase({ items, className, BackgroundComponent }: 
             >
               <CarouselContent className="-ml-2 md:-ml-4">
                 {items.map((cert, index) => (
-                  <CarouselItem key={cert.id} className="basis-[85%] pl-2 md:basis-1/2 md:pl-4 lg:basis-1/3">
+                  <CarouselItem
+                    key={cert.id}
+                    className="basis-[85%] pl-2 md:basis-1/2 md:pl-4 lg:basis-1/3"
+                  >
                     <motion.div
                       initial={{ opacity: 0, y: 30 }}
                       whileInView={{ opacity: 1, y: 0 }}
@@ -62,7 +90,10 @@ export function CertificatesShowcase({ items, className, BackgroundComponent }: 
                       className="h-full"
                     >
                       <TiltCard>
-                        <CardDialog cert={cert} BackgroundComponent={BackgroundComponent} />
+                        <CardDialog
+                          cert={cert}
+                          BackgroundComponent={BackgroundComponent}
+                        />
                       </TiltCard>
                     </motion.div>
                   </CarouselItem>
@@ -76,15 +107,15 @@ export function CertificatesShowcase({ items, className, BackgroundComponent }: 
         </div>
       </div>
     </section>
-  )
+  );
 }
 
 function CardDialog({
   cert,
   BackgroundComponent,
 }: {
-  cert: Certificate
-  BackgroundComponent?: React.ComponentType
+  cert: Certificate;
+  BackgroundComponent?: React.ComponentType;
 }) {
   return (
     <Dialog>
@@ -96,8 +127,14 @@ function CardDialog({
           )}
           aria-label={`Open certificate ${cert.title}`}
         >
-          <div className="aspect-[4/3] w-full overflow-hidden">
-            <img src={cert.imagePath || cert.image || "/placeholder.svg"} alt={cert.title} className="h-full w-full object-cover" />
+          <div className="relative aspect-[4/3] w-full overflow-hidden">
+            <Image
+              src={cert.imagePath || cert.image || "/placeholder.svg"}
+              alt={cert.title}
+              fill
+              sizes="(max-width: 768px) 85vw, (max-width: 1024px) 50vw, 33vw"
+              className="object-cover"
+            />
           </div>
           <div className="flex items-center justify-between p-3 text-left">
             <div>
@@ -122,15 +159,22 @@ function CardDialog({
           <div className="pointer-events-none absolute inset-0 -z-10 opacity-30">
             {BackgroundComponent ? <BackgroundComponent /> : null}
           </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={cert.imagePath || cert.image || "/placeholder.svg"}
             alt={cert.title}
+            loading="lazy"
+            decoding="async"
             className="h-auto w-full rounded-md border border-border"
           />
           {cert.credentialUrl || cert.url ? (
             <div className="mt-4">
               <Button asChild>
-                <a href={cert.credentialUrl || cert.url} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={cert.credentialUrl || cert.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Verify
                 </a>
               </Button>
@@ -139,33 +183,42 @@ function CardDialog({
         </div>
       </DialogContent>
     </Dialog>
-  )
+  );
 }
 
 function TiltCard({ children }: { children: React.ReactNode }) {
-  const ref = React.useRef<HTMLDivElement | null>(null)
+  const ref = React.useRef<HTMLDivElement | null>(null);
 
   React.useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    function onMove(e: MouseEvent) {
-      const r = el!.getBoundingClientRect()
-      const px = (e.clientX - r.left) / r.width
-      const py = (e.clientY - r.top) / r.height
-      const rx = (py - 0.5) * -12
-      const ry = (px - 0.5) * 12
-      el!.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`
+    const el = ref.current;
+    if (!el) return;
+    let rect: DOMRect | null = null;
+
+    function onEnter(): void {
+      rect = el!.getBoundingClientRect();
     }
-    function onLeave() {
-      el!.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)"
+    function onMove(e: MouseEvent): void {
+      const r = rect ?? el!.getBoundingClientRect();
+      rect = r;
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rx = (py - 0.5) * -12;
+      const ry = (px - 0.5) * 12;
+      el!.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`;
     }
-    el.addEventListener("mousemove", onMove)
-    el.addEventListener("mouseleave", onLeave)
+    function onLeave(): void {
+      rect = null;
+      el!.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
+    }
+    el.addEventListener("mouseenter", onEnter);
+    el.addEventListener("mousemove", onMove);
+    el.addEventListener("mouseleave", onLeave);
     return () => {
-      el.removeEventListener("mousemove", onMove)
-      el.removeEventListener("mouseleave", onLeave)
-    }
-  }, [])
+      el.removeEventListener("mouseenter", onEnter);
+      el.removeEventListener("mousemove", onMove);
+      el.removeEventListener("mouseleave", onLeave);
+    };
+  }, []);
 
   return (
     <div
@@ -175,7 +228,7 @@ function TiltCard({ children }: { children: React.ReactNode }) {
     >
       {children}
     </div>
-  )
+  );
 }
 
 export const CertificatesSection = CertificatesShowcase;

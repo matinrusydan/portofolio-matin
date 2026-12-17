@@ -1,81 +1,56 @@
-'use client'
+"use client";
 
-import { useState, useEffect } from 'react'
-import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
-import { Button } from '@/components/ui/button'
-import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import type React from "react";
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import {
-  LayoutDashboard,
-  FolderOpen,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
   Award,
+  FolderOpen,
+  LayoutDashboard,
+  LogOut,
   Mail,
   Menu,
-  LogOut,
-  Settings
-} from 'lucide-react'
+  Settings,
+} from "lucide-react";
 
 const navigation = [
-  { name: 'Dashboard', href: '/admin', icon: LayoutDashboard },
-  { name: 'Projects', href: '/admin/projects', icon: FolderOpen },
-  { name: 'Certificates', href: '/admin/certificates', icon: Award },
-  { name: 'Messages', href: '/admin/messages', icon: Mail },
-  { name: 'Settings', href: '/admin/settings', icon: Settings },
-]
+  { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
+  { name: "Projects", href: "/admin/projects", icon: FolderOpen },
+  { name: "Certificates", href: "/admin/certificates", icon: Award },
+  { name: "Messages", href: "/admin/messages", icon: Mail },
+  { name: "Settings", href: "/admin/settings", icon: Settings },
+];
 
-export function AdminLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname()
-  const router = useRouter()
-  const [sidebarOpen, setSidebarOpen] = useState(false)
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
+export function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}): React.JSX.Element {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  useEffect(() => {
-    // Check authentication status
-    const checkAuth = async () => {
-      try {
-        const response = await fetch('/api/auth/check', { method: 'GET' })
-        if (response.ok) {
-          setIsAuthenticated(true)
-        } else {
-          // Only redirect if not already on login page
-          if (pathname !== '/admin/login') {
-            router.push('/admin/login')
-          }
-        }
-      } catch (error) {
-        console.error('Auth check failed:', error)
-        if (pathname !== '/admin/login') {
-          router.push('/admin/login')
-        }
-      } finally {
-        setIsLoading(false)
-      }
-    }
-
-    checkAuth()
-  }, [pathname, router])
-
-  const handleLogout = async () => {
+  const handleLogout = async (): Promise<void> => {
     try {
-      await fetch('/api/auth/logout', { method: 'POST' })
-      setIsAuthenticated(false)
-      router.push('/admin/login')
+      await fetch("/api/auth/logout", { method: "POST" });
+      router.push("/admin/login");
+      router.refresh();
     } catch (error) {
-      console.error('Logout failed:', error)
+      console.error("Logout failed:", error);
     }
-  }
+  };
 
-  if (pathname === '/admin/login') {
-    return <>{children}</>
-  }
-
-  if (isLoading) {
-    return <div className="min-h-screen flex items-center justify-center">Loading...</div>
-  }
-
-  if (!isAuthenticated && pathname !== '/admin/login') {
-    return null // Prevent flash of content
+  if (pathname === "/admin/login") {
+    return <>{children}</>;
   }
 
   return (
@@ -84,7 +59,12 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
       <div className="md:hidden fixed top-0 left-0 right-0 h-16 bg-card border-b border-border flex items-center px-4 z-40">
         <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon" className="text-foreground mr-3">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-foreground mr-3"
+              aria-label="Toggle admin navigation"
+            >
               <Menu className="h-6 w-6" />
             </Button>
           </SheetTrigger>
@@ -92,10 +72,16 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             <SheetHeader className="sr-only">
               <SheetTitle>Navigation Menu</SheetTitle>
             </SheetHeader>
-            <AdminSidebar pathname={pathname} onNavigate={() => setSidebarOpen(false)} onLogout={handleLogout} />
+            <AdminSidebar
+              pathname={pathname}
+              onNavigate={() => setSidebarOpen(false)}
+              onLogout={handleLogout}
+            />
           </SheetContent>
         </Sheet>
-        <span className="font-bold text-lg text-foreground">Portfolio Admin</span>
+        <span className="font-bold text-lg text-foreground">
+          Portfolio Admin
+        </span>
       </div>
 
       {/* Desktop sidebar */}
@@ -105,19 +91,21 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
 
       {/* Main content */}
       <div className="md:pl-64 pt-16 md:pt-0">
-        <main className="p-6">
-          {children}
-        </main>
+        <main className="p-6">{children}</main>
       </div>
     </div>
-  )
+  );
 }
 
-function AdminSidebar({ pathname, onNavigate, onLogout }: {
-  pathname: string
-  onNavigate?: () => void
-  onLogout?: () => void
-}) {
+function AdminSidebar({
+  pathname,
+  onNavigate,
+  onLogout,
+}: {
+  pathname: string;
+  onNavigate?: () => void;
+  onLogout?: () => void;
+}): React.JSX.Element {
   return (
     <div className="flex flex-col h-full bg-card border-r">
       <div className="p-6">
@@ -125,7 +113,7 @@ function AdminSidebar({ pathname, onNavigate, onLogout }: {
       </div>
       <nav className="flex-1 px-4 space-y-2">
         {navigation.map((item) => {
-          const isActive = pathname === item.href
+          const isActive = pathname === item.href;
           return (
             <Link
               key={item.name}
@@ -133,14 +121,14 @@ function AdminSidebar({ pathname, onNavigate, onLogout }: {
               onClick={onNavigate}
               className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                 isActive
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
               }`}
             >
               <item.icon className="mr-3 h-5 w-5" />
               {item.name}
             </Link>
-          )
+          );
         })}
       </nav>
       <div className="p-4 border-t">
@@ -154,5 +142,5 @@ function AdminSidebar({ pathname, onNavigate, onLogout }: {
         </Button>
       </div>
     </div>
-  )
+  );
 }

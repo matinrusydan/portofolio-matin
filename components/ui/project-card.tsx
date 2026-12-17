@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "./badge";
 import {
@@ -37,14 +38,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       ? link
       : undefined;
 
+  const normalizedImage = image
+    ? image.startsWith("http") ||
+      image.startsWith("/") ||
+      image.startsWith("data:")
+      ? image
+      : `/${image}`
+    : undefined;
+
   return (
     <div className="bg-background/95 backdrop-blur-md text-foreground rounded-xl shadow-lg p-6 flex flex-col gap-4 border border-primary/10 hover:border-primary/30 hover:shadow-primary/20 transition-all duration-500 h-full">
-      {image && (
-        <div className="w-full h-36 rounded-lg overflow-hidden bg-gradient-to-br from-muted to-muted/50">
-          <img
-            src={image}
+      {normalizedImage && (
+        <div className="relative w-full h-36 rounded-lg overflow-hidden bg-gradient-to-br from-muted to-muted/50">
+          <Image
+            src={normalizedImage}
             alt={title}
-            className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
+            className="object-cover object-top hover:scale-105 transition-transform duration-300"
           />
         </div>
       )}
