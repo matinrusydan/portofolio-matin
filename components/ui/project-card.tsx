@@ -47,7 +47,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
     : undefined;
 
   return (
-    <div className="bg-background/95 backdrop-blur-md text-foreground rounded-xl shadow-lg p-6 flex flex-col gap-4 border border-primary/10 hover:border-primary/30 hover:shadow-primary/20 transition-all duration-500 h-full">
+    <div className="bg-background text-foreground rounded-xl shadow-lg p-6 flex flex-col gap-4 border border-primary/10 hover:border-primary/30 hover:shadow-primary/20 transition-[border-color,box-shadow] duration-300 h-full">
       {normalizedImage && (
         <div className="relative w-full h-36 rounded-lg overflow-hidden bg-gradient-to-br from-muted to-muted/50">
           <Image
@@ -74,7 +74,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
         <div className="flex flex-wrap gap-1.5 mb-4">
           {tech.slice(0, 6).map((techItem, index) => (
             <Badge
-              key={index}
+              key={`${techItem}-${index}`}
               variant="secondary"
               className="text-xs bg-primary/10 text-primary border border-primary/20 hover:bg-primary/20 transition-colors"
             >
