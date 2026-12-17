@@ -18,6 +18,8 @@ export interface PortfolioCaseStudy {
   liveDemoEnvKey: string;
   liveDemoUrl: string | null;
   productionUrl?: string;
+  matchUrls?: string[];
+  preferDemoOnly?: boolean;
   matchAliases: string[];
   isFeatured: boolean;
   orderIndex: number;
@@ -59,6 +61,14 @@ function cleanEnvUrl(value: string | undefined): string | null {
   }
 }
 
+function resolveDemoUrl(
+  value: string | undefined,
+  fallbackUrl: string,
+): string | null {
+  if (value === undefined) return fallbackUrl;
+  return cleanEnvUrl(value);
+}
+
 function normalizeText(value: string): string {
   return value
     .toLowerCase()
@@ -90,6 +100,14 @@ function findMatchingStudy(
       normalizedLink &&
       study.productionUrl &&
       normalizedLink === study.productionUrl.toLowerCase().replace(/\/$/, "")
+    ) {
+      return true;
+    }
+    if (
+      normalizedLink &&
+      study.matchUrls?.some(
+        (url) => normalizedLink === url.toLowerCase().replace(/\/$/, ""),
+      )
     ) {
       return true;
     }
@@ -129,8 +147,12 @@ export function getPortfolioCaseStudies(): PortfolioCaseStudy[] {
       imagePath: "/demos/tien-salon-demo.png",
       githubUrl: "https://github.com/matinrusydan/tien-salon-demo",
       liveDemoEnvKey: "NEXT_PUBLIC_DEMO_TIEN_SALON_URL",
-      liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_TIEN_SALON_URL),
-      productionUrl: "https://tiensalon.my.id",
+      liveDemoUrl: resolveDemoUrl(
+        process.env.NEXT_PUBLIC_DEMO_TIEN_SALON_URL,
+        "https://tien-salon-demo.vercel.app",
+      ),
+      matchUrls: ["https://tiensalon.my.id"],
+      preferDemoOnly: true,
       matchAliases: ["tien salon", "tien-salon", "rag-salon", "multimodal-rag"],
       isFeatured: true,
       orderIndex: 1,
@@ -732,7 +754,9 @@ export function mergeProjectsWithCatalog(
         ? match.imagePath
         : project.imagePath,
       demoUrl: project.demoUrl ?? match.liveDemoUrl ?? undefined,
-      projectLink: project.projectLink || match.productionUrl || undefined,
+      projectLink: match.preferDemoOnly
+        ? (match.liveDemoUrl ?? undefined)
+        : project.projectLink || match.productionUrl || undefined,
       githubUrl: project.githubUrl ?? match.githubUrl,
       category: project.category ?? match.category,
       techStack: project.techStack?.length
@@ -783,7 +807,9 @@ export function mergeFeaturedProjects(
         ? match.imagePath
         : project.imagePath,
       demoUrl: project.demoUrl ?? match.liveDemoUrl ?? undefined,
-      projectLink: project.projectLink || match.productionUrl || undefined,
+      projectLink: match.preferDemoOnly
+        ? (match.liveDemoUrl ?? undefined)
+        : project.projectLink || match.productionUrl || undefined,
       githubUrl: project.githubUrl ?? match.githubUrl,
       category: project.category ?? match.category,
       techStack: project.techStack?.length

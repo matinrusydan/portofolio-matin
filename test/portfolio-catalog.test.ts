@@ -160,7 +160,7 @@ describe("portfolio-catalog", () => {
     expect(tien?.imagePath).toBe(
       "https://example.blob.vercel-storage.com/tien.png",
     );
-    expect(tien?.projectLink).toBe("https://tiensalon.my.id/");
+    expect(tien?.projectLink).toBe("https://tien-salon-demo.vercel.app");
     expect(tien?.demoUrl).toBe("https://tien-salon-demo.vercel.app");
 
     const parking = merged.find((p) => p.id === "db-parking");
@@ -192,6 +192,9 @@ describe("portfolio-catalog", () => {
     );
     expect(featured).toHaveLength(3);
     expect(featured.find((p) => p.id === "db-tien")?.demoUrl).toBe(
+      "https://tien-salon-demo.vercel.app",
+    );
+    expect(featured.find((p) => p.id === "db-tien")?.projectLink).toBe(
       "https://tien-salon-demo.vercel.app",
     );
   });

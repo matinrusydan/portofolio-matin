@@ -1,4 +1,4 @@
 {
-  "buildCommand": "pnpm run build",
-  "installCommand": "pnpm install && pnpm prisma generate"
+  "buildCommand": "npm run build",
+  "installCommand": "npm ci && npx prisma generate"
 }
