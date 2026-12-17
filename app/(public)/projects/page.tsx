@@ -32,17 +32,17 @@ export default async function ProjectsPage() {
 
   // Calculate dynamic stats
   const totalProjects = projects.length;
-  const featuredCount = projects.filter((p: any) => p.isFeatured).length;
+  const featuredCount = projects.filter((p) => p.isFeatured).length;
 
   // Get unique tech count
-  const allTech = projects.flatMap((p: any) => p.techStack || []);
+  const allTech = projects.flatMap((p) => p.techStack || []);
   const uniqueTechCount = new Set(allTech).size;
 
   return (
-    <main className="relative overflow-visible min-h-screen flex flex-col justify-between">
-      {/* Decorative Hero Background */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.15),rgba(255,255,255,0))] pointer-events-none z-0" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808005_1px,transparent_1px),linear-gradient(to_bottom,#80808005_1px,transparent_1px)] bg-[size:14px_24px] pointer-events-none z-0" />
+    <main className="relative overflow-visible min-h-screen flex flex-col justify-between bg-background">
+      {/* Subtle monochrome decorative layer masked seamlessly from top so header and hero share one background */}
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_18%,rgba(255,255,255,0.035),transparent_70%)] [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_85%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_85%,transparent_100%)]" />
 
       <div className="portfolio-section flex-1 relative z-10">
         <div className="portfolio-container">

@@ -1,28 +1,25 @@
-'use client';
+"use client";
 
-import { useLayoutEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
-import { ArrowUpRight } from 'lucide-react';
-import Image from 'next/image';
-import Link from 'next/link';
+import type React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
-// Tipe data untuk link di dalam kartu
-interface NavLink {
+export interface NavLink {
   label: string;
   href: string;
   ariaLabel: string;
 }
 
-// Tipe data untuk setiap item kartu di menu
-interface NavItem {
+export interface NavItem {
   label: string;
   bgColor: string;
   textColor: string;
   links?: NavLink[];
 }
 
-// Tipe data untuk props komponen CardNav
-interface CardNavProps {
+export interface CardNavProps {
   logo: string;
   logoAlt?: string;
   items: NavItem[];
@@ -34,211 +31,180 @@ interface CardNavProps {
   githubLogo: string;
 }
 
-const CardNav: React.FC<CardNavProps> = ({
+export function CardNav({
   logo,
-  logoAlt = 'Logo',
+  logoAlt = "Logo",
   items,
-  className = '',
-  ease = 'power3.out',
-  baseColor = '#fff',
-  menuColor,
+  className = "",
+  baseColor = "#fff",
+  menuColor = "#FFFFFF",
   githubUrl,
   githubLogo,
-}) => {
-  const [isHamburgerOpen, setIsHamburgerOpen] = useState(false);
+}: CardNavProps): React.JSX.Element {
   const [isExpanded, setIsExpanded] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const tlRef = useRef<gsap.core.Timeline | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const calculateHeight = () => {
-    const navEl = navRef.current;
-    if (!navEl) return 260;
+  const toggleMenu = useCallback((): void => {
+    setIsExpanded((prev) => !prev);
+  }, []);
 
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
-    if (isMobile) {
-      const contentEl = navEl.querySelector('.card-nav-content') as HTMLElement;
-      if (contentEl) {
-        const wasVisible = contentEl.style.visibility;
-        const wasPointerEvents = contentEl.style.pointerEvents;
-        const wasPosition = contentEl.style.position;
-        const wasHeight = contentEl.style.height;
+  const closeMenu = useCallback((): void => {
+    setIsExpanded(false);
+  }, []);
 
-        contentEl.style.visibility = 'visible';
-        contentEl.style.pointerEvents = 'auto';
-        contentEl.style.position = 'static';
-        contentEl.style.height = 'auto';
+  useEffect(() => {
+    if (!isExpanded) return;
 
-        contentEl.offsetHeight;
-
-        const topBar = 60;
-        const padding = 16;
-        const contentHeight = contentEl.scrollHeight;
-
-        contentEl.style.visibility = wasVisible;
-        contentEl.style.pointerEvents = wasPointerEvents;
-        contentEl.style.position = contentEl.style.position;
-        contentEl.style.height = wasHeight;
-
-        return topBar + contentHeight + padding;
+    const handleKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") {
+        setIsExpanded(false);
       }
-    }
-    return 260;
-  };
+    };
 
-  const createTimeline = () => {
-    const navEl = navRef.current;
-    if (!navEl) return null;
+    const handlePointerDown = (event: PointerEvent): void => {
+      const target = event.target;
+      if (
+        containerRef.current &&
+        target instanceof Node &&
+        !containerRef.current.contains(target)
+      ) {
+        setIsExpanded(false);
+      }
+    };
 
-    gsap.set(navEl, { height: 60, overflow: 'hidden' });
-    gsap.set(cardsRef.current, { y: 50, opacity: 0 });
-
-    const tl = gsap.timeline({ paused: true });
-
-    tl.to(navEl, {
-      height: calculateHeight,
-      duration: 0.4,
-      ease
-    });
-
-    tl.to(cardsRef.current, { y: 0, opacity: 1, duration: 0.4, ease, stagger: 0.08 }, '-=0.1');
-
-    return tl;
-  };
-
-  useLayoutEffect(() => {
-    const tl = createTimeline();
-    tlRef.current = tl;
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
 
     return () => {
-      tl?.kill();
-      tlRef.current = null;
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ease, items]);
-
-  useLayoutEffect(() => {
-    const handleResize = () => {
-      if (!tlRef.current) return;
-
-      if (isExpanded) {
-        const newHeight = calculateHeight();
-        gsap.set(navRef.current, { height: newHeight });
-
-        tlRef.current.kill();
-        const newTl = createTimeline();
-        if (newTl) {
-          newTl.progress(1);
-          tlRef.current = newTl;
-        }
-      } else {
-        tlRef.current.kill();
-        const newTl = createTimeline();
-        if (newTl) {
-          tlRef.current = newTl;
-        }
-      }
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isExpanded]);
 
-  const toggleMenu = () => {
-    const tl = tlRef.current;
-    if (!tl) return;
-    if (!isExpanded) {
-      setIsHamburgerOpen(true);
-      setIsExpanded(true);
-      tl.play(0);
-    } else {
-      setIsHamburgerOpen(false);
-      tl.eventCallback('onReverseComplete', () => setIsExpanded(false));
-      tl.reverse();
-    }
-  };
-
-  const setCardRef = (i: number) => (el: HTMLDivElement | null) => {
-    if (el) cardsRef.current[i] = el;
-  };
+  const topBarBackground =
+    baseColor === "transparent"
+      ? "color-mix(in oklab, var(--background) 72%, transparent)"
+      : baseColor;
 
   return (
     <div
-      className={`card-nav-container relative w-full z-[99] ${className}`}
+      ref={containerRef}
+      className={`card-nav-container relative z-[99] w-full ${className}`}
     >
-      <nav
-        ref={navRef}
-        className={`card-nav ${isExpanded ? 'open' : ''} block h-[60px] p-0 rounded-[30px] border border-white/10 backdrop-blur-md shadow-lg relative overflow-hidden will-change-[height]`}
-        style={{ backgroundColor: baseColor === 'transparent' ? 'rgba(255, 255, 255, 0.03)' : baseColor }}
-      >
-        <div className="card-nav-top absolute inset-x-0 top-0 h-[60px] flex items-center justify-between p-2 pl-[1.1rem] z-[2]">
-          <div
-            className={`hamburger-menu ${isHamburgerOpen ? 'open' : ''} group h-full flex flex-col items-center justify-center cursor-pointer gap-[6px] order-2 md:order-none`}
+      <nav aria-label="Primary navigation" className="card-nav relative w-full">
+        {/* Fixed-height glass top bar: never animates height, so backdrop-blur never thrashes */}
+        <div
+          className="card-nav-top relative z-[2] flex h-[60px] w-full items-center justify-between rounded-[30px] border border-white/10 p-2 pl-[1.1rem] shadow-lg backdrop-blur-md [transform:translateZ(0)]"
+          style={{ backgroundColor: topBarBackground }}
+        >
+          <button
+            type="button"
+            className={`hamburger-menu ${isExpanded ? "open" : ""} group order-2 flex h-full cursor-pointer flex-col items-center justify-center gap-[6px] rounded-full px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 md:order-none`}
             onClick={toggleMenu}
-            role="button"
-            aria-label={isExpanded ? 'Close menu' : 'Open menu'}
-            tabIndex={0}
-            style={{ color: menuColor || '#000' }}
+            aria-label={isExpanded ? "Close menu" : "Open menu"}
+            aria-expanded={isExpanded}
+            aria-controls="card-nav-menu"
+            style={{ color: menuColor }}
           >
-            <div
-              className={`hamburger-line w-[22px] md:w-[30px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${
-                isHamburgerOpen ? 'translate-y-[4px] rotate-45' : ''
+            <span
+              className={`hamburger-line h-[2px] w-[22px] origin-center bg-current transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none md:w-[30px] ${
+                isExpanded ? "translate-y-[4px] rotate-45" : ""
               } group-hover:opacity-75`}
             />
-            <div
-              className={`hamburger-line w-[22px] md:w-[30px] h-[2px] bg-current transition-[transform,opacity,margin] duration-300 ease-linear [transform-origin:50%_50%] ${
-                isHamburgerOpen ? '-translate-y-[4px] -rotate-45' : ''
+            <span
+              className={`hamburger-line h-[2px] w-[22px] origin-center bg-current transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none md:w-[30px] ${
+                isExpanded ? "-translate-y-[4px] -rotate-45" : ""
               } group-hover:opacity-75`}
             />
-          </div>
+          </button>
 
-          <div className="logo-container flex items-center md:absolute md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 order-1 md:order-none">
-            <Image src="/logo-matbrew.svg" alt={logoAlt} width={246} height={20} className="logo w-[150px] md:w-[246px] h-auto" priority />
-          </div>
+          <Link
+            href="/#intro"
+            onClick={closeMenu}
+            aria-label={logoAlt}
+            className="logo-container order-1 flex items-center md:absolute md:left-1/2 md:top-1/2 md:order-none md:-translate-x-1/2 md:-translate-y-1/2"
+          >
+            <Image
+              src={logo || "/logo-matbrew.svg"}
+              alt={logoAlt}
+              width={246}
+              height={20}
+              className="logo h-auto w-[150px] md:w-[246px]"
+              priority
+            />
+          </Link>
 
           <div className="github-logo-container order-3 md:order-none">
-            <Link href={githubUrl} target="_blank" aria-label="GitHub">
-              <Image src={githubLogo} alt="GitHub Logo" width={37} height={37} className="w-[28px] md:w-[37px] h-auto" />
+            <Link
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
+              <Image
+                src={githubLogo}
+                alt="GitHub Logo"
+                width={37}
+                height={37}
+                className="h-auto w-[28px] md:w-[37px]"
+              />
             </Link>
           </div>
         </div>
 
+        {/* GPU-composited dropdown panel (transform + opacity + visibility only) */}
         <div
-          className={`card-nav-content absolute left-0 right-0 top-[60px] bottom-0 p-2 flex flex-col items-stretch gap-2 justify-start z-[1] ${
-            isExpanded ? 'visible pointer-events-auto' : 'invisible pointer-events-none'
-          } md:flex-row md:items-end md:gap-[12px]`}
+          id="card-nav-menu"
           aria-hidden={!isExpanded}
+          className={`card-nav-content absolute left-0 right-0 top-[calc(100%+10px)] z-[1] origin-top rounded-[24px] border border-white/10 bg-card/95 p-2.5 shadow-2xl transition-[transform,opacity,visibility] will-change-[transform,opacity] motion-reduce:transition-none ${
+            isExpanded
+              ? "pointer-events-auto visible translate-y-0 scale-100 opacity-100 duration-200 ease-out"
+              : "pointer-events-none invisible -translate-y-2 scale-[0.98] opacity-0 duration-150 ease-in"
+          }`}
         >
-          {(items || []).map((item, idx) => (
-            <div
-              key={`${item.label}-${idx}`}
-              className="nav-card select-none relative flex flex-col gap-2 p-[12px_16px] rounded-[calc(0.75rem-0.2rem)] min-w-0 flex-[1_1_auto] h-auto min-h-[60px] md:h-full md:min-h-0 md:flex-[1_1_0%]"
-              ref={setCardRef(idx)}
-              style={{ backgroundColor: item.bgColor, color: item.textColor }}
-            >
-              <div className="nav-card-label font-normal tracking-[-0.5px] text-[18px] md:text-[22px]">
-                {item.label}
+          <div className="grid max-h-[calc(100dvh-130px)] grid-cols-2 gap-2 overflow-y-auto overscroll-contain sm:grid-cols-3 md:grid-cols-6 md:gap-3">
+            {items.map((item, idx) => (
+              <div
+                key={`${item.label}-${idx}`}
+                className={`nav-card relative flex min-h-[96px] min-w-0 select-none flex-col gap-2 rounded-[14px] p-[12px_14px] transition-[transform,opacity] motion-reduce:transition-none md:min-h-[176px] md:p-[14px_16px] ${
+                  isExpanded
+                    ? "translate-y-0 opacity-100 duration-200 ease-out"
+                    : "translate-y-2 opacity-0 duration-150 ease-in"
+                }`}
+                style={{
+                  backgroundColor: item.bgColor,
+                  color: item.textColor,
+                  transitionDelay: isExpanded ? `${idx * 25}ms` : "0ms",
+                }}
+              >
+                <div className="nav-card-label text-[17px] font-normal tracking-[-0.5px] md:text-[20px]">
+                  {item.label}
+                </div>
+                <div className="nav-card-links mt-auto flex flex-col gap-[2px]">
+                  {item.links?.map((lnk, i) => (
+                    <Link
+                      key={`${lnk.label}-${i}`}
+                      className="nav-card-link inline-flex cursor-pointer items-center gap-[6px] text-[14px] no-underline transition-opacity duration-200 hover:opacity-75 md:text-[15px]"
+                      href={lnk.href}
+                      aria-label={lnk.ariaLabel}
+                      tabIndex={isExpanded ? 0 : -1}
+                      onClick={closeMenu}
+                    >
+                      <ArrowUpRight
+                        className="nav-card-link-icon h-4 w-4 shrink-0"
+                        aria-hidden="true"
+                      />
+                      {lnk.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
-              <div className="nav-card-links mt-auto flex flex-col gap-[2px]">
-                {item.links?.map((lnk, i) => (
-                  <Link
-                    key={`${lnk.label}-${i}`}
-                    className="nav-card-link inline-flex items-center gap-[6px] no-underline cursor-pointer transition-opacity duration-300 hover:opacity-75 text-[15px] md:text-[16px]"
-                    href={lnk.href}
-                    aria-label={lnk.ariaLabel}
-                  >
-                    <ArrowUpRight className="nav-card-link-icon shrink-0" aria-hidden="true" />
-                    {lnk.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </nav>
     </div>
   );
-};
+}
 
 export default CardNav;

@@ -75,9 +75,10 @@ export function Hero({
         )}
         {contactEnabled && (
           <Button
+            type="button"
             size="lg"
             variant="outline"
-            className="rounded-md border-primary/30 px-8 md:px-10 md:py-5"
+            className="rounded-md border-primary/30 bg-background/60 px-8 text-foreground backdrop-blur-sm hover:border-primary/60 dark:bg-background/60 dark:hover:border-primary/60 dark:hover:bg-primary/15 dark:hover:text-foreground md:px-10 md:py-5"
             onClick={scrollToContact}
           >
             Let&apos;s Talk

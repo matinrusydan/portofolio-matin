@@ -12,7 +12,7 @@ import {
   SiNextdotjs,
   SiLaravel,
   SiTailwindcss,
-  SiPrisma
+  SiPrisma,
 } from "react-icons/si";
 
 interface GeminiPathProps {
@@ -77,7 +77,12 @@ export const GoogleGeminiEffect = ({
   className?: string;
 }) => {
   return (
-    <div className={cn("sticky top-0 h-[75vh] md:h-screen w-full max-w-full flex flex-col justify-start pt-12 md:pt-20 overflow-hidden", className)}>
+    <div
+      className={cn(
+        "sticky top-0 h-[75vh] md:h-screen w-full max-w-full flex flex-col justify-start pt-12 md:pt-20 overflow-hidden",
+        className,
+      )}
+    >
       <h2 className="text-2xl font-semibold md:text-4xl bg-gradient-to-r from-foreground via-primary to-foreground bg-clip-text text-transparent text-center font-bold tracking-tight">
         {title || `Build with Aceternity UI`}
       </h2>
@@ -86,12 +91,16 @@ export const GoogleGeminiEffect = ({
           `Scroll this component and see the bottom SVG come to life wow this
         works!`}
       </p>
-      
+
       {/* Matbrew Logo di Tengah (Tanpa Border Class) */}
       <div className="w-full h-[890px] absolute -top-48 md:-top-20 flex items-center justify-center">
         <div className="relative z-30 md:mt-4 mt-2 flex flex-col items-center gap-4">
           <div className="w-24 h-24 md:w-48 md:h-48 flex items-center justify-center transition-all duration-500 hover:scale-105">
-            <img src="/logo-matbrew.png" alt="Matbrew Logo" className="w-full h-full object-contain" />
+            <img
+              src="/logo-matbrew.png"
+              alt="Matbrew Logo"
+              className="w-full h-full object-contain"
+            />
           </div>
         </div>
       </div>
@@ -214,10 +223,11 @@ export const GoogleGeminiEffect = ({
         {/* Left Tech Icons using foreignObject */}
         {/* Path 4: Tailwind */}
         <foreignObject x={40 - 32} y={364 - 32} width="64" height="64">
-          <div 
-            className="w-full h-full rounded-full bg-slate-950 border flex items-center justify-center transition-all duration-300 hover:scale-110"
-            style={{ 
-              borderColor: pathLengths[4] > 0.05 ? "#FFFFFF" : "rgba(255,255,255,0.1)"
+          <div
+            className="w-full h-full rounded-full bg-background border flex items-center justify-center transition-all duration-300 hover:scale-110"
+            style={{
+              borderColor:
+                pathLengths[4] > 0.05 ? "#FFFFFF" : "rgba(255,255,255,0.1)",
             }}
           >
             <SiTailwindcss size={32} color="#FFFFFF" />
@@ -226,10 +236,11 @@ export const GoogleGeminiEffect = ({
 
         {/* Path 3: JS */}
         <foreignObject x={40 - 32} y={438.5 - 32} width="64" height="64">
-          <div 
-            className="w-full h-full rounded-full bg-slate-950 border flex items-center justify-center transition-all duration-300 hover:scale-110"
-            style={{ 
-              borderColor: pathLengths[3] > 0.05 ? "#FFFFFF" : "rgba(255,255,255,0.1)"
+          <div
+            className="w-full h-full rounded-full bg-background border flex items-center justify-center transition-all duration-300 hover:scale-110"
+            style={{
+              borderColor:
+                pathLengths[3] > 0.05 ? "#FFFFFF" : "rgba(255,255,255,0.1)",
             }}
           >
             <SiJavascript size={32} color="#FFFFFF" />
@@ -238,10 +249,11 @@ export const GoogleGeminiEffect = ({
 
         {/* Path 2: Python */}
         <foreignObject x={40 - 32} y={514 - 32} width="64" height="64">
-          <div 
-            className="w-full h-full rounded-full bg-slate-950 border flex items-center justify-center transition-all duration-300 hover:scale-110"
-            style={{ 
-              borderColor: pathLengths[2] > 0.05 ? "#FFFFFF" : "rgba(255,255,255,0.1)"
+          <div
+            className="w-full h-full rounded-full bg-background border flex items-center justify-center transition-all duration-300 hover:scale-110"
+            style={{
+              borderColor:
+                pathLengths[2] > 0.05 ? "#FFFFFF" : "rgba(255,255,255,0.1)",
             }}
           >
             <SiPython size={32} color="#FFFFFF" />
@@ -250,10 +262,11 @@ export const GoogleGeminiEffect = ({
 
         {/* Path 1: Figma */}
         <foreignObject x={40 - 32} y={587.5 - 32} width="64" height="64">
-          <div 
-            className="w-full h-full rounded-full bg-slate-950 border flex items-center justify-center transition-all duration-300 hover:scale-110"
-            style={{ 
-              borderColor: pathLengths[1] > 0.05 ? "#FFFFFF" : "rgba(255,255,255,0.1)"
+          <div
+            className="w-full h-full rounded-full bg-background border flex items-center justify-center transition-all duration-300 hover:scale-110"
+            style={{
+              borderColor:
+                pathLengths[1] > 0.05 ? "#FFFFFF" : "rgba(255,255,255,0.1)",
             }}
           >
             <SiFigma size={32} color="#FFFFFF" />
@@ -262,10 +275,11 @@ export const GoogleGeminiEffect = ({
 
         {/* Path 0: React */}
         <foreignObject x={40 - 32} y={663 - 32} width="64" height="64">
-          <div 
-            className="w-full h-full rounded-full bg-slate-950 border flex items-center justify-center transition-all duration-300 hover:scale-110"
-            style={{ 
-              borderColor: pathLengths[0] > 0.05 ? "#FFFFFF" : "rgba(255,255,255,0.1)"
+          <div
+            className="w-full h-full rounded-full bg-background border flex items-center justify-center transition-all duration-300 hover:scale-110"
+            style={{
+              borderColor:
+                pathLengths[0] > 0.05 ? "#FFFFFF" : "rgba(255,255,255,0.1)",
             }}
           >
             <SiReact size={32} color="#FFFFFF" />
@@ -275,10 +289,11 @@ export const GoogleGeminiEffect = ({
         {/* Right Tech Icons using foreignObject */}
         {/* Path 4: Prisma */}
         <foreignObject x={1400 - 32} y={364 - 32} width="64" height="64">
-          <div 
-            className="w-full h-full rounded-full bg-slate-950 border flex items-center justify-center transition-all duration-300 hover:scale-110"
-            style={{ 
-              borderColor: pathLengths[4] >= 0.95 ? "#FFFFFF" : "rgba(255,255,255,0.1)"
+          <div
+            className="w-full h-full rounded-full bg-background border flex items-center justify-center transition-all duration-300 hover:scale-110"
+            style={{
+              borderColor:
+                pathLengths[4] >= 0.95 ? "#FFFFFF" : "rgba(255,255,255,0.1)",
             }}
           >
             <SiPrisma size={32} color="#FFFFFF" />
@@ -287,10 +302,11 @@ export const GoogleGeminiEffect = ({
 
         {/* Path 3: Node.js */}
         <foreignObject x={1400 - 32} y={439 - 32} width="64" height="64">
-          <div 
-            className="w-full h-full rounded-full bg-slate-950 border flex items-center justify-center transition-all duration-300 hover:scale-110"
-            style={{ 
-              borderColor: pathLengths[3] >= 0.95 ? "#FFFFFF" : "rgba(255,255,255,0.1)"
+          <div
+            className="w-full h-full rounded-full bg-background border flex items-center justify-center transition-all duration-300 hover:scale-110"
+            style={{
+              borderColor:
+                pathLengths[3] >= 0.95 ? "#FFFFFF" : "rgba(255,255,255,0.1)",
             }}
           >
             <SiNodedotjs size={32} color="#FFFFFF" />
@@ -299,10 +315,11 @@ export const GoogleGeminiEffect = ({
 
         {/* Path 2: TypeScript */}
         <foreignObject x={1400 - 32} y={513 - 32} width="64" height="64">
-          <div 
-            className="w-full h-full rounded-full bg-slate-950 border flex items-center justify-center transition-all duration-300 hover:scale-110"
-            style={{ 
-              borderColor: pathLengths[2] >= 0.95 ? "#FFFFFF" : "rgba(255,255,255,0.1)"
+          <div
+            className="w-full h-full rounded-full bg-background border flex items-center justify-center transition-all duration-300 hover:scale-110"
+            style={{
+              borderColor:
+                pathLengths[2] >= 0.95 ? "#FFFFFF" : "rgba(255,255,255,0.1)",
             }}
           >
             <SiTypescript size={32} color="#FFFFFF" />
@@ -311,10 +328,11 @@ export const GoogleGeminiEffect = ({
 
         {/* Path 1: Next.js */}
         <foreignObject x={1400 - 32} y={588 - 32} width="64" height="64">
-          <div 
-            className="w-full h-full rounded-full bg-slate-950 border flex items-center justify-center transition-all duration-300 hover:scale-110"
-            style={{ 
-              borderColor: pathLengths[1] >= 0.95 ? "#FFFFFF" : "rgba(255,255,255,0.1)"
+          <div
+            className="w-full h-full rounded-full bg-background border flex items-center justify-center transition-all duration-300 hover:scale-110"
+            style={{
+              borderColor:
+                pathLengths[1] >= 0.95 ? "#FFFFFF" : "rgba(255,255,255,0.1)",
             }}
           >
             <SiNextdotjs size={32} color="#FFFFFF" />
@@ -323,10 +341,11 @@ export const GoogleGeminiEffect = ({
 
         {/* Path 0: Laravel */}
         <foreignObject x={1400 - 32} y={662.5 - 32} width="64" height="64">
-          <div 
-            className="w-full h-full rounded-full bg-slate-950 border flex items-center justify-center transition-all duration-300 hover:scale-110"
-            style={{ 
-              borderColor: pathLengths[0] >= 0.95 ? "#FFFFFF" : "rgba(255,255,255,0.1)"
+          <div
+            className="w-full h-full rounded-full bg-background border flex items-center justify-center transition-all duration-300 hover:scale-110"
+            style={{
+              borderColor:
+                pathLengths[0] >= 0.95 ? "#FFFFFF" : "rgba(255,255,255,0.1)",
             }}
           >
             <SiLaravel size={32} color="#FFFFFF" />
