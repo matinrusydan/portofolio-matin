@@ -27,6 +27,8 @@ describe("portfolio-catalog", () => {
     ]);
     for (const study of studies) {
       expect(study.githubUrl).toMatch(/^https:\/\/github\.com\/matinrusydan\//);
+      expect(study.imagePath).toBe(`/demos/${study.slug}.png`);
+      expect(study.imagePath).not.toMatch(/project-preview-|placeholder/i);
       expect(study.highlights.length).toBeGreaterThanOrEqual(4);
       expect(study.securityAndSimulation.length).toBeGreaterThanOrEqual(2);
       expect(study.verifiedChecks.length).toBeGreaterThanOrEqual(4);
@@ -191,6 +193,42 @@ describe("portfolio-catalog", () => {
     expect(featured).toHaveLength(3);
     expect(featured.find((p) => p.id === "db-tien")?.demoUrl).toBe(
       "https://tien-salon-demo.vercel.app",
+    );
+  });
+
+  it("replaces empty or placeholder DB thumbnails with verified real demo screenshots", () => {
+    const dbRows: DisplayProject[] = [
+      {
+        id: "db-paw",
+        title: "Personal AI Workspace",
+        description: "Workspace OS",
+        techStack: ["Next.js"],
+        imagePath: "/project-preview-two.jpg",
+        isFeatured: true,
+        orderIndex: 0,
+      },
+      {
+        id: "db-lib",
+        title: "Smart Library Web",
+        description: "Library system",
+        techStack: ["Next.js"],
+        imagePath: "/placeholder.svg",
+        isFeatured: false,
+        orderIndex: 1,
+      },
+    ];
+
+    const merged = mergeProjectsWithCatalog(dbRows);
+    expect(merged.find((p) => p.id === "db-paw")?.imagePath).toBe(
+      "/demos/personal-ai-workspace-demo.png",
+    );
+    expect(merged.find((p) => p.id === "db-lib")?.imagePath).toBe(
+      "/demos/smart-library-demo.png",
+    );
+
+    const featured = mergeFeaturedProjects(dbRows.slice(0, 1), 1);
+    expect(featured[0]?.imagePath).toBe(
+      "/demos/personal-ai-workspace-demo.png",
     );
   });
 });

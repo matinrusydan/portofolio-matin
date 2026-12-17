@@ -65,6 +65,13 @@ function normalizeText(value: string): string {
     .trim();
 }
 
+function isPlaceholderImage(imagePath: string | null | undefined): boolean {
+  const trimmed = imagePath?.trim();
+  if (!trimmed) return true;
+  const lower = trimmed.toLowerCase();
+  return lower.includes("placeholder") || lower.includes("project-preview-");
+}
+
 function findMatchingStudy(
   project: DisplayProject,
   studies: PortfolioCaseStudy[],
@@ -118,7 +125,7 @@ export function getPortfolioCaseStudies(): PortfolioCaseStudy[] {
         "Zod v4",
         "Biome",
       ],
-      imagePath: "/project-preview-one.jpg",
+      imagePath: "/demos/tien-salon-demo.png",
       githubUrl: "https://github.com/matinrusydan/tien-salon-demo",
       liveDemoEnvKey: "NEXT_PUBLIC_DEMO_TIEN_SALON_URL",
       liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_TIEN_SALON_URL),
@@ -195,7 +202,7 @@ export function getPortfolioCaseStudies(): PortfolioCaseStudy[] {
         "WCAG 2.2 AA Tokens",
         "Vitest",
       ],
-      imagePath: "/project-preview-two.jpg",
+      imagePath: "/demos/personal-ai-workspace-demo.png",
       githubUrl: "https://github.com/matinrusydan/personal-ai-workspace-demo",
       liveDemoEnvKey: "NEXT_PUBLIC_DEMO_PAW_URL",
       liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_PAW_URL),
@@ -260,7 +267,7 @@ export function getPortfolioCaseStudies(): PortfolioCaseStudy[] {
         "RBAC (4 Roles)",
         "Vitest",
       ],
-      imagePath: "/project-preview-three.jpg",
+      imagePath: "/demos/jokiintugas-demo.png",
       githubUrl: "https://github.com/matinrusydan/jokiintugas-demo",
       liveDemoEnvKey: "NEXT_PUBLIC_DEMO_JOKIINTUGAS_URL",
       liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_JOKIINTUGAS_URL),
@@ -336,7 +343,7 @@ export function getPortfolioCaseStudies(): PortfolioCaseStudy[] {
         "HMAC Session",
         "Tailwind CSS",
       ],
-      imagePath: "/project-preview-one.jpg",
+      imagePath: "/demos/smart-library-demo.png",
       githubUrl: "https://github.com/matinrusydan/smart-library-demo",
       liveDemoEnvKey: "NEXT_PUBLIC_DEMO_SMART_LIBRARY_URL",
       liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_SMART_LIBRARY_URL),
@@ -402,7 +409,7 @@ export function getPortfolioCaseStudies(): PortfolioCaseStudy[] {
         "Recharts",
         "Vitest",
       ],
-      imagePath: "/project-preview-two.jpg",
+      imagePath: "/demos/smart-parking-iot-demo.png",
       githubUrl: "https://github.com/matinrusydan/smart-parking-iot-demo",
       liveDemoEnvKey: "NEXT_PUBLIC_DEMO_SMART_PARKING_URL",
       liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_SMART_PARKING_URL),
@@ -473,7 +480,7 @@ export function getPortfolioCaseStudies(): PortfolioCaseStudy[] {
         "HMAC-SHA256 Auth",
         "Vitest",
       ],
-      imagePath: "/project-preview-three.jpg",
+      imagePath: "/demos/thread-of-hope-demo.png",
       githubUrl: "https://github.com/matinrusydan/thread-of-hope-demo",
       liveDemoEnvKey: "NEXT_PUBLIC_DEMO_THREAD_OF_HOPE_URL",
       liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_THREAD_OF_HOPE_URL),
@@ -534,7 +541,7 @@ export function getPortfolioCaseStudies(): PortfolioCaseStudy[] {
         "Zod",
         "Vitest",
       ],
-      imagePath: "/project-preview-one.jpg",
+      imagePath: "/demos/e-raport-digital-demo.png",
       githubUrl: "https://github.com/matinrusydan/e-raport-digital-demo",
       liveDemoEnvKey: "NEXT_PUBLIC_DEMO_ERAPORT_URL",
       liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_ERAPORT_URL),
@@ -601,7 +608,7 @@ export function getPortfolioCaseStudies(): PortfolioCaseStudy[] {
         "4-Role RBAC",
         "Vitest",
       ],
-      imagePath: "/project-preview-two.jpg",
+      imagePath: "/demos/e-voting-school-demo.png",
       githubUrl: "https://github.com/matinrusydan/e-voting-school-demo",
       liveDemoEnvKey: "NEXT_PUBLIC_DEMO_EVOTING_URL",
       liveDemoUrl: cleanEnvUrl(process.env.NEXT_PUBLIC_DEMO_EVOTING_URL),
@@ -707,6 +714,9 @@ export function mergeProjectsWithCatalog(
     return {
       ...project,
       slug: project.slug ?? match.slug,
+      imagePath: isPlaceholderImage(project.imagePath)
+        ? match.imagePath
+        : project.imagePath,
       demoUrl: project.demoUrl ?? match.liveDemoUrl ?? undefined,
       projectLink: project.projectLink || match.productionUrl || undefined,
       githubUrl: project.githubUrl ?? match.githubUrl,
@@ -742,6 +752,9 @@ export function mergeFeaturedProjects(
     return {
       ...project,
       slug: project.slug ?? match.slug,
+      imagePath: isPlaceholderImage(project.imagePath)
+        ? match.imagePath
+        : project.imagePath,
       demoUrl: project.demoUrl ?? match.liveDemoUrl ?? undefined,
       projectLink: project.projectLink || match.productionUrl || undefined,
       githubUrl: project.githubUrl ?? match.githubUrl,

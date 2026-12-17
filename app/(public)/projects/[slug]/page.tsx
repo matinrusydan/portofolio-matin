@@ -158,6 +158,29 @@ export default async function CaseStudyPage({ params }: PageProps) {
             </div>
           </div>
 
+          <section className="overflow-hidden rounded-xl border border-primary/20 bg-background/80 backdrop-blur-md shadow-xl">
+            <div className="flex items-center justify-between border-b border-primary/15 bg-secondary/20 px-4 py-2.5 text-xs text-muted-foreground">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-rose-400/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
+                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
+              </div>
+              <span className="truncate font-mono text-[11px]">
+                {study.liveDemoUrl ?? study.slug}
+              </span>
+              <span className="text-[11px] uppercase tracking-wider text-primary/80">
+                Live Preview
+              </span>
+            </div>
+            <div className="aspect-[16/10] w-full overflow-hidden bg-muted/30">
+              <img
+                src={study.imagePath}
+                alt={`Preview of ${study.title}`}
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+          </section>
+
           <section className="grid gap-6 md:grid-cols-2">
             <div className="rounded-xl border border-primary/15 bg-background/80 backdrop-blur-md p-6 space-y-3">
               <h2 className="text-lg font-semibold text-foreground">

@@ -44,7 +44,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <img
             src={image}
             alt={title}
-            className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-300"
           />
         </div>
       )}
