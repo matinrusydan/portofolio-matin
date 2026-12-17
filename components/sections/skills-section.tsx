@@ -6,6 +6,27 @@ import {
   type GoogleGeminiEffectHandle,
 } from "@/components/ui/google-gemini-effect";
 
+export function computeSkillsScrollProgress(
+  rectTop: number,
+  rectHeight: number,
+  viewportHeight: number,
+): number {
+  if (viewportHeight <= 0) return 0;
+
+  const totalScrollable = rectHeight - viewportHeight;
+  if (totalScrollable > 0) {
+    return Math.max(0, Math.min(1, -rectTop / totalScrollable));
+  }
+
+  // Mobile / compact section (height <= viewportHeight):
+  // Animate continuously as the section scrolls from entering the lower viewport
+  // up to its resting position below the fixed navbar.
+  const startTop = viewportHeight * 0.72;
+  const endTop = viewportHeight * 0.12;
+  const travel = Math.max(1, startTop - endTop);
+  return Math.max(0, Math.min(1, (startTop - rectTop) / travel));
+}
+
 export const SkillsSection = (): React.JSX.Element => {
   const containerRef = useRef<HTMLElement>(null);
   const effectRef = useRef<GoogleGeminiEffectHandle>(null);
@@ -24,13 +45,11 @@ export const SkillsSection = (): React.JSX.Element => {
       if (!el || !effect) return;
 
       const rect = el.getBoundingClientRect();
-      const totalScrollable = rect.height - window.innerHeight;
-      if (totalScrollable <= 0) {
-        effect.setProgress(1);
-        return;
-      }
-
-      const progress = Math.max(0, Math.min(1, -rect.top / totalScrollable));
+      const progress = computeSkillsScrollProgress(
+        rect.top,
+        rect.height,
+        window.innerHeight,
+      );
       effect.setProgress(progress);
     };
 
@@ -43,7 +62,7 @@ export const SkillsSection = (): React.JSX.Element => {
       (entries) => {
         const entry = entries[0];
         isIntersecting = Boolean(entry?.isIntersecting);
-        if (isIntersecting && rafId === null) {
+        if (rafId === null) {
           rafId = requestAnimationFrame(updateProgress);
         }
       },

@@ -91,8 +91,15 @@ export function GoogleGeminiEffect({
   const applyProgress = (progress: number): void => {
     for (let i = 0; i < PATH_DEFINITIONS.length; i += 1) {
       const pathEl = pathRefs.current[i];
-      const len = totalLengthsRef.current[i];
-      if (!pathEl || !len) continue;
+      if (!pathEl) continue;
+
+      let len = totalLengthsRef.current[i];
+      if (!len) {
+        len = pathEl.getTotalLength();
+        if (!len) continue;
+        totalLengthsRef.current[i] = len;
+        pathEl.style.strokeDasharray = `${len}`;
+      }
 
       const value = mapProgress(progress, PATH_DEFINITIONS[i].initialLength, 1);
       pathEl.style.strokeDashoffset = `${len * (1 - value)}`;
