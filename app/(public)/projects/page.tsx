@@ -28,6 +28,7 @@ async function getAllProjects(): Promise<DisplayProject[]> {
       imagePath: project.imagePath ?? undefined,
       projectLink: project.projectLink ?? undefined,
       isFeatured: project.isFeatured,
+      isActive: project.isActive,
       orderIndex: project.orderIndex,
     }));
     return mergeProjectsWithCatalog(normalized);

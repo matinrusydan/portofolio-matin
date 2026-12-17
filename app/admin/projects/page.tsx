@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
+import { Switch } from "@/components/ui/switch";
 import {
   Dialog,
   DialogContent,
@@ -10,11 +11,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { ProjectForm } from "@/components/admin/ProjectForm";
-import { Plus, Edit, Trash2 } from "lucide-react";
+import { Plus, Edit, Trash2, Eye, EyeOff } from "lucide-react";
 import toast from "react-hot-toast";
 import { apiEndpoints } from "@/lib/api";
-
-// Aligned with Certificate page pattern - no toast import, using console for feedback
 
 interface Project {
   id: string;
@@ -24,6 +23,7 @@ interface Project {
   projectLink?: string;
   techStack: string[];
   isFeatured: boolean;
+  isActive: boolean;
   orderIndex: number;
   createdAt: string;
   updatedAt: string;
@@ -34,12 +34,13 @@ export default function ProjectsPage() {
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
 
   const fetchProjects = useCallback(async () => {
     try {
-      const response = await fetch(apiEndpoints.projects);
+      const response = await fetch(`${apiEndpoints.projects}?limit=100`);
       const data = await response.json();
-      setProjects(data.projects);
+      setProjects(data.projects ?? []);
     } catch (error) {
       console.error("Failed to fetch projects:", error);
     } finally {
@@ -51,9 +52,9 @@ export default function ProjectsPage() {
     let active = true;
     async function loadInitial(): Promise<void> {
       try {
-        const response = await fetch(apiEndpoints.projects);
+        const response = await fetch(`${apiEndpoints.projects}?limit=100`);
         const data = await response.json();
-        if (active) setProjects(data.projects);
+        if (active) setProjects(data.projects ?? []);
       } catch (error) {
         console.error("Failed to fetch projects:", error);
       } finally {
@@ -93,6 +94,54 @@ export default function ProjectsPage() {
       }
     } catch (error) {
       console.error("Failed to save project:", error);
+      toast.error("Gagal menyimpan project.");
+    }
+  };
+
+  const handleToggleActive = async (project: Project, nextActive: boolean) => {
+    setTogglingId(project.id);
+    setProjects((prev) =>
+      prev.map((item) =>
+        item.id === project.id ? { ...item, isActive: nextActive } : item,
+      ),
+    );
+
+    try {
+      const response = await fetch(`${apiEndpoints.projects}/${project.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isActive: nextActive }),
+      });
+
+      if (response.ok) {
+        toast.success(
+          nextActive
+            ? `"${project.title}" ditampilkan di /projects`
+            : `"${project.title}" disembunyikan dari /projects`,
+        );
+      } else {
+        setProjects((prev) =>
+          prev.map((item) =>
+            item.id === project.id
+              ? { ...item, isActive: project.isActive }
+              : item,
+          ),
+        );
+        const errorData = await response.json().catch(() => ({}));
+        toast.error(errorData.error || "Gagal mengubah status project.");
+      }
+    } catch (error) {
+      console.error("Failed to toggle project active state:", error);
+      setProjects((prev) =>
+        prev.map((item) =>
+          item.id === project.id
+            ? { ...item, isActive: project.isActive }
+            : item,
+        ),
+      );
+      toast.error("Gagal mengubah status project.");
+    } finally {
+      setTogglingId(null);
     }
   };
 
@@ -121,7 +170,6 @@ export default function ProjectsPage() {
   };
 
   const handleCreate = () => {
-    console.log("Create button clicked", new Date().toISOString());
     setEditingProject(null);
     setDialogOpen(true);
   };
@@ -130,13 +178,17 @@ export default function ProjectsPage() {
     return <div>Loading...</div>;
   }
 
+  const activeCount = projects.filter((project) => project.isActive).length;
+  const inactiveCount = projects.length - activeCount;
+
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
           <h1 className="text-3xl font-bold">Projects</h1>
           <p className="text-muted-foreground">
-            Manage your portfolio projects
+            Kelola proyek portofolio ({activeCount} aktif · {inactiveCount}{" "}
+            nonaktif dari {projects.length} proyek)
           </p>
         </div>
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen} modal={false}>
@@ -153,6 +205,7 @@ export default function ProjectsPage() {
               </DialogTitle>
             </DialogHeader>
             <ProjectForm
+              key={editingProject?.id ?? "new"}
               initialData={editingProject || undefined}
               onSubmit={handleSubmit}
               onCancel={() => setDialogOpen(false)}
@@ -163,9 +216,15 @@ export default function ProjectsPage() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
-          <div key={project.id} className="border rounded-lg p-4 space-y-4">
+          <div
+            key={project.id}
+            className={`border rounded-lg p-4 space-y-4 transition-opacity ${
+              project.isActive ? "" : "opacity-65 border-dashed"
+            }`}
+          >
             {project.imagePath && (
               <div className="relative w-full h-32 rounded-lg overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={project.imagePath}
                   alt={project.title}
@@ -197,20 +256,40 @@ export default function ProjectsPage() {
               )}
             </div>
 
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between border-t pt-3">
+              <label className="flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
+                <Switch
+                  checked={project.isActive}
+                  disabled={togglingId === project.id}
+                  onCheckedChange={(checked) =>
+                    void handleToggleActive(project, checked)
+                  }
+                  aria-label={`Toggle visibility for ${project.title}`}
+                />
+                {project.isActive ? (
+                  <span className="inline-flex items-center gap-1 text-emerald-400">
+                    <Eye className="h-3.5 w-3.5" />
+                    Aktif
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1 text-muted-foreground">
+                    <EyeOff className="h-3.5 w-3.5" />
+                    Nonaktif
+                  </span>
+                )}
+              </label>
+
               <div className="flex items-center gap-2">
                 {project.isFeatured && (
                   <span className="px-2 py-1 bg-primary text-primary-foreground rounded text-xs">
                     Featured
                   </span>
                 )}
-              </div>
-
-              <div className="flex gap-2">
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={() => handleEdit(project)}
+                  aria-label={`Edit ${project.title}`}
                 >
                   <Edit className="h-4 w-4" />
                 </Button>
@@ -218,6 +297,7 @@ export default function ProjectsPage() {
                   variant="outline"
                   size="sm"
                   onClick={() => handleDelete(project.id)}
+                  aria-label={`Delete ${project.title}`}
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>

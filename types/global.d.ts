@@ -29,6 +29,7 @@ export interface Project {
   projectLink?: string;
   githubLink?: string;
   isFeatured: boolean;
+  isActive: boolean;
   orderIndex: number;
   createdAt: string;
   updatedAt: string;

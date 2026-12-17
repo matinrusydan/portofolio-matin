@@ -6,6 +6,7 @@ export const projectSchema = z.object({
   techStack: z.array(z.string()).min(1, "At least one technology is required"),
   projectLink: z.string().url().optional().or(z.literal("")),
   isFeatured: z.boolean().default(false),
+  isActive: z.boolean().default(true),
   orderIndex: z.number().int().default(0),
 });
 

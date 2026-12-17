@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
+import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { saveFile, deleteFile } from "@/lib/file-storage";
 import { requireAdmin } from "@/lib/admin-auth";
+
+const patchProjectSchema = z.object({
+  isActive: z.boolean(),
+});
 
 export async function GET(
   request: NextRequest,
@@ -53,6 +58,7 @@ export async function PUT(
       techStack: JSON.parse(formData.get("techStack") as string),
       projectLink: (formData.get("projectLink") as string) || undefined,
       isFeatured: formData.get("isFeatured") === "true",
+      isActive: formData.get("isActive") !== "false",
       orderIndex: parseInt(formData.get("orderIndex") as string) || 0,
     };
 
@@ -104,6 +110,45 @@ export async function PUT(
     console.error("PUT project error:", error);
     return NextResponse.json(
       { error: "Failed to update project" },
+      { status: 500 },
+    );
+  }
+}
+
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const unauthorized = await requireAdmin(request);
+  if (unauthorized) return unauthorized;
+
+  try {
+    const { id } = await params;
+    const body = patchProjectSchema.parse(await request.json());
+
+    const project = await prisma.project.update({
+      where: { id },
+      data: {
+        isActive: body.isActive,
+        updatedAt: new Date(),
+      },
+    });
+
+    revalidatePath("/");
+    revalidatePath("/projects");
+    revalidatePath("/admin");
+
+    return NextResponse.json(project);
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        { error: "Invalid project status payload", issues: error.issues },
+        { status: 400 },
+      );
+    }
+    console.error("PATCH project error:", error);
+    return NextResponse.json(
+      { error: "Failed to toggle project visibility" },
       { status: 500 },
     );
   }

@@ -18,6 +18,7 @@ model Project {
   techStack   String[] @default([])
   orderIndex  Int      @default(0)
   isFeatured  Boolean  @default(false)
+  isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 

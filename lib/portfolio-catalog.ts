@@ -42,6 +42,7 @@ export interface DisplayProject {
   githubUrl?: string;
   category?: string;
   isFeatured: boolean;
+  isActive?: boolean;
   orderIndex: number;
 }
 
@@ -707,11 +708,24 @@ export function mergeProjectsWithCatalog(
   }
 
   const matchedSlugs = new Set<string>();
-  const enrichedDb = dbProjects.map((project) => {
+  const enrichedDb: DisplayProject[] = [];
+
+  for (const project of dbProjects) {
     const match = findMatchingStudy(project, studies);
-    if (!match) return project;
-    matchedSlugs.add(match.slug);
-    return {
+    if (match) {
+      matchedSlugs.add(match.slug);
+    }
+
+    if (project.isActive === false) {
+      continue;
+    }
+
+    if (!match) {
+      enrichedDb.push(project);
+      continue;
+    }
+
+    enrichedDb.push({
       ...project,
       slug: project.slug ?? match.slug,
       imagePath: isPlaceholderImage(project.imagePath)
@@ -724,8 +738,8 @@ export function mergeProjectsWithCatalog(
       techStack: project.techStack?.length
         ? project.techStack
         : match.techStack,
-    };
-  });
+    });
+  }
 
   const extraCatalog = studies
     .filter((study) => !matchedSlugs.has(study.slug))
@@ -737,6 +751,7 @@ export function mergeProjectsWithCatalog(
 /**
  * Enriches featured database projects for the homepage and fills remaining slots
  * from featured curated case studies if fewer than `limit` exist.
+ * Inactive DB projects (`isActive === false`) are excluded and also suppress their matching catalog fallback.
  */
 export function mergeFeaturedProjects(
   dbFeatured: DisplayProject[],
@@ -744,12 +759,24 @@ export function mergeFeaturedProjects(
 ): DisplayProject[] {
   const studies = getPortfolioCaseStudies();
   const matchedSlugs = new Set<string>();
+  const enrichedDb: DisplayProject[] = [];
 
-  const enrichedDb = (dbFeatured ?? []).map((project) => {
+  for (const project of dbFeatured ?? []) {
     const match = findMatchingStudy(project, studies);
-    if (!match) return project;
-    matchedSlugs.add(match.slug);
-    return {
+    if (match) {
+      matchedSlugs.add(match.slug);
+    }
+
+    if (project.isActive === false || !project.isFeatured) {
+      continue;
+    }
+
+    if (!match) {
+      enrichedDb.push(project);
+      continue;
+    }
+
+    enrichedDb.push({
       ...project,
       slug: project.slug ?? match.slug,
       imagePath: isPlaceholderImage(project.imagePath)
@@ -762,8 +789,8 @@ export function mergeFeaturedProjects(
       techStack: project.techStack?.length
         ? project.techStack
         : match.techStack,
-    };
-  });
+    });
+  }
 
   if (enrichedDb.length >= limit) {
     return enrichedDb.slice(0, limit);

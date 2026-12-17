@@ -23,8 +23,9 @@ import type { Certificate } from "@/types/global";
 async function getProjects(): Promise<DisplayProject[]> {
   try {
     const projects = await prisma.project.findMany({
-      where: { isFeatured: true },
-      take: 3,
+      where: {
+        OR: [{ isFeatured: true }, { isActive: false }],
+      },
       orderBy: { orderIndex: "asc" },
     });
     const normalized: DisplayProject[] = projects.map((project) => ({
@@ -35,6 +36,7 @@ async function getProjects(): Promise<DisplayProject[]> {
       imagePath: project.imagePath ?? undefined,
       projectLink: project.projectLink ?? undefined,
       isFeatured: project.isFeatured,
+      isActive: project.isActive,
       orderIndex: project.orderIndex,
     }));
     return mergeFeaturedProjects(normalized, 3);

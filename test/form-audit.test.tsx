@@ -49,6 +49,7 @@ describe("Form Submission Audit", () => {
 
       const submittedFormData = mockOnSubmit.mock.calls[0]?.[0] as FormData;
       expect(submittedFormData.get("title")).toBe("Test Project");
+      expect(submittedFormData.get("isActive")).toBe("true");
       expect(submittedFormData.get("techStack")).toBe(
         JSON.stringify(["React"]),
       );

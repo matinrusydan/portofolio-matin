@@ -231,4 +231,52 @@ describe("portfolio-catalog", () => {
       "/demos/personal-ai-workspace-demo.png",
     );
   });
+
+  it("hides inactive DB projects and suppresses their matching static catalog entries", () => {
+    const dbRows: DisplayProject[] = [
+      {
+        id: "db-joki",
+        title: "Jokiin Tugas",
+        description: "Order & QRIS payment platform",
+        techStack: ["Next.js", "PostgreSQL"],
+        imagePath: "https://example.blob.vercel-storage.com/joki.png",
+        projectLink: "https://jokiintugas.com/",
+        isFeatured: true,
+        isActive: false,
+        orderIndex: 0,
+      },
+      {
+        id: "db-tien",
+        title: "TIEN SALON",
+        description: "Salon booking & AI consultation",
+        techStack: ["Next.js", "Express"],
+        imagePath: "https://example.blob.vercel-storage.com/tien.png",
+        projectLink: "https://tiensalon.my.id/",
+        isFeatured: true,
+        isActive: true,
+        orderIndex: 1,
+      },
+      {
+        id: "db-custom-hidden",
+        title: "Private Internal Prototype",
+        description: "Should remain hidden",
+        techStack: ["Python"],
+        isFeatured: false,
+        isActive: false,
+        orderIndex: 2,
+      },
+    ];
+
+    const merged = mergeProjectsWithCatalog(dbRows);
+    expect(merged.find((p) => p.id === "db-joki")).toBeUndefined();
+    expect(merged.find((p) => p.slug === "jokiintugas-demo")).toBeUndefined();
+    expect(merged.find((p) => p.id === "db-custom-hidden")).toBeUndefined();
+    expect(merged.find((p) => p.id === "db-tien")).toBeDefined();
+    expect(merged).toHaveLength(7);
+
+    const featured = mergeFeaturedProjects(dbRows, 3);
+    expect(featured.find((p) => p.slug === "jokiintugas-demo")).toBeUndefined();
+    expect(featured.find((p) => p.id === "db-tien")).toBeDefined();
+    expect(featured).toHaveLength(3);
+  });
 });

@@ -46,6 +46,7 @@ export function ProjectForm({
       techStack: initialData?.techStack || [],
       projectLink: initialData?.projectLink || "",
       isFeatured: initialData?.isFeatured || false,
+      isActive: initialData?.isActive ?? true,
       orderIndex: initialData?.orderIndex || 0,
     },
   });
@@ -67,6 +68,7 @@ export function ProjectForm({
     formData.append("techStack", JSON.stringify(data.techStack));
     formData.append("projectLink", data.projectLink || "");
     formData.append("isFeatured", data.isFeatured.toString());
+    formData.append("isActive", data.isActive.toString());
     formData.append("orderIndex", data.orderIndex.toString());
 
     if (selectedImage) {
@@ -196,12 +198,27 @@ export function ProjectForm({
               )}
             />
 
-            <div className="flex items-center space-x-2">
+            <div className="flex flex-wrap items-center gap-6">
+              <FormField
+                control={form.control}
+                name="isActive"
+                render={({ field }) => (
+                  <FormItem className="flex items-center space-x-2 space-y-0">
+                    <FormControl>
+                      <Switch
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                      />
+                    </FormControl>
+                    <FormLabel>Active (Tampil di /projects)</FormLabel>
+                  </FormItem>
+                )}
+              />
               <FormField
                 control={form.control}
                 name="isFeatured"
                 render={({ field }) => (
-                  <FormItem className="flex items-center space-x-2">
+                  <FormItem className="flex items-center space-x-2 space-y-0">
                     <FormControl>
                       <Switch
                         checked={field.value}

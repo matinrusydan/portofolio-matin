@@ -20,6 +20,7 @@ export const GET = withCors(async (request: NextRequest) => {
     );
     const search = searchParams.get("search") || "";
     const featured = searchParams.get("featured");
+    const active = searchParams.get("active");
 
     const where: Prisma.ProjectWhereInput = {};
 
@@ -33,6 +34,10 @@ export const GET = withCors(async (request: NextRequest) => {
 
     if (featured !== null) {
       where.isFeatured = featured === "true";
+    }
+
+    if (active !== null) {
+      where.isActive = active === "true";
     }
 
     const [projects, total] = await Promise.all([
@@ -76,6 +81,7 @@ export const POST = withCors(async (request: NextRequest) => {
       techStack: JSON.parse((formData.get("techStack") as string) || "[]"),
       projectLink: (formData.get("projectLink") as string) || undefined,
       isFeatured: formData.get("isFeatured") === "true",
+      isActive: formData.get("isActive") !== "false",
       orderIndex: parseInt(formData.get("orderIndex") as string, 10) || 0,
     };
 
