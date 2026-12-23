@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 import {
   Carousel,
   CarouselContent,
@@ -17,7 +18,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Certificate } from "@/types/global";
 
@@ -90,10 +90,22 @@ export function CertificatesShowcase({
                       className="h-full"
                     >
                       <TiltCard>
-                        <CardDialog
-                          cert={cert}
-                          BackgroundComponent={BackgroundComponent}
-                        />
+                        {cert.credentialUrl || cert.url ? (
+                          <a
+                            href={cert.credentialUrl || cert.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cardClassName}
+                            aria-label={`View original certificate ${cert.title} (opens in a new tab)`}
+                          >
+                            <CardContents cert={cert} isExternal />
+                          </a>
+                        ) : (
+                          <CardDialog
+                            cert={cert}
+                            BackgroundComponent={BackgroundComponent}
+                          />
+                        )}
                       </TiltCard>
                     </motion.div>
                   </CarouselItem>
@@ -110,6 +122,46 @@ export function CertificatesShowcase({
   );
 }
 
+const cardClassName = cn(
+  "group block w-full overflow-hidden rounded-lg border border-border bg-secondary/10",
+  "transition-transform duration-200 hover:scale-[1.01]",
+);
+
+function CardContents({
+  cert,
+  isExternal = false,
+}: {
+  cert: Certificate;
+  isExternal?: boolean;
+}) {
+  return (
+    <>
+      <div className="relative aspect-[4/3] w-full overflow-hidden">
+        <Image
+          src={cert.imagePath || cert.image || "/placeholder.svg"}
+          alt={cert.title}
+          fill
+          sizes="(max-width: 768px) 85vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover"
+        />
+      </div>
+      <div className="flex items-center justify-between p-3 text-left">
+        <div>
+          <h3 className="text-sm font-semibold">{cert.title}</h3>
+          <p className="text-xs text-muted-foreground">{cert.issuer}</p>
+        </div>
+        <span
+          className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 rounded-md border border-border px-3 text-xs"
+          aria-hidden="true"
+        >
+          View
+          {isExternal ? <ExternalLink className="size-3" /> : null}
+        </span>
+      </div>
+    </>
+  );
+}
+
 function CardDialog({
   cert,
   BackgroundComponent,
@@ -121,33 +173,10 @@ function CardDialog({
     <Dialog>
       <DialogTrigger asChild>
         <button
-          className={cn(
-            "group block w-full overflow-hidden rounded-lg border border-border bg-secondary/10",
-            "transition-transform duration-200 hover:scale-[1.01]",
-          )}
+          className={cardClassName}
           aria-label={`Open certificate ${cert.title}`}
         >
-          <div className="relative aspect-[4/3] w-full overflow-hidden">
-            <Image
-              src={cert.imagePath || cert.image || "/placeholder.svg"}
-              alt={cert.title}
-              fill
-              sizes="(max-width: 768px) 85vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="flex items-center justify-between p-3 text-left">
-            <div>
-              <h3 className="text-sm font-semibold">{cert.title}</h3>
-              <p className="text-xs text-muted-foreground">{cert.issuer}</p>
-            </div>
-            <span
-              className="inline-flex h-8 items-center justify-center rounded-md border border-border px-3 text-xs"
-              aria-hidden="true"
-            >
-              View
-            </span>
-          </div>
+          <CardContents cert={cert} />
         </button>
       </DialogTrigger>
 
@@ -167,19 +196,6 @@ function CardDialog({
             decoding="async"
             className="h-auto w-full rounded-md border border-border"
           />
-          {cert.credentialUrl || cert.url ? (
-            <div className="mt-4">
-              <Button asChild>
-                <a
-                  href={cert.credentialUrl || cert.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Verify
-                </a>
-              </Button>
-            </div>
-          ) : null}
         </div>
       </DialogContent>
     </Dialog>
